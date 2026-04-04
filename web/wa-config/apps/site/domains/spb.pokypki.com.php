@@ -8,7 +8,7 @@ screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
 ";h"+escape(document.title.substring(0,150))+
 ";"+Math.random();</script><!--/LiveInternet-->
 
-<script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?160",t.onload=function(){VK.Retargeting.Init("VK-RTRG-358719-b5c7T"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-358719-b5c7T" style="position:fixed; left:-999px;" alt=""/></noscript>
+<script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?160",t.onload=function(){VK.Retargeting.Init("VK-RTRG-XXXXXX-XXXXX"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-XXXXXX-XXXXX" style="position:fixed; left:-999px;" alt=""/></noscript>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript" >
@@ -18,7 +18,7 @@ screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-   ym(53311465, "init", {
+   ym(XXXXXXXX, "init", {
         clickmap:true,
         trackLinks:true,
         accurateTrackBounce:true,
@@ -26,7 +26,7 @@ screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
         ecommerce:"dataLayer"
    });
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/53311465" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
 <!-- Facebook Pixel Code -->
@@ -40,7 +40,7 @@ screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,\'script\',
   \'https://connect.facebook.net/en_US/fbevents.js\');
-  fbq(\'init\', \'1108898699457416\');
+  fbq(\'init\', \'XXXXXXXXXXXXXXXXXXX\');
   fbq(\'track\', \'PageView\');
      fbq(\'track\', \'ViewContent\');
      fbq(\'track\', \'Search\');
@@ -49,19 +49,18 @@ screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
 */
 </script>
 <!-- <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1108898699457416&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=XXXXXXXXXXXXXXXXXXX&ev=PageView&noscript=1"
 /></noscript> -->
 <!-- End Facebook Pixel Code -->
 
-<script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?167",t.onload=function(){VK.Retargeting.Init("VK-RTRG-472897-7hK9F"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-472897-7hK9F" style="position:fixed; left:-999px;" alt=""/></noscript>
+<script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?167",t.onload=function(){VK.Retargeting.Init("VK-RTRG-XXXXXX-XXXXX"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-XXXXXX-XXXXX" style="position:fixed; left:-999px;" alt=""/></noscript>
 <!-- Яндекс верефикация -->
-<meta name="yandex-verification" content="bf23f880b9073b37" />
-<meta name="yandex-verification" content="bf23f880b9073b37" />
+<meta name="yandex-verification" content="XXXXXXXXXXXXXXXX" />
 
 <!-- Top.Mail.Ru counter -->
 <script type="text/javascript">
 var _tmr = window._tmr || (window._tmr = []);
-_tmr.push({id: "3355412", type: "pageView", start: (new Date()).getTime()});
+_tmr.push({id: "XXXXXXXX", type: "pageView", start: (new Date()).getTime()});
 (function (d, w, id) {
   if (d.getElementById(id)) return;
   var ts = d.createElement("script"); ts.type = "text/javascript"; ts.async = true; ts.id = id;
@@ -70,11 +69,11 @@ _tmr.push({id: "3355412", type: "pageView", start: (new Date()).getTime()});
   if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
 })(document, window, "tmr-code");
 </script>
-<noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3355412;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru" /></div></noscript>
+<noscript><div><img src="https://top-fwz1.mail.ru/counter?id=XXXXXXXX;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru" /></div></noscript>
 <!-- /Top.Mail.Ru counter -->',
   'google_analytics' => 
   array (
-    'code' => 'UA-130684952-1',
+    'code' => 'UA-XXXXXXX-X',
     'universal' => '0',
   ),
   'ssl_all' => true,
