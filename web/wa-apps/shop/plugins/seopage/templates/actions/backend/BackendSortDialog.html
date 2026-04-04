@@ -1,0 +1,28 @@
+<h1>Сортировать страницы</h1>
+
+<p>Установите порядок сортировки отображаемых подстраниц во вкладках на странице товара.</p>
+
+<form id="seopage-sort-form">
+	<ul id="seopage-sort-pages" class="menu-v compact with-icons ui-sortable">
+		{$sort = 0}
+		{foreach $pages as $page}
+		<li id="seopage-sort-page-{$page.id}"{if $page.status == 0} class="gray"{/if}>
+			<input name="sort[{$page.id}]" type="hidden" value="{$sort++}"/>
+			<a href="{shopSeopagePlugin::getFrontendPreviewUrl($page.url)}" target="_blank">
+				<span class="count">/{$page.url|escape:'html'}</span>
+			</a>
+			<a href="#"><i class="icon16 sort"></i> {$page.name|escape:'html'}</a>
+		</li>
+		{/foreach}
+	</ul>
+</form>
+
+<script type="text/javascript">
+$('#seopage-sort-pages').sortable({
+	update: function(event, ui) {
+		positions = $(this).sortable('toArray');
+		for(key in positions)
+			$('input', '#' + positions[key]).val(key);
+	}
+});
+</script>

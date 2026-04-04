@@ -1,0 +1,73 @@
+
+
+msgid ""
+msgstr "Project-Id-Version: shop/plugins/plugmein\nReport-Msgid-Bugs-To: \nLast-Translator: shop/plugins/plugmein\nLanguage-Team: shop/plugins/plugmein\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPOT-Creation-Date: 2019-12-28T10:54:32+03:00\nPO-Revision-Date: 2019-12-28T10:54:32+03:00\nLanguage: ru_RU\nX-Poedit-Language: en_US\nX-Poedit-SourceCharset: utf-8\nX-Poedit-Basepath: .\nX-Poedit-SearchPath-0: .\nX-Poedit-SearchPath-1: .\nPlural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "Disable"
+msgstr "Выключить"
+
+msgid "Plugin Manager"
+msgstr "Управление плагинами"
+
+msgid "PlugMein"
+msgstr "Управление плагинами"
+
+msgid "Manage your plugins"
+msgstr "Управляйте вашими плагинами"
+
+msgid "No plugins available."
+msgstr "Нет доступных плагинов."
+
+msgid "Go to Installer"
+msgstr "Перейти в Инсталлер"
+
+msgid "Select all"
+msgstr "Выделить все"
+
+msgid "Select none"
+msgstr "Снять выделение"
+
+msgid "No plugins available"
+msgstr "Нет доступных плагинов"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Hooks"
+msgstr "Хуки"
+
+msgid "Save list"
+msgstr "Сохранить список"
+
+msgid "Plugins"
+msgstr "Плагины"
+
+msgid "Diagnose"
+msgstr "Диагностика"
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "Something wrong"
+msgstr "Что-то не так"
+
+msgid "All files are correct"
+msgstr "Все файлы корректны"
+
+msgid "Donate"
+msgstr "Помочь проекту"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Test checksums"
+msgstr "Проверить оригинальность файлов исходного кода"
+
+msgid "Hooks history total time"
+msgstr "Общее время исполнения хуков за всю историю"
+
+msgid "Access denied"
+msgstr "Доступ запрещен"

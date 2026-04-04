@@ -1,0 +1,230 @@
+<div class="field-group">
+    <div class="field">
+        <div class="name">Детальное логирование</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->log}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[log]"
+                            value="0">
+                    <input
+                            id="purchase-price-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[log]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Вкл" data-off-text="Выкл">
+                    {if $ssum}Вкл{else}Выкл{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Для выявления проблем включите детальное логирование, сделайте новый импорт или
+                загрузите прайс на странице поставщика и проверьте логи.
+                <b>Внимание! В зависимости от размера прайс-листа лог может занимать много дискового простанства,
+                    используйте эту настройку только для локализации проблемы и затем выключите.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Размер группы обработки прайс-листов</div>
+        <div class="value">
+            <input name="shop_kmsuppliers[upload_count]" value="{$kmsettings->upload_count|default:3|escape}">
+            <p class="hint">
+                Для экономии памяти плагин обарабатывает прайс-листы не все сразу, а группами.
+                Чем больше группа, тем быстрее происходит обработки, но больше памяти используется.
+                <b>Не рекомендуется выставлять размер группы более 10.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Размер группы обработки товаров</div>
+        <div class="value">
+            <input name="shop_kmsuppliers[chunk]" value="{$kmsettings->chunk|default:100|escape}">
+            <p class="hint">
+                Для экономии памяти плагин обарабатывает товары не все сразу, а группами. Чем больше группа,
+                тем быстрее происходит обработки, но больше памяти используется.
+                <b>Не рекомендуется выставлять размер группы более 1000.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Максимальное время обработки одной группы товара</div>
+        <div class="value">
+            <input name="shop_kmsuppliers[step_max_time]" value="{$kmsettings->step_max_time|default:10|escape}">
+            <p class="hint">Косвенно влияет на скорость обработки прайсов.
+                <b>Не рекомендуется выставлять более 20. Не меняйте этот параметр, если не уверены, что делаете.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Сохранять данные всех обработанных прайсов</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->save_full_import_history}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[save_full_import_history]"
+                            value="0">
+                    <input
+                            id="save_full_import_history"
+                            type="checkbox"
+                            name="shop_kmsuppliers[save_full_import_history]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Вкл" data-off-text="Выкл">
+                    {if $ssum}Вкл{else}Выкл{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Если включено, то плагин будет сохранять "сырые" данные от всех обрабатываемых поставщиков.
+                <b>Внимание! Этих данных может быть много. Очень много. Например, если в процессе импорта вы
+                    обрабатываете 10 постащикаов и у каждого по 10тыс артикулов, то в базе сохраниться 100 тыс
+                    записей. Это некритично, если у вас нет ограничения на объём дискового пространства на хостинге.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field kmhideonnew">
+        <div class="name">
+            Характеристика для показа в подсказах поиска
+        </div>
+        <div class="value">
+            <select name="shop_kmsuppliers[autocomplete_feature_id]">
+                <option {if !$kmsettings->autocomplete_feature_id}selected="true"{/if} value="0">---</option>
+                {foreach $kmsettings->getAutocompleteFeatures() as $f}
+                    <option {if $f.id == $kmsettings->autocomplete_feature_id}selected="true"{/if}
+                            value="{$f.id}">{$f.name} ({$f.code})
+                    </option>
+                {/foreach}
+            </select>
+            <p class="hint">
+                Выберите характеристику, которая будет добавляться после названия товара, при поиске его для
+                связывания с артикулом постащика. Может быть полезно, когда название товара совпадает.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Списка для игнорируемых товаров</div>
+        <div class="value">
+            <select name="shop_kmsuppliers[exclude_set_id][]" multiple>
+                <option {if !$kmsettings->exclude_set_id}selected{/if} value="0">---</option>
+                {foreach $kmsettings->getShopStaticSets() as $set}
+                    <option {if in_array($set.id, $kmsettings->exclude_set_id)}selected{/if}
+                            value="{$set.id}">{$set.name|escape} ({$set.id})
+                    </option>
+                {/foreach}
+            </select>
+            <p class="hint">
+                Можно выбрать несколько <b>статических</b> списков, товары и артикулы которых никак не будут
+                участвовать в импорте. Зажмите клавишу ctrl чтобы выделить несколько или снять выделение.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Mysql collate</div>
+        <div class="value">
+            <input name="shop_kmsuppliers[mysql_collate]" value="{$kmsettings->mysql_collate|default:'utf8_general_ci'}">
+            <p class="hint">
+                По-умолчанию плагин сравнивает строки в базе данных в кодировке utf8_general_ci, но если у вас
+                это не так, то можете тут поменять это (например на utf8mb4_general_ci).
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Взаимодействие с плагинами</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->product_save_event}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[product_save_event]"
+                            value="0">
+                    <input
+                            id="purchase-price-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[product_save_event]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Вкл" data-off-text="Выкл">
+                    {if $ssum}Вкл{else}Выкл{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                По-умолчанию плагин не использует стандартный механизм обновления товаров, что серьезно экономит
+                память и скорость. Но если вам требуется наладить связь с другими плагинами, то можете включить
+                эту настройку.
+                <b>Внимание! Данная настройка может серьезно замедлить процесс обновления, всё зависит от
+                    количества плагинов, которые должны сработать при сохранение товара. Так же данная настройка
+                работает как для применения, так и при откате обновления, что может привести к некорректной работе
+                сторонних плагинов.</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Включить события плагина</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->use_custom_events}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[use_custom_events]"
+                            value="0">
+                    <input
+                            id="purchase-price-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[use_custom_events]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Вкл" data-off-text="Выкл">
+                    {if $ssum}Вкл{else}Выкл{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Плагин может вызывать собственные события для расширения функционала другими разработчиками или внесения
+                индивидуальных доработок. Однако по-умолчанию события не вызываются, чтобы экономить память и сделать быстрее
+                обработку прайсов.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Дни, через сколько удалять импорты</div>
+        <div class="value">
+            <input name="shop_kmsuppliers[import_autoremove_days]" value="{$kmsettings->import_autoremove_days|default:'0'}">
+            <p class="hint">
+                По-умолчанию плагин не удаляет импорты, но со временем их может накопиться очень много. Чтобы автоматически
+                удалять импорты старше определенного количества дней установите в этой настройке количество дней, по истечению
+                которых импорт будет удален. 0 - импорт не будет удален автоматически.
+            </p>
+        </div>
+    </div>
+</div>

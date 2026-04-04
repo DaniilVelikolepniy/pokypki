@@ -1,0 +1,19 @@
+<p>
+	Импорт/экспорт
+</p>
+<div id="regions-import-export-page"></div>
+<div class="clear"></div>
+<script>
+	window.regions = {};
+	window.regions.resource_base_url = {shopRegionsHelper::getStaticUrl('assets/')|json_encode};
+
+	window.regions.importexport = {([
+	    'encoding' => $encoding,
+	    'delimiters' => $delimiters,
+	    'ui_version' => {$wa->whichUI()}
+
+    ])|json_encode};
+
+	$(document.head).append('<link rel="stylesheet" href="{shopRegionsHelper::getStaticUrl('assets/importexport.css')}?v={$version}" />');
+</script>
+<script src="{shopRegionsHelper::getStaticUrl('assets/importexport.js')}?v={$version}"></script>

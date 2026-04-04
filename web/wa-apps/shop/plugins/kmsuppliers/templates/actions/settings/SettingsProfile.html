@@ -1,0 +1,138 @@
+<div class="block double-padded bordered-bottom">
+    <div class="float-right">
+        <ul class="menu-h with-icons">
+            <li>
+                <a href="#/settingsProfiles/"><i class="icon16 larr"></i>Назад</a>
+            </li>
+            <li>
+                <a href="#" data-settings-profile-action="copy" class="inline" title="Копировать в новый профиль"><i class="icon16 stack"></i> Скопировать</a>
+            </li>
+        </ul>
+    </div>
+
+    <h1>
+        {if $profile->getData()->id}
+        Профиль "{$profile->getData()->name|escape}" <span class="hint">#{$profile->getData()->id}</span>
+        {else}
+        Новый профиль
+        {/if}
+    </h1>
+</div>
+
+<div class="block double-padded">
+    <form action="?plugin=kmsuppliers&module=settings&action=profileSave" method="post" id="plugins-settings-profile-form">
+
+        <input type="hidden" value="{$profile->getData()->id|default:0}" name="profile[id]"/>
+
+        <div class="block fields">
+
+            <div class="field-group">
+                <div class="field">
+                    <div class="name">Имя</div>
+                    <div class="value">
+                        <input type="text" name="profile[name]" value="{$profile->getData()->name|default:''|escape}" style="width: 100%;"/>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">Описание</div>
+                    <div class="value">
+                        <textarea name="profile[description]" cols="30" rows="10">{$profile->getData()->description|default:''|escape}</textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="clear-both"></div>
+
+        {if $profile->getSettings()->isBroken()}
+            <p class="hint">Настройки этого импорта сломаны. Удалите его.</p>
+        {else}
+            {include file="./SettingsForm.html" external=1 kmsettings=$profile->getSettings()}
+        {/if}
+
+        <div class="field">
+            <div class="value submit">
+                <input type="submit" class="button green" value="Сохранить">
+                <span id="plugins-settings-form-status" style="display:none">
+                <i style="vertical-align:middle" class="icon16 yes"></i> [`Saved`]
+            </span>
+            </div>
+        </div>
+    </form>
+
+    <div class="float-right block padded">
+        <a href="javascript:void(0)" data-kmsupplier-action="delete-settings-profile" class="small hint inline-link"><i class="icon16 no"></i><b>Удалить</b></a>
+    </div>
+
+</div>
+
+<script>
+    'use strict';
+
+    (function () {
+        var $form = $('#plugins-settings-profile-form');
+
+        $form.on('submit', function(e){
+            e.preventDefault();
+
+            $.wa.shopKmSuppliers.showLoading($form);
+
+            $.post($form.attr('action'), $form.serialize(), function (d) {
+                if (d.status === 'ok') {
+                    $.wa.shopKmSuppliers.dispatch('#/settingsProfile/' + d.data, true);
+                }
+            }, 'json');
+
+            return false;
+        });
+
+        $('[data-kmsupplier-action="delete-settings-profile"]').on('click', function (e) {
+            e.preventDefault();
+
+            if (!confirm('Точно удалить?')) {
+                return false;
+            }
+
+            var id = parseInt($form.find('[name="profile[id]"]').val());
+
+            $.post('?plugin=kmsuppliers&module=settings&action=profileDelete', { id: id }, function (d) {
+                if (d.status === 'ok') {
+                    $.wa.shopKmSuppliers.dispatch('#/settingsProfiles/', true);
+                }
+            }, 'json');
+        });
+
+        $('a[data-settings-profile-action]').on('click', function (e) {
+            e.preventDefault();
+            var $this = $(this),
+                action = $this.data('settings-profile-action'),
+                profile_id = $form.find('[name="profile[id]"]').val(),
+                $i = $(this).find('i'),
+                i_class = $i.attr('class');
+
+            if (action === 'copy') {
+                $i.removeClass().addClass('icon16 loading');
+
+                $.post(
+                    '?plugin=kmsuppliers&module=settings&action=profileCopy',
+                    {
+                        id: profile_id
+                    },
+                    function (r) {
+                        $i.removeClass().addClass(i_class);
+                        if (r.status === 'ok') {
+                            $.wa.shopKmSuppliers.dispatch('#/settingsProfile/' + r.data, true);
+                        } else {
+                            alert(r.errors);
+                        }
+                    },
+                    'json'
+                );
+            }
+        });
+
+    })()
+</script>
+
+<div class="clear-both"></div>

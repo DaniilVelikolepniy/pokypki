@@ -1,0 +1,15 @@
+8c605d6689c0bca27c3cba7f1cf939d0 *css/delskus.css
+6b1d5e2c9f33048c289863e9fbc4d825 *img/logo16.png
+b45dc8ac8fb9d8cb448aa0dbedeab418 *js/colResizable-1.5.min.js
+aa0e43d59c5717d6866b16f31e70ac11 *js/delskus.js
+209634bb0238704c4874c35d615ae59e *lib/.htaccess
+4c12af9798931ae5a29c0874f1447568 *lib/actions/shopDelskusPluginBackendDelete.controller.php
+598ebf0e2f2073a3f50138402ca44a76 *lib/actions/shopDelskusPluginBackendGet.controller.php
+89da67e9b74438c1d5152301a41dad40 *lib/config/plugin.php
+4d399df670c85937c529dc834d02a0ee *lib/shopDelskus.plugin.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+f533e0b6e28b4ef6f61b4ce1863b3f53 *locale/en_US/LC_MESSAGES/shop_delskus.po
+0a9193e99c47227587ea0f52c24279b1 *locale/ru_RU/LC_MESSAGES/shop_delskus.mo
+bde127dc13759d73c67653d1815d0986 *locale/ru_RU/LC_MESSAGES/shop_delskus.po
+209634bb0238704c4874c35d615ae59e *templates/.htaccess
+911e61ed2df8686372981f592ed26e68 *templates/actions/backendDelskus.html

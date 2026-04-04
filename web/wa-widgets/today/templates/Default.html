@@ -1,0 +1,33 @@
+<style>
+.today-table { border: 0; margin: 0; width: 100%;}
+.today-table td { padding: 5px; border: 0; vertical-align: middle; }
+.icon16.cake { background-image: url("{$wa_static_url}wa-apps/team/img/icons/cake.png"); background-position: 50%; -webkit-background-size: auto auto; -moz-background-size: auto auto; background-size: auto auto;}
+</style>
+<div class="block">
+    {if $data.events}
+        <h6 class="heading">{$smarty.now|wa_date:"j F, l"}</h6>
+        <table class="today-table">
+            {foreach $data.events as $event}
+            <tr style="background: {$data.calendars[$event.calendar_id]['bg_color']};color: {$data.calendars[$event.calendar_id]['font_color']};">
+                <td>
+                    <i class="icon16 userpic20" style="background-image: url({$data.users[$event.contact_id]['photo_url_16']})" title="{$data.users[$event.contact_id]['name']|escape}"></i>
+                    {if $event.is_allday == 0}{$event.start|wa_date:"H:i"} {/if}
+                    {$event.summary|escape}
+                    {if $event.icon_class|default:false}<i class="icon16 {$event.icon_class} float-right"></i>{/if}
+                </td>
+            </tr>
+            {/foreach}
+        </table>
+    {else}
+        [`No events today`]
+    {/if}
+</div>
+
+<script>(function($) {
+    setTimeout(function() {
+        var widget_id = "{$info['id']}";
+        try {
+            DashboardWidgets[widget_id].renderWidget();
+        } catch (e) {}
+    }, 10 * 60 * 1000);
+})(jQuery);</script>

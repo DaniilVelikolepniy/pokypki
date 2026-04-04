@@ -1,0 +1,12 @@
+ec836850b8166ae2499bb1edd95e8b76 *img/logo.png
+a285da79a1cf95556e4eb1fd40059097 *lib/.htaccess
+346565dc2ebd229417a63f23ddfdaca8 *lib/config/db.php
+b0d1f1fea62a522f3c01023ee2858756 *lib/config/plugin.php
+7be6711bdf42746b2efea45565f53af2 *lib/config/settings.php
+edb79a65366adcab89a70276c2019017 *lib/config/shop_support.json
+d7ccbb76ceb3684ba5408b403688eb65 *lib/model/shopError301.model.php
+37a06d7c190b5b75ed7863cb503820a7 *lib/shopError301.plugin.php
+f19af1552918ff7c3eaf8c807aacc029 *lib/updates/2.0.0/1456790400.php
+c0d38fbe98e45d3110a70b4299e71967 *lib/updates/2.0.3/1464652800.php
+c6610b35c279ec53536e7f04c3a84b56 *lib/updates/2.0.4/1471305599.php
+1781e8acdfdbccefe0ef6885f42a9845 *lib/updates/2.0.5/1475280000.php

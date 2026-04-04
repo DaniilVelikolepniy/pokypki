@@ -1,0 +1,14 @@
+<link type="text/css" href="{$plugin_url}css/alaali.css" rel="stylesheet" />
+<script type='text/javascript' src='{$plugin_url}js/alaali.js'></script>
+<div class="alaali info">
+    Картинки для <a href="?action=products#services">услуг</a>.<br>
+</div>
+<br><br>
+<div class="alaali service selectview">
+</div>
+
+<script type='text/javascript'>
+    $.alaali.view = {if isset($view)}{$view}{else}""{/if};
+    $.alaali.init();
+    $.alaali.selectView();
+</script>

@@ -1,0 +1,50 @@
+<?php
+return array(
+    'no_value' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SELECT_CONDITION,
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_CLASSIFICATION => array(
+        'category' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_CATEGORY,
+        'category_base' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_BASE_CATEGORY,
+        'set' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_LIST,
+        'type' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_TYPE,
+        'feature' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_FEATURE,
+        'badge' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_BADGE,
+        'service' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SERVICE,
+        'tax' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_TAX,
+    ),
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRICES => array(
+        'price' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRICE,
+        'price_compare' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_COMPARE_PRICE,
+        'price_purchase' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_PURCHASE_PRICE,
+        'price_diff' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_DIFF_PRICE,
+        'plPrice' => shopSetbcPluginTextHelper::OPTION_ACTIONS_PPRICE,
+        'pluginPricex' => shopSetbcPluginTextHelper::OPTION_ACTIONS_PPRICEX,
+    ),
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRODUCT_PROPERTY => array(
+        'textFields' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_TEXT_FIELDS,
+        'status' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_STATUS,
+        'currency' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_CURRENCY,
+        'tag' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_TAGS,
+        'datetime_create' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_DATE_CREATE,
+        'datetime_edit' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_DATE_EDIT,
+        'image' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRODUCT_IMAGE,
+        'videoUrl' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRODUCT_VIDEO,
+        'advParams' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_ADV_PARAMS,
+        'prioritysort' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_PRIORITYSORT,
+    ),
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_SKUS => array(
+        'sku' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_SKU,
+        'sku_name' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_NAME,
+        'sku_available' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_AVAILABLE,
+        'sku_type' => wa()->whichUI('shop') === '1.3' ? shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_TYPE : shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_TYPE_UI2,
+        'sku_count' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SKU_COUNT,
+    ),
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_QUANTITY => array(
+        'quantity' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_QUANTITY_STOCK,
+        'rating' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_RATING,
+        'sales' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SALES_CURRENCY,
+        'salesQuantity' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_SALES_QUANTITY,
+    ),
+    shopSetbcPluginTextHelper::OPTION_CONDITIONS_OTHER => array(
+        'ozonseller' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_OZONSELLER,
+    ),
+);

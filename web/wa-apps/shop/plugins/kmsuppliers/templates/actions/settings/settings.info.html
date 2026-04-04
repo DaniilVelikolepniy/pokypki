@@ -1,0 +1,41 @@
+{if !$external}
+<h3>Дополнительная информация</h3>
+
+<div class="field kmhideonnew">
+
+    <div class="field">
+        <div class="name">Показывать иноформацию о поставщиках на странице товара</div>
+        <div class="value">
+            <select name="shop_kmsuppliers[show_on_product_sidebar]">
+                <option {if !$kmsettings->show_on_product_sidebar}selected{/if} value="0">Ничего не отображать
+                </option>
+                <option {if $kmsettings->show_on_product_sidebar == 'simple'}selected{/if}
+                        value="simple">Список поставщиков
+                </option>
+                <option {if $kmsettings->show_on_product_sidebar == 'extended'}selected{/if}
+                        value="extended">Для каждого артикула: cписок поставщиков и маржа из последнего импорта
+                </option>
+            </select>
+            <p class="hint">Не забудьте дать права пользователю на просмотр этой информации</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Показывать иноформацию о поставщиках на странице заказа</div>
+        <div class="value">
+            <select name="shop_kmsuppliers[show_on_order_sidebar]">
+                <option {if !$kmsettings->show_on_order_sidebar}selected{/if} value="0">Ничего не отображать
+                </option>
+                <option {if $kmsettings->show_on_order_sidebar == 'simple'}selected{/if}
+                        value="simple">Список поставщиков
+                </option>
+                <option {if $kmsettings->show_on_order_sidebar == 'extended'}selected{/if}
+                        value="extended">Для каждого артикула: cписок поставщиков и маржа из последнего импорта
+                </option>
+            </select>
+            <p class="hint">Не забудьте дать права пользователю на просмотр этой информации</p>
+        </div>
+    </div>
+
+</div>
+{/if}

@@ -1,0 +1,34 @@
+{if ($m.fix_price) != 0}
+Фиксированная цена {$m.fix_price|wa_format|escape}. <br/>
+{elseif ($m.fix_markup) != 0}
+Фиксированная наценка {$m.fix_markup|wa_format|escape}. <br/>
+{elseif ($m.percent_markup) != 0}
+Наценка в процентах {$m.percent_markup|wa_format|escape}. <br/>
+{if isset($m.min_markup) && $m.min_markup != 0}
+Установлена минимальная наценка в {$m.min_markup|wa_format|escape}. <br/>
+{else}
+Минимальная наценка не установлена. <br/>
+{/if}
+{if isset($m.max_markup) && $m.max_markup != 0}
+Установлена максимальная наценка в {$m.max_markup|wa_format|escape}. <br/>
+{else}
+Максимальная наценка не установлена. <br/>
+{/if}
+{/if}
+{if !empty($m.allow_lower)}
+Разрешено продавать ниже закупочной цены. <br/>
+{else}
+Не разрешено продавать ниже закупочной цены. <br/>
+{/if}
+{if !empty($m.round)}
+Округление цены в
+{if $m.round == 1}
+большую сторону
+{elseif $m.round == 2}
+меньшую сторону
+{/if}
+до {$m.round_to}
+{else}
+Без округления
+{/if}. <br>
+Валюта {$m.currency}.

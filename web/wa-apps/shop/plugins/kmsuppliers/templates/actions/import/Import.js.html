@@ -1,0 +1,419 @@
+<script>
+'use strict';
+(function ($) {
+    var $skus_wrapper = $('[data-kmsupplier="skus"]');
+
+    $.wa.shopKmSuppliers.reloadSidebar();
+
+    $('[data-kmsuppliers-action="hide-settings"]').on('click', function (e) {
+        e.preventDefault();
+        $('#suppliers-import-settings').slideToggle(400);
+    });
+
+    $('[data-import-action="delete-history"]').on('click', function (e) {
+        e.preventDefault();
+        var id = $(this).data('import-id');
+        if (!confirm('Точно хотите удалить "сырые" данные этого импорта?')) {
+            return false;
+        }
+        var $loading = $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true);
+        $.post(
+                '?plugin=kmsuppliers&module=import&action=deleteHistory',
+                { id: id },
+                function (r) {
+                    if (r.status === "ok") {
+                        $.wa.shopKmSuppliers.redispatch();
+                    } else {
+                        alert(r.errors);
+                    }
+                    $loading.remove();
+                },
+                'json'
+        );
+        return false;
+    });
+    $('[data-import-action="delete"]').on('click', function (e) {
+        e.preventDefault();
+        var id = $(this).data('import-id');
+        if (!confirm('Точно хотите удалить данные этого импорта?')) {
+            return false;
+        }
+        var $loading = $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true);
+        $.post(
+                '?plugin=kmsuppliers&module=import&action=delete',
+                { id: id },
+                function (r) {
+                    if (r.status === "ok") {
+                        $.wa.shopKmSuppliers.reloadSidebar();
+                        $.wa.shopKmSuppliers.dispatch('#/import/list', true);
+                    } else {
+                        alert(r.errors);
+                    }
+                    $loading.remove();
+                },
+                'json'
+        );
+        return false;
+    });
+    $('[data-import-action="revert"]').on('click', function (e) {
+        e.preventDefault();
+        var $this = $(this);
+        var id = $(this).data('import-id');
+        if (!confirm('Восстановить данные, которые были до этого испорта? Внимание! Все данные (цены артикула, количество) сохраненные после этого импорта будут утеряны!')) {
+            return false;
+        }
+        var $loading = $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true),
+            $progress = $('<div style="z-index: 9999; position:relative;"><i class="icon16 loading"></i><span data-kmsupplier-save="percent"></span></div>');
+
+        var long = $.wa.kmLongAction();
+        long.start({
+            process_url: '?plugin=kmsuppliers&module=import&action=revert',
+            delay: 2000,
+            parallel: 2,
+            afterCleanUp: function () {
+                $loading.remove();
+                $progress.remove();
+                $this.show();
+            },
+            onServerError: function (response) {
+                console.log('on server error:', response);
+            },
+            start: {
+                data: {
+                    id: id
+                },
+                onStart: function () {
+                    console.log('show wagialog');
+                    $this.hide();
+                    $this.before($progress);
+                },
+                onSuccess: function (response) {
+                    console.log('start steps');
+                },
+                onError: function (response) {
+                    console.log('on start error: ', response);
+                }
+            },
+            step: {
+                immediately: false,
+                onReady: function (response) {
+                    $.wa.shopKmSuppliers.reloadSidebar();
+                    $.wa.shopKmSuppliers.redispatch();
+                },
+                onProgress: function (response) {
+                    $progress.find('[data-kmsupplier-save="percent"]').text(response.progress);
+                }
+            }
+        });
+        return false;
+    });
+    $('[data-import-action="save"]').on('click', function (e) {
+        e.preventDefault();
+        var $this = $(this);
+        var id = $this.data('import-id');
+        if (!confirm('Применить данные этого импорта?')) {
+            return false;
+        }
+
+        var $loading = $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true),
+            $progress = $('<div style="z-index: 9999; position:relative;"><i class="icon16 loading"></i><span data-kmsupplier-save="percent"></span></div>');
+
+        var long = $.wa.kmLongAction();
+        long.start({
+            process_url: '?plugin=kmsuppliers&module=import&action=save',
+            delay: 2000,
+            parallel: 2,
+            afterCleanUp: function () {
+                $loading.remove();
+                $progress.remove();
+                $this.show();
+            },
+            onServerError: function (response) {
+                console.log('on server error:', response);
+            },
+            start: {
+                data: {
+                    id: id
+                },
+                onStart: function () {
+                    console.log('show wagialog');
+                    $this.hide();
+                    $this.before($progress);
+                },
+                onSuccess: function (response) {
+                    console.log('start steps');
+                },
+                onError: function (response) {
+                    console.log('on error:', response);
+                }
+            },
+            step: {
+                immediately: false,
+                repeatOnError: 3,
+                onReady: function (response) {
+                    $.wa.shopKmSuppliers.reloadSidebar();
+                    $.wa.shopKmSuppliers.redispatch();
+                },
+                onProgress: function (response) {
+                    $progress.find('[data-kmsupplier-save="percent"]').text(response.progress);
+                }
+            }
+        });
+
+        return false;
+    });
+
+    $('#records-per-page').on('change', function (e) {
+        var records = $(this).val();
+        $.storage.set('shop/suppliers/import_skus', records);
+        window.location.hash = '#/import/{$import.id}/{$skus}/{$start}/' + records + '/{$search_url_append|urlencode}';
+    });
+
+    // Search field
+    var submitSearch = function() {
+        var $input = $(this),
+                search_string = $input.val(),
+                new_hash = $.wa.shopKmSuppliers.cleanHash('#/import/{$import.id}/{$skus}/{$start}/{$records}/' + encodeURIComponent(search_string));
+        if ($.wa.shopKmSuppliers.getHash() != new_hash) {
+            $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true);
+            window.location.hash = new_hash;
+        }
+        return false;
+    };
+    $('[data-kmsupplier-action="search"]').keyup(function(e) {
+        if (e.which != 13 && e.which != 10) {
+            return false;
+        }
+        return submitSearch.apply(this);
+    }).bind('search', submitSearch);
+
+    var updateImportLog = function() {
+        var $this = $(this),
+                $row = $this.closest('[data-kmsupplier-id]'),
+                shop_sku_id = $row.data('kmsupplier-shopskuid'),
+                supplier_sku_id = $row.data('kmsupplier-skuid');
+
+        $.post('?plugin=kmsuppliers&module=importLog&action=add', {
+            shop_sku_id: shop_sku_id,
+            supplier_sku_id: supplier_sku_id,
+            import_id: $('#import_id').val()
+        }, function (r) {
+            if (r.status === 'ok') {
+                $row.hide();
+                $this.remove();
+            }
+        }, 'json')
+    };
+
+    $('[data-kmsupplier-action="related"]').on('click', function (e) {
+        e.preventDefault();
+        $.wa.shopKmSuppliers.relatedSku(this, function () {
+            updateImportLog.call(this);
+        });
+    });
+
+    $('[data-kmsupplier-action="exclude"]').on('change', function() {
+        $.wa.shopKmSuppliers.excludeSku(this, function(){
+            updateImportLog.call(this);
+        });
+    });
+
+    // add article link action
+    $('[data-import-action="add-article"]').on('click', function (e) {
+        e.preventDefault();
+
+//            var $this = $(this),
+//                $row = $this.closest('[data-kmsupplier-id]'),
+//                shop_sku_id = $row.data('kmsupplier-shopskuid');
+
+        if (!confirm('Добавить в импорт?')) {
+            return false;
+        }
+        updateImportLog.call(this);
+    });
+    // ignore article links action
+    $('[data-import-action="ignore-article"]').on('click', 'a', function (e) {
+        e.preventDefault();
+
+        var $this = $(this),
+            $row = $this.closest('.product-sku'),
+            shop_sku_id = $row.data('kmsupplier-shopskuid'),
+            ignore = $this.data('import-ignore-article'),
+            $loading = $.wa.shopKmSuppliers.showLoading($this);
+
+
+        $.post('?plugin=kmsuppliers&module=importLog&action=ignore', {
+            shop_sku_id: shop_sku_id,
+            import_id: $('#import_id').val(),
+            ignore: ignore
+        }, function (r) {
+            if (r.status === 'ok') {
+                $this.data('import-ignore-article', r.data.ignore)
+                        .find('.icon16').toggleClass('no yes');
+            }
+            $loading.remove();
+        }, 'json')
+    });
+    // red background on hover delete link
+//    $('[data-import-action="delete-article"]').on('mouseenter', function(){
+//        var $this = $(this),
+//                $row = $this.closest('[data-kmsupplier-id]');
+//
+//        $row.find('td').css('background-color', '#FFC2C2');
+//    }).on('mouseleave', function(){
+//        var $this = $(this),
+//                $row = $this.closest('[data-kmsupplier-id]');
+//
+//        $row.find('td').css('background-color', '');
+//    });
+    // delete article link action
+    $('[data-import-action="show-article"]').on('click', 'a', function (e) {
+        e.preventDefault();
+        var $this = $(this),
+            $row = $this.closest('[data-kmsupplier-id]'),
+            product_id = $row.data('kmsupplier-shopskuid'),
+            $skus_wrapper = $('[data-import-skus="' + product_id + '"');
+
+        $skus_wrapper.toggle();
+        $this.find('i').toggleClass('plus-bw minus-bw');
+    });
+
+    $('[data-import-skus]').on('change', 'input:radio', function() {
+        var $this = $(this),
+            $row = $this.closest('[data-kmsupplier-shopskuid]'),
+            shop_sku_id = $row.data('kmsupplier-shopskuid'),
+            sup_sku_id = $this.val(),
+            markup_id = parseInt($row.find('[data-import-alt-sku="markup"]').data('import-alt-sku-value')),
+            $selected_row = $('.product-sku[data-kmsupplier-shopskuid="' + shop_sku_id + '"]'),
+            $loading = $.wa.shopKmSuppliers.showLoading($this);
+
+        $.post('?plugin=kmsuppliers&module=importLog&action=change', {
+            shop_sku_id: shop_sku_id,
+            import_id: $('#import_id').val(),
+            supplier_sku_id: sup_sku_id,
+            markup_id: markup_id
+        }, function (r) {
+            if (r.status === 'ok') {
+                $loading.remove();
+                var change = ['supplier', 'article', 'purchase_price', 'markup', 'price', 'count'];
+                for(var i = 0; i < 6; i++) {
+                    $selected_row.find('[data-import-sel-sku="' + change[i] + '"]').html($row.find('[data-import-alt-sku="' + change[i] + '"]').html())
+                }
+                $selected_row.data('kmsupplier-skuid', sup_sku_id);
+            }
+        }, 'json')
+    });
+
+    $('a[data-kmsupplier-action-filter]').on('click', function(e) {
+        e.preventDefault();
+        var $this = $(this),
+            $icon = $this.find('i'),
+            filter = $this.data('kmsupplier-action-filter').split(':');
+
+        var enabled_filters = $.storage.get('shop/kmsuppliers/filter/{$skus}') || {};
+        if (enabled_filters.length) {
+            enabled_filters = JSON.parse(enabled_filters);
+            enabled_filters.hasOwnProperty(filter[1]) ? delete enabled_filters[filter[1]] : enabled_filters[filter[1]] = filter[0];
+        } else {
+            enabled_filters[filter[1]] = filter[0];
+        }
+
+        enabled_filters ? $.storage.set('shop/kmsuppliers/filter/{$skus}', JSON.stringify(enabled_filters)) :  $.storage.del('shop/kmsuppliers/filter/{$skus}');
+
+        $icon.toggleClass('funnel status-blue-tiny');
+        $.wa.shopKmSuppliers.redispatch();
+    });
+
+    var filters = $.storage.get('shop/kmsuppliers/filter/{$skus}') || {};
+    if (filters.length) {
+        filters = JSON.parse(filters);
+        for (var f in filters) {
+            var $filter_a = $skus_wrapper.find('a[data-kmsupplier-action-filter="' + filters[f] + ':' + f + '"]');
+            $filter_a.length && $filter_a.find('i').toggleClass('funnel status-blue-tiny');
+        }
+    }
+
+    function updateTotalRows(n) {
+        $('#total-rows').text(n);
+    }
+
+    //    Inline Change
+    (function() {
+        var $text = $('<input type="text" class="small">'),
+            $select = $('<select class="small"><option value="1">Да</option><option value="0">Нет</option></select>');
+
+        var text_edit = function() {
+            var v = $(this).text().replace(/\s/g, '').replace(',', '.');
+            v = !isNaN(v) ? v : '';
+
+            $(this).hide().after($text.val(v).show());
+            $text.get(0).focus();
+            return $text;
+        };
+
+        var select_edit = function () {
+            $(this).hide().after($select.val('').show());
+            return $select;
+        };
+
+        var save = function () {
+//            console.log('init save');
+            var $this = $(this),
+                type = $this.data('kmsupplier-action-import-update'),
+                $input = null,
+                $row = $this.closest('[data-kmsupplier-shopskuid]'),
+                shop_sku_id = $row.data('kmsupplier-shopskuid'),
+                sup_sku_id = $row.data('kmsupplier-skuid');
+
+            if ($this.data('inited')) {
+                return;
+            }
+            $this.data('inited', true);
+
+            switch (type) {
+                case 'sku-purchase-price':
+                case 'sku-price':
+                case 'sku-count':
+                    $input = text_edit.call(this);
+                    break;
+                case 'sku-available':
+                case 'product-status':
+                    break;
+            }
+
+            $input && $input.off('keydown').on('keydown', function (e) {
+                var val = $input.val();
+
+                if (e.which == 13) {
+                    var $loading = $.wa.shopKmSuppliers.showLoading($input);
+                    $input.parent().find('.errormsg').remove();
+
+                    $.post('?plugin=kmsuppliers&module=importLog&action=skuUpdate', {
+                        import_id: $('#import_id').val(),
+                        supplier_sku_id: sup_sku_id,
+                        shop_sku_id: shop_sku_id,
+                        type: type,
+                        value: val
+                    }, function (r) {
+                        $loading.remove();
+                        if (r.status === 'ok') {
+                            $input.remove();
+                            $this.text(r.data).show();
+                        } else {
+                            $input.after('<div class="errormsg">' + r.errors + '</div>').remove();
+                        }
+                    }).fail(function () {
+                        $input.after('<div class="errormsg">ошибка сервера</div>').remove();
+                    });
+                } else if (e.which == 27) {
+                    $input.remove();
+                    $this.show();
+                }
+            });
+        };
+
+        $(document).on('dblclick', '[data-kmsupplier-action-import-update]', save);
+    }());
+
+}(jQuery));
+</script>

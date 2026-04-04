@@ -1,0 +1,81 @@
+{if $rules}
+<input class="seopage-rule-action" type="hidden" value="{ifempty($selected)}"/>
+<h1>Правила показа страниц</h1>
+
+<table class="seopage-zebra seopage-rules-table">
+	<tr>
+		<td style="padding: 0 0 10px 0;">
+			<a class="seopage-select-new-rule-link inline-link" href="#" style="font-size: 1.3em;">
+				<i class="icon16 add" style="position: relative; top: 3px;"></i>
+				<b><i>Создать новое правило</i></b>
+			</a>
+		</td>
+		<td></td>
+	</tr>
+{foreach $rules as $rule}
+	<tr{if $selected == $rule.id} class="selected"{/if} data-id="{$rule.id}">
+		<td>
+		{include '../rule/RuleView.html' rule=$rule}
+		</td>
+		<td align="right">
+			<a class="seopage-select-rule-link inline-link{if $selected == $rule.id} selected{/if}" href="#" data-id="{$rule.id}">
+				<i class="icon16 yes"></i>
+				<b><i>Выбрать это правило</i></b>
+			</a>
+			<div class="hint" style="margin-top: 10px;">
+				{if count($rule.pages) > 0}
+				{$titles[0] = 'страницей'}{$titles[1] = 'страницами'}{$titles[2] = 'страницами'}
+				<i class="icon10 exclamation"></i> Правило используется <b>{count($rule.pages)} {decl_of_num n=count($rule.pages) t=$titles}</b>.
+				{else}
+				Правило пока не используется ни одной страницей.
+				{/if}
+			</div>
+			<div class="hint" style="margin-top: 10px;">
+				<a data-action="edit" class="seopage-rule-actions-link" href="#"><i class="icon10 edit" style="margin-right: 5px;"></i>редактировать</a>
+				<a data-action="copy" class="seopage-rule-actions-link" href="#"><i class="icon10 edit-bw" style="margin-right: 5px;"></i>копировать</a>
+				<a data-action="delete" class="seopage-rule-actions-link" href="#"><i class="icon10 delete" style="margin-right: 5px;"></i>удалить</a>
+			</div>
+		</td>
+	</tr>
+{/foreach}
+</table>
+{else}
+<input class="seopage-rule-action" type="hidden" value="new"/>
+<h1>Новое правило показа страниц</h1>
+{/if}
+<form action="?plugin=seopage&module=rule&action=new" method="post" id="s-new-rule" class="rule new new-rule"style="{if $rules}display: none; {/if}overflow: visible;">
+	{if $rules}<a class="seopage-select-from-rules-link inline-link" href="#" style="font-size: 1.3em; display: block; margin-bottom: 10px;">
+		<i class="icon16 import" style="position: relative; top: 3px;"></i>
+		<b><i>Выбрать из существующих правил</i></b>
+	</a>{/if}
+	
+	<div class="rule-conditions">
+		<div class="condition-group and">
+			<ul class="menu-h condition-mode">
+				<input name="mode[-1]" type="hidden" value="and">
+				<li class="selected">
+					<a href="#" data-mode="and">Все условия выполнены</a>
+				</li>
+				<li>
+					<a href="#" data-mode="or">Хотя бы одно условие выполнено</a>
+				</li>
+			</ul>
+			<div class="conditions">
+				<table class="conditions-table">
+					<tr class="no-conditions">
+						<td colspan="3">Добавьте условия для показа страниц.</td>
+					</tr>
+					<tr class="add-condition">
+						<td colspan="3">
+							<a href="#" class="inline-link bold">
+								<i class="icon16 add"></i><b><i><strong>Добавить условие</strong></i></b>
+							</a>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</form>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.rules.js"></script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.rules.dialog.js"></script>

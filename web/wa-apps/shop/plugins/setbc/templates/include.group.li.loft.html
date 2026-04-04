@@ -1,0 +1,27 @@
+<div class="setbc-group-li-loft small">
+    <div class="hr"></div>
+    <a href="#/setbc/editrule/" data-group-id="{$group.id}" class="js-action inline-link setbc-rules-runner">
+        <i class="icon10 add"></i><b><i>[`Создать новое правило`]</i></b>
+    </a>
+    {if $rules}
+        <a href="#/setbc/runrule/" rule_id="group" group_id="{$group.id}"
+           class="js-action inline-link setbc-rules-runner setbc-group-run">
+            <i class="icon16 loading setbc-rules-loading-img" style="display:none;"></i>
+            <i class="icon16 play setbc-rules-i-play"></i><b><i>[`Выполнить правила группы
+                    `]{$group.name|escape}</i></b>
+        </a>
+        <a href="#" data-group-id="{$group.id}" status="unvisible" class="js-action inline-link setbc-rules-runner setbc-rule-selection">
+            <i class="icon16 checkboxes"></i><b><i>[`Выбрать правила...`]</i></b>
+        </a>
+    {/if}
+    {if $group.id}
+        <a href="#/setbc/editgroup/" group-id="{$group.id}" class="js-action inline-link setbc-rules-runner">
+            <i class="icon10 edit"></i><b><i>[`Изменить название группы`]</i></b>
+        </a>
+        <a href="#" group-id="{$group.id}" class="setbc-group-del js-action inline-link setbc-rules-runner">
+            <i class="icon10 delete"></i><b><i>[`Удалить группу правил...`]</i></b>
+        </a>
+    {/if}
+    <div class="hr"></div>
+    {include './include.progressbar.html'}
+</div>

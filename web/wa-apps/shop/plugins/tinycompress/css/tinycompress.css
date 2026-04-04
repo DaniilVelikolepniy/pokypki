@@ -1,0 +1,11 @@
+#tinycompress-form .small { margin-top: 5px; }
+#tinycompress-form .field { margin-bottom: 15px; }
+.info-text { background: #f5f9fa; border: 1px solid #e3edf1; display: inline-block; margin-bottom: 20px; padding: 10px; }
+.compression_count { padding: 10px; background: #f5f9fa; border: 1px solid #e3edf1; display: inline-block; margin-top: 10px; }
+.compression_count.warning { border-color: #f00; }
+.tinycompress-digit { background: #40444f; color: #fff; padding: 2px 6px; font-weight: bold; }
+.tinycompress-holder { display: block; text-align: center; width: 100%; padding-left: 16px; }
+.tinycompress-holder.optimized { background: #5a9ce0; }
+.tinycompress-holder.optimized a { color: #fff;  }
+.tinycompress-holder input { position: absolute; left: 5px; top: 2px; }
+#s-product-image-list li.selected img { margin: 0; }

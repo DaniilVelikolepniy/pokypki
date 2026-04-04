@@ -1,0 +1,11 @@
+<div class="small gray" style="margin-top: 10px; margin-left: 40px;">
+    {if $is_cloud}
+        [`Для запуска этой группы правил укажите в приложении <i>Облако</i> команду для приложения <i>ShopScript</i>:&nbsp;&nbsp;&nbsp;<span id="setbc-cron-info-{$group.id}"><code>setbcPlugin -group {$group.id}</code></span>&nbsp;&nbsp;&nbsp;<a href="#" group-id="{$group.id}" class="setbc-cron-info inline-link setbc-rules-runner"><b><i><i class="icon16 notebooks"></i> </i></b></a>
+        <br>
+        <span>Подробную информацию <a class="inline-link setbc-rules-runner" href="https://support.webasyst.ru/8372/webasyst-cloud-cron/" target="_blank">см. в статье</a></span>`]
+    {else}
+        [`Для запуска этой группы правил используйте команду в вашем планировщике заданий:<br>
+        <code>[путь до интерпретатора PHP]<strong>/php&nbsp;&nbsp;<span id="setbc-cron-info-{$group.id}">{$path}/cli.php shop setbcPlugin -group {$group.id}`]</span></strong></code>
+        &nbsp;&nbsp;&nbsp;<a href="#" group-id="{$group.id}" class="setbc-cron-info inline-link setbc-rules-runner"><b><i><i class="icon16 notebooks"></i> </i></b></a>
+    {/if}
+</div>

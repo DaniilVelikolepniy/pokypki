@@ -1,0 +1,72 @@
+<div>
+    <div class="dialog-content" id="kmsuppliers-addproduct-dialog">
+        <div class="block fields form">
+            <h1>Добавление новых товаров</h1>
+
+            <div class="field-group">
+
+                <div class="field">
+                    <div class="name">Тип</div>
+                    <div class="value" data-kmsupplier-sku-actions-add="type">
+                        <select class="s-product-categories" name="type_id"">
+                            <option value="0" {if empty($prev_type_id)}selected{/if}>---</option>
+                            {foreach $types as $type_id => $type_name}
+                            <option class="type" value="{$type_id}" {if $prev_type_id && $type_id == $prev_type_id}selected{/if}>
+                                {$type_name|escape}
+                            </option>
+                            {/foreach}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="name">Категории</div>
+                    <div class="value" data-kmsupplier-sku-actions-add="category">
+                        <select class="s-product-categories" name="category_ids[]" multiple
+                                style="width: 100%;height: 200px;">
+                            {foreach $categories as $category}
+                                <option class="category" value="{$category.id}" {if $prev_category_ids && in_array($category.id, $prev_category_ids)}selected{/if}>
+                                    {"--"|str_repeat:$category.depth}{$category.name|escape}
+                                </option>
+                            {/foreach}
+                        </select>
+                        <p class="hint">
+                            Можно выбрать несколько, используя клавишу Ctrl
+                        </p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="name">Статические списки</div>
+                    <div class="value" data-kmsupplier-sku-actions-add="set">
+                        <select class="s-product-categories" name="set_ids[]" multiple
+                                style="width: 100%;height: 150px;">
+                            {foreach $sets as $set}
+                                <option class="set" value="{$set.id}" {if $prev_set_ids && in_array($set.id, $prev_set_ids)}selected{/if}>
+                                    {$set.name|escape}
+                                </option>
+                            {/foreach}
+                        </select>
+                        <p class="hint">
+                            Можно выбрать несколько, используя клавишу Ctrl
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {$wa->csrf()}
+
+        <p class="hint">
+            Созданные товары не будет опуликованы на сайте. С артикулами новых товаров уже будут связаны артикулы поставщика.
+        </p>
+    </div>
+
+    <div class="dialog-buttons">
+        <input type="submit" class="button green" value="Добавить товары"
+               data-kmsupplier-kmsuppliers-addproducts="add">
+        или <a class="cancel" href="#">отмена</a>
+        <span class="errormsg" data-kmsupplier-kmsuppliers-addproduct="error"></span>
+    </div>
+</div>

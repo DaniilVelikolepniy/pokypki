@@ -1,0 +1,158 @@
+{if isset($errors)}
+<div class="block double-padded errormsg">{$errors}</div>
+<div class="clear"></div>
+{else}
+<div class="block double-padded bordered-bottom">
+    {if isset($supplier)}
+    <div class="float-right">
+        <ul class="menu-h with-icons">
+            <li><a href="#/supplier/{$supplier.id}"><i class="icon16 larr"></i>Назад</a></li>
+        </ul>
+    </div>
+    <h1>Редактирование "{$supplier.name|escape}"</h1>
+    {else}
+    <h1>Добавление нового поставщика</h1>
+    {/if}
+</div>
+<div class="block double-padded">
+    <form id="kmsuppliers-create">
+        {if isset($supplier)}
+        <input type="hidden" name="supplier[id]" value="{$supplier.id}"/>
+        {/if}
+        <div class="field-group">
+            <div class="field required">
+                <div class="name">Название<sup>*</sup></div>
+                <div class="value"><input type="text" class="large" name="supplier[name]" value="{$supplier.name|default:''|escape}"/></div>
+            </div>
+
+            <div class="field">
+                <div class="name">Описание</div>
+                <div class="value"><textarea name="supplier[description]" id="supplier[description]" cols="50" rows="3">{$supplier.description|default:''|escape}</textarea></div>
+            </div>
+
+            <div class="field">
+                <div class="name">Контакт</div>
+                <div class="value">
+                    <div data-kmsupplier="product-search">
+                        <input type="search" placeholder="Поиск контактов" data-kmsupplier-action="contact-search" style="min-width: 200px;
+    width: 30%;" value="{if !empty($supplier.contact)}{$supplier.contact->getName()}{/if}">
+                    </div>
+                    {if !empty($supplier.contact)}
+                        <a href="{$wa_backend_url}contacts/#/contact/{$supplier.contact->getId()}/" target="_blank" class="inline small">посмотреть</a>
+                    {/if}
+                    <input type="hidden" name="supplier[contact_id]" value="{$supplier.contact_id|default:0}"/>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="name">Активен</div>
+                <div class="value s-ibutton-checkbox">
+                    <ul class="menu-h">
+                        {$checked = !empty($supplier.enable) || !isset($supplier)}
+                        <li>
+                            <input
+                                type="hidden"
+                                name="supplier[enable]"
+                                value="0">
+                            <input
+                                type="checkbox"
+                                name="supplier[enable]"
+                                value="1"
+                                class="checkbox i-button"
+                                {if $checked}checked{/if}>
+                        </li>
+                        <li>
+                            <span class="status {if $checked} s-off{/if}">
+                                {if $checked}
+                                Да
+                                {else}
+                                Нет
+                                {/if}
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="field">
+                <div class="name">Не выбирать при наличие других поставщиков</div>
+                <div class="value s-ibutton-checkbox">
+                    <ul class="menu-h">
+                        {$checked = !empty($supplier.settings.notuse)}
+                        <li>
+                            <input
+                                type="hidden"
+                                name="supplier[settings][notuse]"
+                                value="0">
+                            <input
+                                type="checkbox"
+                                name="supplier[settings][notuse]"
+                                value="1"
+                                class="checkbox i-button"
+                                {if $checked}checked{/if}>
+                        </li>
+                        <li>
+                            <span class="status {if $checked} s-off{/if}">
+                                {if $checked}
+                                Да
+                                {else}
+                                Нет
+                                {/if}
+                            </span>
+                        </li>
+                    </ul>
+                    <p class="hint">
+                        Используйте эту настройку, если вы не хотите автоматически выбирать этого поставщика.<br>
+                        <b>Внимание!</b> Если это будет единственный поставщик у артикула, то он всё-таки будет выбран.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <ul class="tabs">
+            <li class="selected" data-kmsupplier-action-show-tab="file"><a href="#">Файл</a></li>
+            <li data-kmsupplier-action-show-tab="content"><a href="#">Содержание</a></li>
+            <li data-kmsupplier-action-show-tab="currency"><a href="#">Валюта</a></li>
+            <li data-kmsupplier-action-show-tab="warehouse"><a href="#">Склады</a></li>
+            <li data-kmsupplier-action-show-tab="discount"><a href="#">Скидки/наценки</a></li>
+            <li data-kmsupplier-action-show-tab="advanced"><a href="#">Расширенные настройки</a></li>
+        </ul>
+        <div class="fields form tab-content">
+
+            {include './supplier.create.file.html' inline}
+            {include './supplier.create.content.html' inline}
+            {include './supplier.create.currency.html' inline}
+            {include './supplier.create.warehouse.html' inline}
+            {include './supplier.create.discount.html' inline}
+            {include './supplier.create.advanced.html' inline}
+
+        </div>
+
+        <div {if !waSystemConfig::isDebug()}style="display:none;"{/if}>
+            <div class="field">
+                <div class="name">Все настройки</div>
+                <div class="value">
+                    <textarea class="small" cols="30" rows="5" {if isset($supplier['id'])}readonly disabled{else}name="supplier_json_settings"{/if}>{if isset($supplier['id'])}{$supplier|json_encode}{/if}</textarea>
+                    <p class="hint">
+                        Все настройки поставщика. Используется для быстрого копирования.<br>
+                        <a href="#" data-kmsupplier-action="filljson" class="inline-link small"><b>заполнить поля согласно json</b></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+<div class="field-group">
+            <div class="field">
+                <div class="value submit">
+                    <input type="submit" class="button green" value="{if isset($supplier)}Сохранить{else}Добавить{/if}"><span id="saved-status" style="display:none"><i style="vertical-align:middle" class="icon16 yes"></i> Сохранено</span>
+                    <em class="errormsg" style="display: none;"></em>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="clear"></div>
+<script>
+    {include './../../../js/suppliercreate.js' inline supplier=$supplier|default:false}
+</script>
+{/if}

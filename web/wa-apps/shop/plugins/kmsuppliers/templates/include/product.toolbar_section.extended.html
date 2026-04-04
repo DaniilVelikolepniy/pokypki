@@ -1,0 +1,45 @@
+{if $kmsuppliers_skus}
+<style>
+    #kmsuppliers_suppliers a {
+        display: inline;
+    }
+    #kmsuppliers_suppliers span a {
+        margin: 0;
+        padding: 0;
+        display: inline;
+    }
+    #kmsuppliers_suppliers .menu-v .block {
+        padding-top: 10px;
+    }
+    #kmsuppliers_suppliers .kmsuppliers-product-article {
+        padding: 0 5px;
+        border-bottom: 1px solid #ddd;
+        margin-top: 10px;
+    }
+    #kmsuppliers_suppliers .kmsuppliers-product-article-import {
+        padding: 5px;
+    }
+</style>
+<div id="kmsuppliers_suppliers">
+    <h5>Данные из прайсов</h5>
+    {foreach $kmsuppliers_skus as $sku}
+    <div class="block kmsuppliers-product-article">
+        <div class="block">{if $sku.sku}{$sku.sku}{/if}{if $sku.sku} / {$sku.sku}{/if} <span class="hint">цена: {$sku.price}</span> <span class="small">id:{$sku.id}</span></div>
+        <ul class="menu-v compact with-icons">
+            {foreach $sku['suppliers'] as $import}
+            <li>
+                <a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$import.id}" target="_blank"><i class="icon16 agreement"></i> {$import.name}</a>: {if isset($import.delta)}{$import.delta}{/if}
+                {if isset($import.delta)}
+                <div class="kmsuppliers-product-article-import">
+                    <span class="hint">закупка {$import.purchase}: <a href="{$wa_app_url}?plugin=kmsuppliers#/import/{$import.import_id}" target="_blank">импорт #{$import.import_id} от {$import.time|wa_datetime:humandatetime}</a></span>
+                </div>
+                {else}
+                <div class="kmsuppliers-product-article-import">нет данных</div>
+                {/if}
+            </li>
+            {/foreach}
+        </ul>
+    </div>
+    {/foreach}
+</div>
+{/if}

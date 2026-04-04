@@ -1,0 +1,27 @@
+{strip}
+    <div id="seofilter-links-wrapper"></div>
+    <link rel="stylesheet" href="{$plugin_url}css/shop.css?={$plugin_version}">
+	<link rel="stylesheet" href="{$plugin_url}assets/links.css?={$plugin_version}">
+	<script src="{$plugin_url}assets/links.js?={$plugin_version}"></script>
+    <script>
+        window.seofilter = {
+            cron_is_installed: {$cron_is_installed|json_encode},
+            ui_version: {$wa->whichUI()|json_encode}
+        }
+    </script>
+	<script>
+		(function() {
+			new window.shop_sfl_plugin_settings('seofilter-links-wrapper', {
+                left_sidebar: {$left_sidebar|json_encode},
+				links: {$links|json_encode},
+				storefronts: {$storefronts|json_encode},
+				categories: {$categories|json_encode},
+				is_seofilter_enabled: {if $is_seofilter_enabled}1{else}0{/if},
+				disabled_links: {$disabled_links|json_encode},
+				disabled_extends: {$disabled_extends|json_encode},
+				group_links: {$group_links|json_encode},
+				sort: {$sort|json_encode},
+			});
+		})();
+	</script>
+{/strip}

@@ -1,0 +1,14 @@
+{strip}
+<div class="subcat-menu js-submenu">
+    {foreach $brands as $b}
+        {$url = ''}
+        {if $is_productbrands}{$url = $b.url}{/if}
+        {if $is_brandspro}{$url = $b.frontend_url}{/if}
+        <div class="subcat-menu__el">
+            <a title="{$b.name|escape}" href="{$url}">
+                {$b.name|escape}
+            </a>
+        </div>
+    {/foreach}
+</div>
+{/strip}

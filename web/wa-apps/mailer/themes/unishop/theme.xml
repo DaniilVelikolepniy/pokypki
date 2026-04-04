@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE theme PUBLIC "wa-app-theme" "http://www.webasyst.com/wa-content/xml/wa-app-theme.dtd">
+<theme id="unishop" system="1" vendor="1039853" author="skilbe" app="mailer" parent_theme_id="site:unishop" version="3.1.1">
+    <name locale="en_US">Unishop</name>
+    <name locale="ru_RU">Unishop</name>
+    <files>
+        <file path="head.html">
+            <description locale="en_US"></description>
+            <description locale="ru_RU"></description>
+        </file>
+        <file path="footer.html">
+            <description locale="en_US"></description>
+            <description locale="ru_RU"></description>
+        </file>
+        <file path="home.html">
+            <description locale="en_US"></description>
+            <description locale="ru_RU"></description>
+        </file>
+        <file path="main.html">
+            <description locale="en_US"></description>
+            <description locale="ru_RU"></description>
+        </file>
+        <file path="my.subscriptions.html">
+            <description locale="en_US">Subscriptions home page</description>
+            <description locale="ru_RU">Начальная страница подписок</description>
+        </file>
+        <file path="my.nav.html">
+            <description locale="en_US">Customer portal interface: сommon navigation elements</description>
+            <description locale="ru_RU">Личный кабинет клиента: общие элементы навигации</description>
+        </file>
+        <file path="index.html" custom="0" parent="1"></file>
+        <file path="error.html" custom="0" parent="1"></file>
+        <file path="sources.js.html">
+            <description locale="en_US"></description>
+            <description locale="ru_RU"></description>
+        </file>
+    </files>
+</theme>

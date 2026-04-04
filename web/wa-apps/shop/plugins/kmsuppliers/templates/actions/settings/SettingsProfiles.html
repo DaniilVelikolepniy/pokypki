@@ -1,0 +1,91 @@
+<div class="block double-padded bordered-bottom">
+    <div class="float-right block padded">
+        <a href="#/settingsProfile/0" data-kmsupplier-action="add-settings-profile"><i class="icon16 add"></i>Добавить профиль настроек</a>
+    </div>
+
+    <h1>Список профилей настроек</h1>
+    {*<p class="hint">Полный список всех поставщиков.</p>*}
+</div>
+<div class="block double-padded">
+    <table class="zebra double-padded">
+        <thead>
+        <tr class="header">
+            <th>#</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Дата изменения</th>
+            <th>Дата создания</th>
+            <th style="max-width: 50px;"></th>
+            <!--<th><input type="checkbox" data-import-delete="selectall"/></th>-->
+        </tr>
+        </thead>
+        <tbody>
+        {foreach $profiles as $p}
+            <tr data-profile-id="{$p.id}" class="">
+                <td>
+                    <a href="#/settingsProfile/{$p.id}">{$p.id}</a>
+                </td>
+                <td>
+                    <a href="#/settingsProfile/{$p.id}">{$p.name|escape}</a>
+                </td>
+                <td>
+                    {$p.description|escape|nl2br}
+                </td>
+                <td>
+                    {$p.updated_at|default:$p.created_at|wa_datetime:humandatetime}
+                </td>
+                <td>
+                    {$p.created_at|wa_datetime:humandatetime}
+                </td>
+                <td>
+                    <a href="#" data-settings-profile-action="copy" class="inline" title="Копировать в новый профиль"><i class="icon16 stack"></i></a>
+                </td>
+            </tr>
+            {foreachelse}
+        {/foreach}
+        </tbody>
+    </table>
+</div>
+<script>
+    "use strict";
+
+    (function() {
+        $('#records-per-page').on('change', function(e){
+            var records = $(this).val();
+            $.storage.set('shop/kmsuppliers/settings_profiles_records', records);
+            window.location.hash = '#/settingsProfiles/{$start}/' + records + '/';
+        });
+
+        $('a[data-settings-profile-action]').on('click', function (e) {
+            e.preventDefault();
+            var $this = $(this),
+                action = $this.data('settings-profile-action'),
+                $wrapper = $this.closest('[data-profile-id]'),
+                profile_id = $wrapper.data('profile-id'),
+                $i = $(this).find('i'),
+                i_class = $i.attr('class');
+
+            if (action === 'copy') {
+                $i.removeClass().addClass('icon16 loading');
+
+                $.post(
+                    '?plugin=kmsuppliers&module=settings&action=profileCopy',
+                    {
+                        id: profile_id
+                    },
+                    function (r) {
+                        $i.removeClass().addClass(i_class);
+                        if (r.status === 'ok') {
+                            $.wa.shopKmSuppliers.redispatch();
+                        } else {
+                            alert(r.errors);
+                        }
+                    },
+                    'json'
+                );
+            }
+        });
+    }());
+</script>
+
+<div class="clear"></div>

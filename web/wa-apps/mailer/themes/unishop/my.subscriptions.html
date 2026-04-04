@@ -1,0 +1,75 @@
+<h1>[`My subscriptions`]</h1>
+
+{if $just_confirmed}
+<p class="success-message">[`Thanks for subscription!`]</p>
+{/if}
+
+{if $just_subscribed_again}
+<p class="success-message">[`Thanks for subscription!`]</p>
+{/if}
+
+{if $just_updated}
+<p class="success-message">[`Your subscription list successfully updated.`]</p>
+{/if}
+
+{if $just_unsubscribed || $unsubscriber}
+<p class="success-message">[`You are unsubscribed from all mailing campaigns.`]</p>
+{/if}
+
+<form action="{$wa->getUrl('mailer/frontend/mySubscriptions')}" method="post">
+
+{if $unsubscriber}
+    <div class="block fields">
+        <div class="field-group">
+            <div class="field">
+                <div class="value">
+                    <div class="value">
+                        <input value="[`Subscribe again`]" type="hidden" name="subscribe_again"/>
+                        <span class="js-submit-form icon-before subscribe-btn bs-color">
+                            <span class="link-half ">[`Subscribe again`]</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{else}
+    {if $subscriptions}
+    <div class="block fields">
+        <p>[`Select emailing campaigns you would like to participate in:`]</p>
+        <div class="field-group unsubscribe-list">
+            {foreach $subscriptions as $subscription}
+            <div class="field">
+                <div class="value">
+                    <input type="checkbox" name="list[]" value="{$subscription.subscription_info.list_id}" id="subscription-{$subscription.subscription_info.list_id}" {if $subscription.subscribed}checked{/if}/>
+                    <label for="subscription-{$subscription.subscription_info.list_id}">{$subscription.subscription_info.list_name}</label>
+                </div>
+            </div>
+            {/foreach}
+        </div>
+        <div class="field-group">
+            <div class="field">
+                <div class="value"><input class="button" value="[`Save`]" type="submit" name="update_subscriptions"/></div>
+            </div>
+        </div>
+    </div>
+    {/if}
+
+    <div class="block fields unsubscribe">
+        <div class="field-group">
+            <div class="field">
+                <div class="value">
+                    <input value="[`Unsubscribe from all mailings`]" type="hidden" name="unsubscribe_from_all"/>
+                    <span class="js-submit-form icon-before unsubscribe-btn">
+                        <span class="link-half">[`Unsubscribe from all mailings`]</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+{/if}
+
+{$wa->csrf()}
+</form>
+
+{$wa->globals('isMyAccount', true)}

@@ -1,0 +1,1 @@
+(e=>{e(function(){e("html").on("click",".variable__name",function(){var e;return window.getSelection?window.getSelection().selectAllChildren(this):((e=document.selection.createRange()).moveToElementText(this),e.select()),!1})})})(window.jQuery);

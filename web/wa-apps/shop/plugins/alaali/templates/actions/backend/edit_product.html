@@ -1,0 +1,71 @@
+<link type="text/css" href="{$plugin_url}css/alaali.css" rel="stylesheet" />
+<script type='text/javascript' src='{$plugin_url}js/alaali.js'></script>
+<div class='alaali maincontent'>
+        {if $features|count > 0}
+            {foreach $features as $feature}
+            {if count($feature.values) gt 0}
+            <div class="alaali feature block bordered">
+            <div class='alaali feature name'>{$feature.name}({$feature.code})</div>
+            <ul>
+            {foreach $feature.values as $key => $value name=foo}
+                    {if $smarty.foreach.foo.first}
+                        {$current_block=0}
+                        <form action="?plugin=alaali&action=uploadimgproducts" method="post" enctype="multipart/form-data">
+                    {else if ($smarty.foreach.foo.index % $max_file_uploads == 0)}
+                        <form action="?plugin=alaali&action=uploadimgproducts" method="post" enctype="multipart/form-data">
+                        {$current_block=$smarty.foreach.foo.index}
+                    {/if}
+                    <li data-imgname='{$feature.id}_{$key}_{$feature.type}' data-productid='{$product_id}'>
+                        <div class='alaali value name'>{$value.value}</div>
+                        <div class='alaali value image'>
+                            {if $value.img}
+                            <a href='{$value.img}' target='new'>
+                                <img src='{$value.img}?atime={$smarty.now}' title='показать полноразмерное изображение'/>
+                            </a>
+                            {else}
+                                <div class='alaali value dragupload' data-name="{$feature.id}_{$key}_{$feature.type}">
+                                    Перетащите изображение сюда.
+                                </div>
+                                &nbsp;<span>или</span>
+                            {/if}
+                        </div>
+                        <input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+                        {if !$value.img}
+                            <div class='alaali value filebutton'>
+                            <input type="file" name="{$feature.id}_{$key}_{$feature.type}"/>
+                            </div>
+                        {else}
+                            <div class='alaali value delete'>
+                            <input type='button' value='Удалить изображение'/>
+                            </div>
+                            <div class='alaali value alert'>
+                                <span></span>
+                            </div>
+                            
+                        {/if}
+                    </li>
+                    {if ($smarty.foreach.foo.index == $current_block + $max_file_uploads - 1) 
+                        || 
+                        ($smarty.foreach.foo.last)
+                    }
+                        <div class='alaali submit'>
+                            <input type="hidden" value="{$product_id}" name="product_id">
+                            <input type="submit" value="Загрузить" name="uploadimgsubmit">&nbsp;<span class='hint'>Загрузить изображения для этого блока</span>
+                        </div>
+                        {$wa->csrf()}
+                        </form>
+                    {/if}                          
+            {/foreach}
+            </ul>
+            </div>
+            {/if}
+            {/foreach}
+        {else}
+            У этого товара отсутствуют характеристики или у характеристик не заданно ни одного значения.
+        {/if}
+</div>
+
+<script type="text/javascript">
+    $.alaali.init();
+    $.alaali.selectView();
+</script>

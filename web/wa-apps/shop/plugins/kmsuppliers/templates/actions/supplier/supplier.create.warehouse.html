@@ -1,0 +1,140 @@
+<div data-kmsupplier-settings-tab="warehouse" class="field-group">
+    <div class="block">
+        {if $stocks}
+        <div class="field">
+            <div class="name">Использовать склад</div>
+            {foreach $stocks as $s}
+            <div class="value">
+                <label><input name="supplier[settings][stock_ids][]" type="checkbox" value="{$s.id}" {if !empty($supplier.settings.stock_ids) && in_array($s.id, $supplier.settings.stock_ids)}checked{/if}/> {$s.name}</label>
+            </div>
+            {/foreach}
+            <div class="value">
+                <p class="hint">
+                    Выберете склады, на которых обновлять наличие.<br>
+                    <b><u>Обратите внимание!</u></b><br>
+                    Если не выбрано ни одного склада - будет обновлено общее количество артикула, <u>обратите внимание на настройку ниже</u>.<br>
+                    Эта настройка имеет больший приоритет, чем общая настройка плагина.
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Сбрасывать количество на складах</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$sactive = !empty($supplier.settings.stock_null)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][stock_null]"
+                            value="0">
+                        <input
+                            id="supplier_settings_stock_null"
+                            type="checkbox"
+                            name="supplier[settings][stock_null]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $sactive}checked{/if}>
+                    </li>
+                    <li>
+                        <span class="status {if $sactive} s-off{/if}">
+                            {if $sactive}
+                            Да
+                            {else}
+                            Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint">
+                    При обновление общего количества артикулов (не выбран ни один склад в настройке выше), тогда если у артикула уже было сохранено количество на разных складах, то оно будет сброшено, чтобы верно отображалось общее количество.<br>
+                    Эта настройка применяется к активным и неактивным артикулам.
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Распределение остатков между складами</div>
+            <div class="value">
+                <select name="supplier[settings][stock_distribution]">
+                    <option value="0" {if empty($supplier.settings.stock_distribution)}selected="true"{/if}>одинаковое количество, как в прайсе</option>
+                    <option value="1" {if !empty($supplier.settings.stock_distribution) && $supplier.settings.stock_distribution == 1}selected="true"{/if}>примерно равномерно</option>
+                </select>
+            </div>
+            <div class="value">
+                <p class="hint">
+                    Выберете способ распределения количества из прайса между выбранными складами.
+                </p>
+            </div>
+        </div>
+        {/if}
+
+        <div class="field">
+            <div class="name">Не суммировать с другими поставщиками</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$ssum = !empty($supplier.settings.stock_not_sum)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][stock_not_sum]"
+                            value="0">
+                        <input
+                            id="supplier_settings_stock_not_sum"
+                            type="checkbox"
+                            name="supplier[settings][stock_not_sum]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                    </li>
+                    <li>
+                        <span class="status {if !$ssum} s-off{/if}">
+                            {if $ssum}
+                                Да
+                            {else}
+                                Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint">
+                    Если включено, то при использовании настройки "Суммировать количество из прайсов" количество от этого поставщика не будет учитываться.
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Прибалять к текущему количеству</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$saddcount = !empty($supplier.settings.stock_add_count)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][stock_add_count]"
+                            value="0">
+                        <input
+                            id="supplier_settings_stock_add_count"
+                            type="checkbox"
+                            name="supplier[settings][stock_add_count]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $saddcount}checked{/if}>
+                    </li>
+                    <li>
+                        <span class="status {if !$saddcount} s-off{/if}">
+                            {if $saddcount}
+                                Да
+                            {else}
+                                Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint">
+                    Если включено, то при использовании настройки "Прибавлять количество из прайсов" количество от этого поставщика будет прибавляться к текущему количеству.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

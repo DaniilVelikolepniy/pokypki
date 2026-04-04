@@ -1,0 +1,13 @@
+{strip}
+{if $category.subcategories}
+    <ul class="category-subcat ul-block">
+        {foreach $category.subcategories as $sc}
+            <li class="category-subcat_item">
+                <a href="{$sc.url}" class="js-category-link">{$sc.name|escape}</a>
+                {if !empty($is_badge) && !empty($sc.params.badge_text) && !empty($sc.params.badge_class)} <span class="cat-badge cat-badge--{$sc.params.badge_class}">{$sc.params.badge_text}</span>{/if}
+                {if $theme_settings.show_count_products_in_subs} ({$sc.count}){/if}
+            </li>
+        {/foreach}
+    </ul>
+{/if}
+{/strip}

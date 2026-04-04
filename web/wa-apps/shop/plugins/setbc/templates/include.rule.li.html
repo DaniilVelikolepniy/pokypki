@@ -1,0 +1,12 @@
+<li value="{$rule.id|escape}">
+    {if !$rule.status}<i class="icon16 exclamation"></i> {/if}
+    <input type="checkbox" class="setbc-rule-checkbox" value="{$rule.id|escape}">
+    <i class="icon16 sort"></i>
+    <input type="hidden" name="sorted[]" value="{$rule.id|escape}">
+    <i class="icon16 {$icons[$rule.mode]|escape}"></i>
+    <a href="#/setbc/editrule/" class="js-action inline-link setbc-rules-runner"
+       rule_id="{$rule.id|escape}" style="display:inline-block">{$rule.name|escape}</a>&nbsp;&nbsp;&nbsp;
+    <span style="display:inline-block" class="small">[`Условий`]: {$rule.conditions}
+        , [`Действий`]: {$rule.actions} / {$rule.reactions}</span>&nbsp;&nbsp;&nbsp;
+    <span class="small">[`Последний запуск:`] {if $rule.last_run}{$rule.last_run|wa_datetime:'humandatetime'}{else}[`Неизвестно`]{/if}</span>
+</li>

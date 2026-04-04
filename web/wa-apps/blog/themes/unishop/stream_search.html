@@ -1,0 +1,49 @@
+{strip}
+{* post stream (list): minimalistic view mode; used for post filtering by tags, author, search, etc. *}
+{if class_exists('blogSkimagePlugin')}
+    {$sk_images = blogSkimageHelper::getImages()}
+{/if}
+
+{foreach $posts as $post}
+    <section class="post stream-post" id="post-{$post.id}">
+
+        <div class="stream-post_head">
+            <h3>
+                <span class="date bg-sd-color">{$post.datetime|wa_datetime:"humandate"}</span>
+                <a href="{$post.link}">{$post.title}</a>
+            </h3>
+        </div>
+
+        <div class="credentials">
+            {if $post.user.posts_link}
+                <a href="{$post.user.posts_link}" class="username">{$post.user.name}</a>
+            {else}
+                <span class="username">{$post.user.name}</span>
+            {/if}
+        </div>
+        <div class="text">
+            {$image = ""}
+            {if isset($sk_images[$post.id]['preview']) && !empty($sk_images[$post.id]['preview'])}
+                {$image = $sk_images[$post.id]['preview']}
+            {/if}
+            {if empty($image) &&  isset($post.image_small) && !empty($post.image_small)}
+                {$image = $post.image_small}
+            {/if}
+            {if empty($image) && isset($post.image) && !empty($post.image)}
+                {$image = $post.image}
+            {/if}
+            {if !empty($image)}
+                <a href="{$post.link}" class="stream-post_img">
+                    <img src="{$image}" alt="{$post.title}">
+                </a>
+            {/if}
+
+            {$post.text|strip_tags|truncate:400}
+        </div>
+    </section>
+{foreachelse}
+    {if !isset($page) || $page lt 2}
+        <div class="content-block">{_w('%d post','%d posts',0)}</div>
+    {/if}
+{/foreach}
+{/strip}

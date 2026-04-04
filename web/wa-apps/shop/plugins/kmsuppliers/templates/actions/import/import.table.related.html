@@ -1,0 +1,201 @@
+<table class="zebra double-padded skus">
+    <thead>
+    <tr class="header">
+        <th>Товар</th>
+        <th>Артикул</th>
+        <th>Поставщик</th>
+        <th>Артикул поставщика</th>
+        <th>
+            Закупочная <span class="nowrap">цена{if $settings_active->purchase_price_change} <a href="#" class="inline" title="Показать артикулы только с разной закупочной ценой" data-kmsupplier-action-filter="where:not_equal_purchase_prices"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        <th>Наценка</th>
+        <th>
+            Цена <span class="nowrap">продажи{if $settings_active->price_change} <a href="#" class="inline" title="Показать артикулы только с разной ценой продажи" data-kmsupplier-action-filter="where:not_equal_prices"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        <th class="nowrap">
+            Количество{*if $settings_active->stock_change} <a href="#" class="inline" title="Показать артикулы только с разным количеством" data-kmsupplier-action-filter="where:not_equal_count"><i class="icon16 funnel"></i></a>{/if*}
+        </th>
+        <th>
+            Можно заказать <span class="nowrap">артикул{if $settings_active->available} <a href="#" class="inline" title="Показать артикулы только с измененным статусом" data-kmsupplier-action-filter="where:zero_available"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        <th>
+            Видимость <span class="nowrap">товара{if $settings_active->show_product} <a href="#" class="inline" title="Показать товары только с измененной видимостью в каталоге" data-kmsupplier-action-filter="where:zero_status"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        {*if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED*}
+        <th style="width: 5%;">
+            <a href="#" class="inline" title="Показать артикулы только с несколькими поставщиками" data-kmsupplier-action-filter="having:many_suppliers"><i class="icon16 funnel"></i></a>
+        </th>
+        {*/if*}
+        <th style="width: 5%;"></th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $articles as $art_k => $art}
+    {$art.supsku = $art['supplier_skus'][$art.supplier_sku_id]}
+    <tr data-kmsupplier-skuid="{$art.supsku.supplier_sku_id}" data-kmsupplier-id="{$art.supsku.supplier_id}" data-kmsupplier-shopskuid="{$art.product_sku_id}" class="{if $art.justrelated}justrelated{/if} {if $art@iteration is odd by 1}odd{/if} product-sku">
+        <td><a href="{$wa_app_url}?action=products#/product/{$art.product_id}" target="_blank">{$art.product_name|escape}</a></td>
+        <td>{$art.product_sku_name|escape} {$art.product_sku_sku|escape}</td>
+        <td data-import-sel-sku="supplier">{if $art.supsku.supplier_id}<a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$art.supsku.supplier_id}" target="_blank">{$art.supsku.supplier_name|escape}</a>{else}<span class="hint">Поставщик неактивен</span>{/if}</td>
+        <td data-import-sel-sku="article">{$art.supsku.supplier_sku_article|escape}{* (строка в прайсе: {$art.supplier_sku_price_row})*}</td>
+        <td class="nowrap">
+            {$art.product_sku_current_purchase_price|wa_format}
+            {if $settings_active->purchase_price_change} <i class="icon10
+                    {if $art.product_sku_current_purchase_price > $art.supsku.product_sku_purchase_price}status-red
+                    {elseif $art.product_sku_current_purchase_price < $art.supsku.product_sku_purchase_price}status-green
+                    {else}status-yellow
+                    {/if}"></i> <span  data-import-sel-sku="purchase_price" data-kmsupplier-action-import-update="sku-purchase-price">{$art.supsku.product_sku_purchase_price|wa_format}</span>{/if}
+        </td>
+        <td data-import-sel-sku="markup">
+            {if $art.markup_id > 0}
+            <a href="?plugin=kmsuppliers#/markup/{$art.markup_type}" target="_blank">на
+                {if $art.markup_type == shopKmsuppliersPluginMarkupModel::SKU}артикул:
+                {elseif $art.markup_type == shopKmsuppliersPluginMarkupModel::CATEGORY}категорию:
+                {elseif $art.markup_type == shopKmsuppliersPluginMarkupModel::SET}список:
+                {elseif $art.markup_type == shopKmsuppliersPluginMarkupModel::TYPE}тип:
+                {elseif $art.markup_type == shopKmsuppliersPluginMarkupModel::BRAND}бренд:
+                {elseif $art.markup_type == shopKmsuppliersPluginMarkupModel::ALL}все артикулы:
+                {/if}
+                {if !empty($art.markup_name)}{$art.markup_name|escape}, id#{$art.markup_id}{else}без названия, id#{$art.markup_id}{/if}</a>
+            {elseif $art.markup_id < 0}
+            на поставщика
+            {else}по умолчанию{/if}
+        </td>
+        <td class="nowrap">
+            {$art.product_sku_current_price|wa_format}
+            {if $settings_active->price_change}
+            <i class="icon10
+                    {if $art.product_sku_current_price < $art.supsku.product_sku_price}status-green
+                    {elseif $art.product_sku_current_price > $art.supsku.product_sku_price}status-red
+                    {else}status-yellow
+                    {/if}"></i>
+            <span data-import-sel-sku="price" data-kmsupplier-action-import-update="sku-price">{$art.supsku.product_sku_price|wa_format}</span>{/if}
+        </td>
+        <td class="nowrap" data-import-sel-sku="count">
+            {foreach $art.supsku.counts as $stock_id => $stock_info}
+            <div>
+            <i>{$stock_info.name}</i>:
+                {if $stock_info.count == null}∞
+                {else}{$stock_info.count}
+                {/if}
+
+            {if $settings_active->stock_change}
+            <i class="icon10
+                    {if $stock_info.count === null && $stock_info.supplier_count === null}status-yellow
+                    {elseif $stock_info.count !== null && $stock_info.supplier_count === null}status-green
+                    {elseif $stock_info.count === null}status-red
+                    {elseif $stock_info.count < $stock_info.supplier_count
+                    || ($settings_active->stock_add_count && $suppliers[$art.supplier_id].settings->stock_add_count && $stock_info.supplier_count)}status-green
+                    {elseif $stock_info.count > $stock_info.supplier_count}status-red
+                    {else}status-yellow
+                    {/if}"></i>
+            <span data-kmsupplier-action-import-update="sku-count">
+                {if $settings_active->stock_usecount}
+                    {if ($stock_info.supplier_count == null)}∞
+                    {else}{if $settings_active->stock_add_count && $suppliers[$art.supplier_id].settings->stock_add_count}+{/if}{$stock_info.supplier_count}
+                    {/if}
+                {else}∞
+                {/if}
+            </span>
+            {/if}
+            </div>
+            {/foreach}
+        </td>
+        <td class="nowrap">
+            {if $art.product_sku_available}да{else}нет{/if}
+            {if $settings_active->available && $art.product_sku_available != 1}
+            <i class="icon10
+                    {if !$art.product_sku_available}status-green
+                    {else}status-yellow
+                    {/if}"></i> <span>да</span>{/if}
+        </td>
+        <td class="nowrap">
+            {if $art.product_status}да{else}нет{/if}
+            {if $settings_active->show_product && $art.product_status != 1}
+            <i class="icon10
+                    {if !$art.product_status}status-green
+                    {else}status-yellow
+                    {/if}"></i> <span>да</span>{/if}
+        </td>
+        {*if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED*}
+        <td style="width: 5%;" data-import-action="show-article">{if $art.supplier_skus_count > 1}<a class="inline" href="#" title="Показать другие артикулы"><i class="icon16 plus-bw"></i></a>{/if}</td>
+        {*/if*}
+        <td style="width: 5%;" data-import-action="ignore-article">
+            {if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED}<a href="#" class="inline" title="{if !$art.ignore}Кликните, чтобы отменить импорт этого артикула{else}Кликните, чтобы подтвердить импорт этого артикула{/if}" data-import-ignore-article="{if !$art.ignore}1{else}0{/if}">{/if}<i class="icon16 {if !$art.ignore}yes{else}no{/if}"></i>{if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED}</a>{/if}
+        </td>
+    </tr>
+    {if $art.supplier_skus_count > 1}
+    <tr class="nohover" style="display: none;" data-import-skus="{$art.product_sku_id}">
+        <td colspan="9">
+            <table class="supskus">
+                <tr>
+                    <th></th>
+                    <th>Поставщик</th>
+                    <th>Артикул</th>
+                    <th>Закупочная цена</th>
+                    <th>Наценка</th>
+                    <th>Цена продажи</th>
+                    <th>Количество</th>
+                </tr>
+                {foreach $art.supplier_skus as $supsku_k => $supsku}
+                <tr class="supsku" data-kmsupplier-shopskuid="{$art.product_sku_id}">
+                    <td><input type="radio" name="kmsuppliers-shopsku-{$art.product_sku_id}" id="supsku_{$supsku_k}" value="{$supsku_k}" {if $supsku.selected}checked{/if} {if $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}disabled{/if}/></td>
+                    <td><label for="supsku_{$supsku_k}" data-import-alt-sku="supplier"><a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$supsku.supplier_id}" target="_blank">{$supsku.supplier_name|escape}</a></label></td>
+                    <td><label for="supsku_{$supsku_k}" data-import-alt-sku="article">{$supsku.supplier_sku_article|escape}</label></td>
+                    <td><label for="supsku_{$supsku_k}" data-import-alt-sku="purchase_price">{$supsku.product_sku_purchase_price|wa_format}</label></td>
+                    <td><label for="supsku_{$supsku_k}" data-import-alt-sku="markup" data-import-alt-sku-value="{$supsku.markup_id|default:0}">
+                        {if $supsku.markup_id > 0}
+                        <a href="?plugin=kmsuppliers#/markup/{$supsku.markup_type}" target="_blank">на
+                            {if $supsku.markup_type == shopKmsuppliersPluginMarkupModel::SKU}артикул:
+                            {elseif $supsku.markup_type == shopKmsuppliersPluginMarkupModel::CATEGORY}категорию:
+                            {elseif $supsku.markup_type == shopKmsuppliersPluginMarkupModel::SET}список:
+                            {elseif $supsku.markup_type == shopKmsuppliersPluginMarkupModel::TYPE}тип:
+                            {elseif $supsku.markup_type == shopKmsuppliersPluginMarkupModel::BRAND}бренд:
+                            {elseif $supsku.markup_type == shopKmsuppliersPluginMarkupModel::ALL}все артикулы:
+                            {/if}
+                            {if !empty($supsku.markup_name)}{$supsku.markup_name|escape}, id#{$supsku.markup_id}{else}без названия, id#{$supsku.markup_id}{/if}</a>
+                        {elseif $supsku.markup_id < 0}
+                        на поставщика
+                        {else}по умолчанию{/if}</label>
+                    </td>
+                    <td><label for="supsku_{$supsku_k}" data-import-alt-sku="price">{$supsku.product_sku_price|wa_format}</label></td>
+                    <td>
+                        <label for="supsku_{$supsku_k}"  data-import-alt-sku="count">
+                            {foreach $supsku.counts as $stock_id => $stock_info}
+                            {if $settings_active->stock_change}
+                            <div>
+                                <i>{$stock_info.name}</i>:
+                                {if $stock_info.count == null}∞
+                                {else}{$stock_info.count}
+                                {/if}
+
+                                <i class="icon10
+                        {if $stock_info.count === null && $stock_info.supplier_count === null}status-yellow
+                        {elseif $stock_info.count !== null && $stock_info.supplier_count === null}status-green
+                        {elseif $stock_info.count === null}status-red
+                        {elseif $stock_info.count < $stock_info.supplier_count || ($settings_active->stock_add_count && $suppliers[$supsku.supplier_id].settings->stock_add_count && $stock_info.supplier_count)}status-green
+                        {elseif $stock_info.count > $stock_info.supplier_count}status-red
+                        {else}status-yellow
+                        {/if}"></i>
+                                <span data-kmsupplier-action-import-update="sku-count">
+                                    {if $settings_active->stock_usecount}
+                                        {if ($stock_info.supplier_count == null)}∞
+                                        {else}{if $settings_active->stock_add_count && $suppliers[$supsku.supplier_id].settings->stock_add_count}+{/if}{$stock_info.supplier_count}
+                                        {/if}
+                                    {else}∞
+                                    {/if}
+                                </span>
+
+                            </div>
+                            {/if}
+                            {/foreach}
+                        </label>
+                    </td>
+                </tr>
+                {/foreach}
+            </table>
+        </td>
+    </tr>
+    {/if}
+    {/foreach}
+    </tbody>
+</table>

@@ -1,0 +1,52 @@
+{strip}
+{if $theme_settings.bullets_mainpage}
+    {$count_bullets = 0}
+    {if !empty($theme_settings.homepage_bullet_title_1)}
+        {$count_bullets = $count_bullets+1}
+    {/if}
+    {if !empty($theme_settings.homepage_bullet_title_2)}
+        {$count_bullets = $count_bullets+1}
+    {/if}
+    {if !empty($theme_settings.homepage_bullet_title_3)}
+        {$count_bullets = $count_bullets+1}
+    {/if}
+    {if !empty($theme_settings.homepage_bullet_title_4)}
+        {$count_bullets = $count_bullets+1}
+    {/if}
+
+    {function name=view_service link="" title="" image="" icon="" description=""}
+        {if $theme_settings.static_var_smarty}
+            {if $title}{eval var=$title assign='title'}{/if}
+            {if $link}{eval var=$link assign='link'}{/if}
+            {if $icon}{eval var=$icon assign='icon'}{/if}
+            {if $description}{eval var=$description assign='description'}{/if}
+        {/if}
+        {if $title}
+            {if $link}<a href="{$link}" class="infoblocks_item{if $is_popup_link} js-page-popup{/if}">{else}<div class="infoblocks_item">{/if}
+                {if $icon || $image}
+                    <span class="infoblocks_item-icon">
+                        {if $icon}
+                            <i class="{$icon} icon bs-color"></i>
+                        {else if $image}
+                            <img alt="{$title}" class="infoblocks_item-image" src="{$wa_parent_theme_url|cat:$image}" />
+                        {/if}
+                    </span>
+                {/if}
+                <div class="infoblocks_item-content">
+                    <span class="infoblocks_item-title">{$title}</span>
+                    <div class="infoblocks_item-text">{$description}</div>
+                </div>
+            {if $link}</a>{else}</div>{/if}
+        {/if}
+    {/function}
+
+    {if $count_bullets > 0}
+        <div class="infoblocks ul-block infoblocks-cols-{$count_bullets}">
+            {view_service link=$theme_settings.homepage_bullet_link_1 is_popup_link=$theme_settings.homepage_bullet_link_1_popup title=$theme_settings.homepage_bullet_title_1 image=$theme_settings.homepage_bullet_image_1 icon=$theme_settings.homepage_bullet_icon_1 description=$theme_settings.homepage_bullet_body_1}
+            {view_service link=$theme_settings.homepage_bullet_link_2 is_popup_link=$theme_settings.homepage_bullet_link_2_popup title=$theme_settings.homepage_bullet_title_2 image=$theme_settings.homepage_bullet_image_2 icon=$theme_settings.homepage_bullet_icon_2 description=$theme_settings.homepage_bullet_body_2}
+            {view_service link=$theme_settings.homepage_bullet_link_3 is_popup_link=$theme_settings.homepage_bullet_link_3_popup title=$theme_settings.homepage_bullet_title_3 image=$theme_settings.homepage_bullet_image_3 icon=$theme_settings.homepage_bullet_icon_3 description=$theme_settings.homepage_bullet_body_3}
+            {view_service link=$theme_settings.homepage_bullet_link_4 is_popup_link=$theme_settings.homepage_bullet_link_4_popup title=$theme_settings.homepage_bullet_title_4 image=$theme_settings.homepage_bullet_image_4 icon=$theme_settings.homepage_bullet_icon_4 description=$theme_settings.homepage_bullet_body_4}
+        </div>
+    {/if}
+{/if}
+{/strip}

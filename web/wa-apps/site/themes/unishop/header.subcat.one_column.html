@@ -1,0 +1,43 @@
+{strip}
+<div class="subcat-menu js-submenu">
+    {foreach $cat.childs as $keyCatlvl2 => $catlvl2}
+        {if !isset($catlvl2.params.menu_hide)}
+            {$is_subcat_lvl2 = false}
+            {if count($catlvl2.childs) && $theme_settings.count_categories_levels > 2}
+                {foreach $catlvl2.childs as $catlvl3}
+                    {if !isset($catlvl3.params.menu_hide)}
+                        {$is_subcat_lvl2 = true}
+                    {/if}
+                {/foreach}
+            {/if}
+            <div class="{if $is_subcat_lvl2}js-subcatmenu-el has-subs{/if} subcat-menu__el{if $theme_settings.categories_menu_dropdown_relative == "parent"} position-relative {/if}">
+                {if $is_subcat_lvl2}
+                    <i class="js-catmenu-el-caret cat-menu__el-caret fa"></i>
+                {/if}
+
+                {$is_badge = (!empty($theme_settings.categories_menu_badge) && !empty($catlvl2.params.badge_text) && !empty($catlvl2.params.badge_class))}
+                <a href="{$catlvl2.url}">
+                    {$catlvl2.name}
+                    {if $is_badge} <span class="cat-badge cat-badge--{$catlvl2.params.badge_class}">{$catlvl2.params.badge_text}</span>{/if}
+                </a>
+
+                {if $is_subcat_lvl2}
+                    <div class="subcat-menu js-submenu">
+                        {foreach $catlvl2.childs as $catlvl3}
+                            {if !isset($catlvl3.params.menu_hide)}
+                                <div class="subcat-menu__el">
+                                    <a href="{$catlvl3.url}">
+                                        {$catlvl3.name}
+                                        {$is_badge = (!empty($theme_settings.categories_menu_badge) && !empty($catlvl3.params.badge_text) && !empty($catlvl3.params.badge_class))}
+                                        {if $is_badge} <span class="cat-badge cat-badge--{$catlvl3.params.badge_class}">{$catlvl3.params.badge_text}</span>{/if}
+                                    </a>
+                                </div>
+                            {/if}
+                        {/foreach}
+                    </div>
+                {/if}
+            </div>
+        {/if}
+    {/foreach}
+</div>
+{/strip}

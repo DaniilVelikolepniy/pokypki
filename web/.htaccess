@@ -1,0 +1,17 @@
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteBase /
+
+    # Stop rewrite if requested file exists
+    RewriteCond %{REQUEST_FILENAME} !-f
+    # Stop rewrite if requested directory exists
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Handle all URLs through index.php
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
+
+Options -MultiViews

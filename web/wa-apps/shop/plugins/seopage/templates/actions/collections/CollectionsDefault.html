@@ -1,0 +1,60 @@
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.css?30"/>
+
+<div class="block double-padded">
+	<h1>
+		Списки товаров
+	</h1>
+
+	<ul class="tabs" style="margin-top: 20px;">
+		<li class="s-menu-item">
+			<a class="s-menu-item-link" data-tab="que" href="#/seopage/">Все страницы</a>
+		</li>
+		<li class="s-menu-item">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/published/">Опубликованные</a>
+		</li>
+		<li class="s-menu-item">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/drafts/">Черновики</a>
+		</li>
+		<li class="s-menu-item no-tab">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/new/"><i class="icon16 add"></i> Новая страница</a>
+		</li>
+		<li class="s-menu-item selected no-tab">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/collections/">Списки товаров</a>
+		</li>
+	</ul>
+	
+	<div class="tab-content" style="padding-top: 20px;">
+		<p>
+			Списки товаров можно использовать при создании  правил формирования SEO-страниц, создав, например, общую страницу для выбранного списка товаров.
+		</p>
+		<p style="margin-bottom: 5px;">
+			<a class="inline-link" href="#/seopage/collections/new/"><i style="position: relative; top: 3px;" class="icon16 add"></i> <b><i>Новый список товаров</i></b></a>
+		</p>
+		<p>
+			{$titles[0] = 'список'}{$titles[1] = 'списка'}{$titles[2] = 'списков'}
+			<span>Всего найдено: <b>{count($collections)}</b> {decl_of_num n=count($collections) t=$titles} товаров</span>
+		</p>
+		
+		<table class="zebra">
+			{foreach $collections as $collection}
+			<tr id="seopage-collection-{$collection.id}">
+				<td style="padding: 10px;">
+					<h3><i class="icon16 folders"></i> {$collection.name}</h3>
+					{$titles[0] = 'товар'}{$titles[1] = 'товара'}{$titles[2] = 'товаров'}
+					<span>В списке <b>{$collection.count}</b> {decl_of_num n=$collection.count t=$titles}</span>
+					<div style="margin-top: 10px;">
+						<a style="display: inline;" class="inline-link" href="#/seopage/collections/edit/{$collection.id}"><i class="icon16 edit"></i> <b><i>Редактировать</i></b></a>
+						<a data-id="{$collection.id}" style="display: inline; margin-left: 5px;" class="inline-link seopage-collection-delete-link" href="#"><i class="icon16 delete"></i> <b><i>Удалить</i></b></a>
+					</div>
+				</td>
+			</tr>
+			{/foreach}
+		</table>
+	</div>
+</div>
+
+{$title = 'Списки товаров'|cat:" — ":{$wa->accountName(false)}}
+<script type="text/javascript">
+document.title = '{$title|escape:'javascript'}';
+</script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.collections.js"></script>

@@ -1,0 +1,26 @@
+<div id="setbc_rules_move">
+    <form id='setbc_form_rules_move' method="post" action="#">
+        <div class='dialog-content'>
+            <div>
+                <input name="rule_ids" value="{$rule_ids}" type="hidden">
+                <span>[`Выберите, группу в которую следует переместить выбранные правила ({$count}): `]</span><br><br>
+                <select name="group_id">
+                    {if $group_id != '0'}
+                        <option value="0">[`Убрать из этой группы, оставить несгруппированными`]</option>
+                    {/if}
+                    <optgroup label="[`Переместить правила в группу:`]"></optgroup>
+                    {foreach $groups as $group}
+                        {if $group_id==$group.id}
+                            {continue}
+                        {/if}
+                        <option value="{$group.id}">&nbsp;&nbsp;&nbsp;{$group.name|escape}</option>
+                    {/foreach}
+                </select>
+            </div>
+            <div class="dialog-buttons">
+                <input type="submit" value="[`Переместить`]" class="button green">&nbsp;&nbsp;&nbsp;
+                <input type="button" value="[`Отмена`]" class="button blue cancel">&nbsp;&nbsp;&nbsp;&nbsp;
+            </div>
+        </div>
+    </form>
+</div>

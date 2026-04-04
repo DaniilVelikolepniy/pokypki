@@ -1,0 +1,356 @@
+{if !empty($profile)}
+<h2>[`Profile`] "{$profile.name|escape}"</h2>
+<h5>[`Helper for placing a form on a page`]: {literal}{$wa->contactme->form({/literal}{$profile.id}{literal})}{/literal}</h5>
+<h5 class="custom-mt-0 custom-pt-4">[`Helper for placing a popup form button on a page`]: {literal}{$wa->contactme->display({/literal}{$profile.id}{literal})}{/literal}</h5>
+<div class=""><hr /></div>
+<form method="POST" action="?module=backend&action=profileSave" id="profile-save" class="custom-mt-40">
+<div class="fields">
+
+    <h5 class="custom-pt-4">[`General options`]</h5>
+    <div class="w-100 text-right  " data-profile-id="{$profile.id}"><span class=" cursor-pointer contactme-del-profile"><i class="icon16 no custom-mr-4"></i>[`Delete profile`]</span></div>
+    <div class="field">
+        <div class="name">[`On`]</div>
+        <div class="value">
+            <label>
+                <span class="wa-checkbox">
+                    <input type="checkbox" value="1" name="on" {if $profile.data.on['value'] > 0}checked=""{/if} >
+                </span>
+                [`Profile enabled`]
+            </label>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Profile name`]</div>
+        <div class="value">
+            <input type="text" name="name" id="name" value="{$profile.name}" />
+            <span class="hint">[`Profile name`]</span>
+            <input type="hidden" name="profile_id" value="{$profile.id}" />
+        </div>
+    </div>
+    
+    <h5>[`Sending options`]</h5>
+    
+    <div class="field">
+        <div class="name">[`Send email`]</div>
+        <div class="value">
+            <label>
+                <span class="wa-checkbox">
+                    <input type="checkbox" value="1" name="send" {if $profile.data.send['value'] > 0}checked=""{/if} >
+                    <span>
+                        <span class="icon">
+                            <i class="fas fa-check"></i>
+                        </span>
+                    </span>
+                </span>
+                [`Send e-mail message`]
+            </label>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Sender`]</div>
+        <div class="value">
+            <input type="text" name="sender" value="{$profile.data.sender['value']}"/>
+            
+            <span class="hint">[`The message will be sent from this e-mail`]</span>
+        </div>
+    </div>
+    <div class="field">
+        <div class="name">[`Subject`]</div>
+        <div class="value">
+            <input type="text" name="subject" id="subject" value="{$profile.data.subject['value']}" />
+            <span class="hint">[`Subject for messages to be send`]</span>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Recipient of the message`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.recipient['value']}"  name="recipient"/>
+            
+            <span class="hint">[`E-mail for receiving messages`]</span>
+        </div>
+    </div>
+    <div class="field">
+        <div class="name">[`Recipient of copy`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.cc_recipient['value']}"  name="cc_recipient"/>
+            
+            <span class="hint">[`E-mail for receiving copies of messages`]</span>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`URL sending domain`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.sending_url['value']}"  name="sending_url"/>
+            
+            <span class="hint">[`Do not correct it unnecessarily! Specify if the application is used in subdomains.`] <a href="https://www.webasyst.ru/store/app/contactme/instruktsii/" target="_blank">[`Instructions`]</a></span>
+        </div>
+    </div>
+    
+    <h5>[`Popup-form options`]</h5>
+    <div class="field">
+        <div class="name">[`Header`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.header['value']|escape}"  name="header"/>
+            
+            <span class="hint">[`Header of the popup-window`]</span>
+        </div>
+    </div>
+    <div class="field">
+        <div class="name">[`Button`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.button['value']|escape}"  name="button"/>
+            
+            <span class="hint">[`Text on the button`]</span>
+        </div>
+    </div>
+    <div class="field">
+        <div class="name">[`'Submit' button`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.submit['value']|escape}"  name="submit"/>
+            
+            <span class="hint">[`Text on the submit-button`]</span>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Warning 'Required fields'`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.req_warning['value']|escape}"  name="req_warning"/>
+            
+            <span class="hint">[`Warning text when not all required fields filled`]</span>
+        </div>
+    </div>
+    <div class="field">
+        <div class="name">[`Captcha`]</div>
+        <div class="value">
+            <label>
+                <span class="wa-checkbox">
+                    <input type="checkbox" value="1" name="captcha" {if $profile.data.captcha['value'] > 0}checked=""{/if} >
+                </span>
+                [`Show captcha`]
+            </label>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Border color`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.border_color['value']|escape}"  name="border_color"/>
+            
+            <span class="hint">[`Color of the fields borders`], [`e.g.`] #e7e7e7</span>
+        </div>
+    </div>
+    
+    <div class="field">
+        <div class="name">[`Border radius`]</div>
+        <div class="value">
+            <input type="text" value="{$profile.data.border_radius['value']|escape}"  name="border_radius"/>
+            <span class="hint">[`Radius of borders`], [`e.g.`] 10px</span>
+        </div>
+    </div>
+    
+    
+    <div class="field">
+        <div class="name">[`Style of the form`]</div>
+        <div class="value">
+            <textarea name="css">{$profile.data.css['value']}</textarea>
+            
+            <span class="hint">[`You can specify your own CSS here.`] <a href="http://www.webasyst.ru/store/app/contactme/instruktsii/" target="_blank">[`Read more...`]</a></span>
+        </div>
+    </div>
+    
+    
+    
+    <h5>[`Button options`]</h5>
+    <div class="field">
+        <div class="name">[`Placing of the button`]</div>
+        <div class="value">
+            <input type="radio" class="radiogroup" value="top" id="top_placing_radio" name="placing" {if $profile.data.placing['value'] == 'top'} checked="" {/if}/>
+            <label for="top_placing_radio">[`Top`]</label>
+            <br>
+            <input type="radio" class="radiogroup" value="right" id="right_placing_radio" name="placing" {if $profile.data.placing['value'] == 'right'} checked="" {/if}/>
+            <label for="right_placing_radio">[`Right`]</label>
+            <br>
+            <input type="radio" class="radiogroup" value="bottom" id="bottom_placing_radio" name="placing" {if $profile.data.placing['value'] == 'bottom'} checked="" {/if}/>
+            <label for="bottom_placing_radio">[`Bottom`]</label>
+            <br>
+            <input type="radio" class="radiogroup" value="left" id="left_placing_radio" name="placing" {if $profile.data.placing['value'] == 'left'} checked="" {/if}/>
+            <label for="left_placing_radio">[`Left`]</label>
+            <br>
+            <input type="radio" class="radiogroup" value="helper" id="helper_placing_radio" name="placing" {if $profile.data.placing['value'] == 'helper'} checked="" {/if}/>
+            <label for="helper_placing_radio">[`Use hepler:`] {literal}{$wa->contactme->display({/literal}{$profile.id}{literal})}{/literal}</label>
+            <br>
+            
+            <span class="hint">[`Placing of the popup-button`]</span>
+        </div>
+    </div>
+    
+    <div class="field" {if $profile.data.placing['value'] == 'helper'} style="display:none;"{/if} id="round_div">
+        <div class="name">[`Rounding`]</div>
+        <div class="value">
+            <label>
+                <span class="wa-checkbox">
+                    <input type="checkbox" value="1" name="round" {if $profile.data.round['value'] > 0}checked=""{/if} >
+                </span>
+                [`The button has rounded corners`]
+            </label>
+        </div>
+    </div>
+    
+    <div class="field" {if $profile.data.placing['value'] == 'helper' or $profile.data.placing['value'] == 'top'  or $profile.data.placing['value'] == 'bottom'} style="display:none;"{/if} id="rotate_div">
+        <div class="name">[`Rotate`]</div>
+        <div class="value">
+            <label>
+                <span class="wa-checkbox">
+                    <input type="checkbox" value="1" name="rotate" {if $profile.data.rotate['value'] > 0}checked=""{/if} >
+                </span>
+                [`Rotate the button (right or left only)`]
+            </label>
+        </div>
+    </div>
+    
+    <div class="field custom-mb-40">
+        <div class="value submit">
+            <input type="submit" value="[`Save`]" class="button green" />
+            <span style=" display:none;" class="app-settings-form-status ok"><i class="icon16 yes" style="vertical-align:middle;"></i>[`Saved`]</span>
+            <span style=" display:none;" class="app-settings-form-status err"><i class="icon16 no" style="vertical-align:middle;"></i>[`Error`]</span>
+        </div>
+        
+    </div>
+    <hr>
+    
+    
+    
+    
+    
+</div>
+
+</form>
+
+
+<form method="POST" action="?module=backend&action=fieldsSave" id="profile-fields-save">
+<div class="field-group">
+
+    <h5>[`Fields of the form`]</h5> 
+    <div class="field">
+        
+        <div class="" id="fields_container">
+        
+            <div class="field_settings">
+                <table class="zebra w-auto">
+                    <tbody>
+                        <tr class="{if empty($profile.fields)}hidden{/if} ui-state-disabled static">
+                            <td>&nbsp;</td>
+                            <td>[`Name of the field`]</td>
+                            <td>[`Show`]</td>
+                            <td>[`Required`]</td>
+                            <td>[`Type of the field`]</td>
+                            <td>[`Placeholder`]</td>
+                            <td>[`Enabled by default`]</td>
+                            <td>
+                                
+                            </td>
+                        </tr>
+                    </tbody>
+                    
+                    {if !empty($profile.fields)}
+                        <tbody class="profile-fields">
+                        
+                            {foreach $profile.fields as $key=>$field}
+                                <tr class="profile-field sortable-tr">
+                                    <td>
+                                        <i class="icon16 sort handle"></i>
+                                    </td>
+                                    <td>
+                                        <input type="text" value="{$field.name}"  name="name[]" title="[`Change`]" class="focusout"/>
+                                    </td>
+                                    <td>
+                                        <label><input type="checkbox" value="1" name="show[]" {if $field.show > 0}checked=""{/if}/></label>
+                                    </td>
+                                    <td>
+                                        <label><input type="checkbox" value="1" name="required[]" {if $field.required > 0}checked=""{/if}/></label>
+                                    </td>
+                                    <td>
+                                        <select name="type[]">
+                                            {foreach $field_types as $ft}
+                                                <option value="{$ft.type}" {if $field.type == $ft.type}selected=""{/if}>{$ft.name}</option>
+                                            {/foreach}
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" value="{$field.placeholder}"  name="placeholder[]" title="[`Change`]" class="focusout"/>
+                                    </td>
+                                    <td>
+                                        <label><input type="checkbox" value="1" name="default[]" {if $field.default > 0}checked=""{/if}/></label>
+                                    </td>
+                                    <td>
+                                        <span class="delete_field cursor-pointer" ><i class="icon16 no custom-mr-4 custom-mb-4 text-red" style="vertical-align:middle;"></i>[`Delete`]</span>
+                                    </td>
+                                </tr>
+                            
+                            {/foreach}
+                        </tbody>
+                    {/if}
+                    <tbody>
+                        <tr id="new-field-tr">
+                            <td>
+                                <i class="icon16 sort handle"></i>
+                            </td>
+                            <td>
+                                <input type="text" value=""  name="name[]" title="[`Change`]" class="focusout"/>
+                            </td>
+                            <td>
+                                <label><input type="checkbox" value="1" name="show[]" /></label>
+                            </td>
+                            <td>
+                                <label ><input type="checkbox" value="1" name="required[]" /></label>
+                            </td>
+                            <td>
+                                <select name="type[]">
+                                    {foreach $field_types as $ft}
+                                        <option value="{$ft.type}">{$ft.name}</option>
+                                    {/foreach}
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" value=""  name="placeholder[]" title="[`Change`]" class="focusout placeholder"/>
+                            </td>
+                            <td>
+                                <label><input type="checkbox" value="1" name="default[]" /></label>
+                            </td>
+                            <td>
+                                <span class="delete_field cursor-pointer" ><i class="icon16 no custom-mr-4 custom-mb-4 text-red" style="vertical-align:middle;"></i>[`Delete`]</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="custom-pt-10 custom-pl-5">
+                    <span id="add_field" class="cursor-pointer"><i class="icon16 add custom-mr-4" ></i>[`Add field`]</span>
+                </div>
+            </div>
+        </div>
+        <div>&nbsp;</div>
+        <div class="value">
+            <input type="hidden" name="profile_id" value="{$profile.id}" id="fields-profile-id">
+        </div>
+        
+    </div>
+    <div class="field"  id="fields-save">
+        <div class="value submit">
+            <input type="submit" value="[`Save`]" class="button green" />
+            <span style=" display:none;" class="app-settings-form-status ok"><i class="icon16 yes" style="vertical-align:middle;"></i>[`Saved`]</span>
+            <span style=" display:none;" class="app-settings-form-status err"><i class="icon16 no" style="vertical-align:middle;"></i>[`Error`]</span>
+        </div>
+        
+    </div>
+</div>
+</form>
+{else}
+    <h5>[`Profile not found`]</h5>
+{/if}
+

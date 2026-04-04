@@ -1,0 +1,32 @@
+{strip}
+<!-- shop app css -->
+{if $theme_settings.generation_style_off}
+    <link href="{$wa_active_theme_url}unishop.shop.css?v{$wa_theme_version}" rel="stylesheet"/>
+{else}
+    <link href="{$wa_active_theme_url}unishop.shop.min.css?v{$wa_theme_version}" rel="stylesheet"/>
+{/if}
+
+{if !empty($nofollow)}
+    <!-- "nofollow" for pages not to be indexed, e.g. customer account -->
+    <meta name="robots" content="noindex,nofollow" />
+{/if}
+
+{if empty($theme_settings.plugins_shop_js_footer) || !empty($theme_settings.exclusions_shop_js_footer)}
+    {if !empty($theme_settings.exclusions_shop_js_footer) && !empty($theme_settings.plugins_shop_js_footer)}
+        {$exclusions = ","|explode:$theme_settings.exclusions_shop_js_footer}
+    {/if}
+    <!-- plugin hook: 'frontend_head' -->
+    {* @event frontend_head.%plugin_id% *}
+
+    {foreach $frontend_head as $_key => $_}
+        {if !empty($exclusions)}
+            {$plugin_id = $_key}
+            {if substr($plugin_id, -7) == '-plugin'}
+                {$plugin_id = substr($plugin_id, 0, -7)}
+            {/if}
+            {if !in_array($plugin_id, $exclusions)}{continue}{/if}
+        {/if}
+        {$_}
+    {/foreach}
+{/if}
+{/strip}

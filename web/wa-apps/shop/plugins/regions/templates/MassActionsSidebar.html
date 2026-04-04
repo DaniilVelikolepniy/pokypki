@@ -1,0 +1,83 @@
+{if ($wa->whichUI() == '2.0')}
+    <div class="sidebar width-auto right flexbox blank s-scroll-y" id="mass-actions-sidebar">
+        <h6 class="heading custom-p-16 custom-pl-0">
+            Организовать
+            <span class="js-selected_count count indicator invisible custom-ml-24 badge yellow">0</span>
+            <i class="fas fa-spinner wa-animation-spin loading invisible js-loading"></i>
+        </h6>
+        <div class="hr"></div>
+        <ul class="menu large custom-mt-0">
+            <li class="js-action" data-action="clone">
+                <a href="#">
+                    <i class="fas fa-copy custom-mr-4"></i>
+                    Создать дубликат
+                </a>
+            </li>
+            <li class="js-action" data-action="enable">
+                <a href="#">
+                    <i class="fas fa-regular fa-check custom-mr-4"></i>
+                    Включить
+                </a>
+            </li>
+            <li class="js-action" data-action="disable">
+                <a href="#">
+                    <i class="fas fa-times custom-mr-4"></i>
+                    Выключить
+                </a>
+            </li>
+            <li class="js-action" data-action="makePopular">
+                <a href="#">
+                    <i class="fas fa-star custom-mr-4"></i>
+                    Популярный
+                </a>
+            </li>
+            <li class="js-action" data-action="makeUnpopular">
+                <a href="#">
+                    <i class="fas fa-star-half-alt custom-mr-4"></i>
+                    Непопулярный
+                </a>
+            </li>
+            {if $show_assign_data_button}
+                <li class="js-action" data-action="assignData">
+                    <a href="#">
+                        <i class="fas fa-sync custom-mr-4"></i>
+                        Заполнить данные
+                    </a>
+                </li>
+            {/if}
+            <li class="js-action" data-action="delete">
+                <a href="#">
+                    <i class="fas fa-minus-circle custom-mr-4"></i>
+                    Удалить
+                </a>
+            </li>
+        </ul>
+    </div>
+{else}
+    <div class="float-right" id="mass-actions-sidebar">
+        <div class="block">
+            <h6 class="heading">
+                <span class="js-selected_count count indicator invisible">0</span>
+                Организовать
+                <i class="icon16 loading js-loading invisible"></i>
+            </h6>
+            <ul class="menu-v with-icons">
+                <li class="js-action" data-action="clone"><a href="#"><i class="icon16 split"></i>Создать дубликат</a>
+                </li>
+                <li class="js-action" data-action="enable"><a href="#"><i class="icon16 yes"></i>Включить</a></li>
+                <li class="js-action" data-action="disable"><a href="#"><i class="icon16 no"></i>Выключить</a></li>
+                <li class="js-action" data-action="makePopular"><a href="#"><i class="icon16 star-hover"></i>Популярный</a>
+                </li>
+                <li class="js-action" data-action="makeUnpopular"><a href="#"><i class="icon16 star-empty"></i>Непопулярный</a>
+                </li>
+                {if $show_assign_data_button}
+                    <li class="js-action" data-action="assignData"><a href="#"><i class="icon16 update"></i>Заполнить данные</a>
+                    </li>
+                {/if}
+                <li class="js-action" data-action="delete"><a href="#"><i class="icon16 delete"></i>Удалить</a></li>
+            </ul>
+        </div>
+    </div>
+{/if}
+
+

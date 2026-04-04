@@ -1,0 +1,15 @@
+cec1414bfa067074a712abf5f4ddfe2e *img/invoice16.png
+a285da79a1cf95556e4eb1fd40059097 *lib/.htaccess
+8029f7b0d38c8207488dda2eeeecf933 *lib/actions/printform/shopConsignmentruPluginPrintformDisplay.action.php
+e97f629a69e122da284e0cb428abfe12 *lib/config/build.php
+745062e91302c056b458880985b0f99c *lib/config/plugin.php
+28783d5ce1140f8a5da83b12b6500808 *lib/config/requirements.php
+5bec6044fb8efad65390300eafbf2981 *lib/config/settings.php
+d9a2e5f680b77c695beecfda52e7edb6 *lib/config/shop_support.json
+2cf65873d2f5dede06a37dd056a2ea3b *lib/shopConsignmentru.plugin.php
+ccb9c1d96f29248b9fc3591c39fc3422 *lib/updates/1431521862.php
+a285da79a1cf95556e4eb1fd40059097 *templates/.htaccess
+9cbd624243ee6e0c2a61ec493cc1c3f7 *templates/actions/printform/PrintformDisplay.html
+4373496270b3424eb338cce8713086bb *templates/actions/printform/css/printform.css
+b3730575da19db57d57d71a465081862 *templates/actions/printform/js/printform.js
+9db8226d627ea965e03c96a766383952 *templates/actions/printform/template.html

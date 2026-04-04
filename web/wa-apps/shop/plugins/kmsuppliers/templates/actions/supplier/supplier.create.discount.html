@@ -1,0 +1,82 @@
+<div data-kmsupplier-settings-tab="discount" class="field-group">
+    <div class="block">
+        <div class="field">
+            <div class="name">Минимальная наценка на артикул, %</div>
+            <div class="value">
+                <input type="text" name="supplier[settings][min_markup_percent]" value="{$supplier.settings.min_markup_percent|default:0|escape}"/>
+                <p class="hint">По-умолчанию применяется к цене закупки всех артикулов, на которые нет собственной наценки. Может быть переопределена для товара, категории, бренда.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Минимальная наценка на артикул, руб.</div>
+            <div class="value">
+                <input type="text" name="supplier[settings][min_markup_rub]" value="{$supplier.settings.min_markup_rub|default:0|escape}"/>
+                <p class="hint">Если после вычисления процентной наценки результат будет меньше, чем указано выше - будет применена минимальная наценка на товар в рублях. По-умолчанию применяется к цене закупки всех артикулов, на которые нет собственной наценки. Может быть переопределена для товара, категории, бренда.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Округление</div>
+            {if !isset($supplier.settings.round)}{$supplier.settings.round = 1}{/if}
+            <div class="value">
+                <label><input type="radio" name="supplier[settings][round]" value="0" {if $supplier.settings.round == 0}checked="checked"{/if}> Не округлять
+            </div>
+            <div class="value">
+                <label><input type="radio" name="supplier[settings][round]" value="1" {if $supplier.settings.round == 1}checked="checked"{/if}/> Округлять вверх</label>
+            </div>
+            <div class="value">
+                <label><input type="radio" name="supplier[settings][round]" value="2" {if $supplier.settings.round == 2}checked="checked"{/if}/> Округлять вниз</label></label>
+            </div>
+        </div>
+
+        {if !isset($supplier.settings.round_to)}{$supplier.settings.round_to = 1}{/if}
+        <div class="field">
+            <div class="name">Округлять до</div>
+            <div class="value"><select name="supplier[settings][round_to]" id="round_to">
+                {$t = array(1, 10, 100, 1000)}
+                {foreach $t as $v}
+                <option value="{$v}" {if $v == $supplier.settings.round_to}selected="selected"{/if}>{$v}</option>
+                {/foreach}
+            </select></div>
+        </div>
+
+        <div class="field">
+            <div class="name">Общая скидка на весь прайс-лист (%)</div>
+            <div class="value"><input type="text" name="supplier[settings][discount]" value="{$supplier.settings.discount|default:''|escape}"/><p class="hint">Применяется для цены закупки в прайс-листе поставщика.</p></div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                Скидки на группы артикулов (имеет больший приоритет чем общая скидка)
+                <p class="hint">Бренд/категория/другой признак группировки должен быть в каждой строке прайса вместе с артикулом.</p>
+            </div>
+            <div class="value">
+                {if isset($supplier) && !empty($supplier.discounts)}
+                {foreach $supplier.discounts as $name => $amount}
+                <div>
+                    <span><input type="text" placeholder="Бренд/Категория" name="supplier[discounts][{$name|default:''|escape}][name]" value="{$name|default:''|escape}"/></span>
+                    <span><input type="text" class="narrow" placeholder="Скидкa в %" name="supplier[discounts][{$name|default:''|escape}][amount]" value="{$amount|default:''|escape}"/></span>
+                    <span><a href="javascript:void();" data-kmsupplier-action="delete-discount"><i class="icon16 delete"></i></a></span>
+                </div>
+                {/foreach}
+                {else}
+                {*for $i = 0 to 1*}
+                <div data-kmsupplier-new-discount="0">
+                    <span><input type="text" placeholder="Бренд/Категория" name="supplier[discounts][0][name]"/></span>
+                    <span><input type="text" class="narrow" placeholder="Скидкa в %" name="supplier[discounts][0][amount]"/></span>
+                </div>
+                {*/for*}
+                {/if}
+                <div>
+                    <a href="javascript:void(0)" data-kmsupplier-action="add-discount-row" class="inline-link"><b><i>Добавить</i></b></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Общая наценка на весь прайс-лист (%)</div>
+            <div class="value"><input type="text" name="supplier[settings][purchase_markup]" value="{$supplier.settings.purchase_markup|default:''|escape}"/><p class="hint">Применяется для цены закупки в прайс-листе поставщика. Например может быть использована для добавления НДС.</p></div>
+        </div>
+    </div>
+</div>

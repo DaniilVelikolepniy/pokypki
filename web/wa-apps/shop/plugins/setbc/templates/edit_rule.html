@@ -1,0 +1,119 @@
+<form id="setbc-edit-rule" method="post" action="?plugin=setbc&action=saverule">
+	<input id="rule-id" type="hidden" name="rule[data][id]" value="{if $rule}{$rule.id|escape}{else}new{/if}">
+	<input type="hidden" name="rule[data][sort]" value="{if $rule}{$rule.sort|escape}{/if}">
+	<input type="text" id="rule-name" class="long bold s-product-name-input" name="rule[data][name]" value="{if $rule}{$rule.name|escape}{/if}" placeholder="Укажите название правила"><br><br>
+	<textarea name="rule[data][description]" cols="55" rows="5" maxlength="256" placeholder="[`Комментарий к правилу (не более 256 символов)`]">{if $rule}{$rule.description|escape}{/if}</textarea><br>
+	{if $rule && !$rule.status}
+        <div class="setbc-attention">
+            [`В этом правиле содержатся условия и/или действия которые используют уже удаленные из вашего магазина значения. Проверьте заданные условия и/или действия и сохраните правило`]
+        </div>
+	{/if}
+	<br><select name="rule[data][group_id]">
+		{foreach $groups as $group}
+			<option value="{$group.id}" {if $group.id==$group_id}selected{/if}>{$group.name|escape}</option>
+		{/foreach}
+	</select>
+	<br><span class="hint">[`Выберите к какой групп отнести правило`]</span>
+	<hr>
+	<strong>[`Условия выполнения правила`]:</strong><br><br>
+	<div>
+		<i class="icon16 routing"></i> <i>[`Проверять все условия с использованием логического`]</i>
+		<select id="setbc-condition-merge" name="rule[data][merge]">
+			<option value="AND" {if $rule && $rule.merge=="AND"}selected{/if}>[`И`]</option>
+			<option value="OR" {if $rule && $rule.merge=="OR"}selected{/if}>[`ИЛИ`]</option>
+		</select>&nbsp;&nbsp;&nbsp;
+		<span toval="AND" class="hint" {if $rule && $rule.merge=="OR"}style="display: none;"{/if}><i class="icon10 info"></i>[`Будут отобраны товары удовлетворяющие всем заданным условиям`]</span>
+		<span toval="OR" class="hint" {if $rule && $rule.merge!="OR"}style="display: none;"{/if}><i class="icon10 info"></i>[`Будут отобраны товары удовлетворяющие любому из заданных условий`]</span>
+	</div>
+	<div id="setbc-rule-conditions">
+		{if $rule}
+			{foreach $rule.conditions as $ccount=>$condition}
+				{include './tr_condition.html'}
+			{/foreach}
+		{/if}
+	</div>
+	<br><br><a href="#/setbc/addcondition/" id="a_add_condition" count="{if isset($ccount)}{$ccount+1}{else}0{/if}" class="js-action inline-link setbc-runner"><i class="icon16 add"></i>[`Добавить условие`]</a>
+	{if $rule}
+		<div class="float-right" style="display:inline-block">
+			<span class="small"><i class="icon16 loading" style="display: none;"></i><i class="icon16 info"></i><a href="#/setbc/inforule/" class="js-action inline-link" rule_id="{$rule.id}">[`Посмотреть товары удовлетворяющие всем условиям`]</a></span>
+		</div>
+	{/if}
+	<hr>
+	<strong>[`Действия для товаров соответствующих заданным условиям`]</strong><br>
+	<div id="setbc-rule-actions">
+		<ul class="setbc-ul-actions">
+			{if $rule}
+				{foreach $rule.actions as $acount=>$action}
+					{include './tr_action.html' atype='action'}
+				{/foreach}
+			{/if}
+		</ul>
+	</div>
+	<br><br><a href="#/setbc/addaction/" count="{if isset($acount)}{$acount+1}{else}0{/if}" class="js-action inline-link setbc-runner" mode="action"><i class="icon16 add"></i>[`Добавить действие`]</a>
+	<hr>
+	<strong>[`Действия для товаров НЕ соответствующих заданным условиям`]</strong><br>
+	<div id="setbc-rule-reactions">
+		<ul class="setbc-ul-actions">
+			{if $rule}
+				{foreach $rule.reactions as $acount=>$action}
+					{include './tr_action.html' atype='reaction'}
+				{/foreach}
+			{/if}
+		</ul>
+	</div>
+	<br><br><a href="#/setbc/addaction/" count="{if isset($acount)}{$acount+1}{else}0{/if}" class="js-action inline-link setbc-runner" mode="reaction"><i class="icon16 add"></i>[`Добавить действие`]</a><br><br>
+	<hr>
+		{$exclude_set_control}
+		{$rule_mode_control}
+	<hr>
+	{if $rule}
+		<div class="field">
+			<div class="name">[`Последний запуск правила`]</div>
+			<div id="setbc-last-run-info" class="value">{if $rule && $rule.last_run}{$rule.last_run|wa_datetime:'humandatetime'}{else}[`Информация о запуске правила отсутствует`]{/if}</div>
+		</div>
+		<hr>
+	{/if}
+	<div class="dialog-buttons" style="position: inherit;">
+		<div class="float-left" style="display:inline-block">
+			<a href="#/setbc/saverule/" id="create-button" class="button green js-action inline-link setbc-runner">{if $rule}<i class="icon16 disk"></i><i class="icon16 loading hidden"></i><i class="icon16 yes" style="display: none;"></i> &nbsp;&nbsp;[`Cохранить`]{else}[`Создать`]{/if}</a>&nbsp;&nbsp;или&nbsp;&nbsp;<a href="#/setbc/cancelrule" class="js-action inline-link cancel setbc-runner">{if $rule}закрыть{else}отмена{/if}</a>
+		</div>
+		{if $rule}
+			<div  id="rule-links" class="float-right" style="display:inline-block">
+				{if $rule && ($rule.mode=='on' || $rule.mode == 'hand')}
+					<span class="setbc-rule-result small" style="display:none;"></span>
+					<i class="icon16 loading setbc-rules-loading-img" style="display:none;"></i>
+					<span id="setbc-rule-runner"><i class="icon16 play setbc-rules-i-play"></i><a id="setbc-rule-a-run" href="#/setbc/runrule/" rule_id="{$rule.id}" group_id="{$rule.group_id}" class="js-action inline-link setbc-runner">[`Выполнить`]</a></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				{/if}
+				{if $rule}
+					<span class="small"><i class="icon16 split"></i><a href="#/setbc/copyrule/" class="js-action inline-link setbc-runner"">[`Создать новое на основе этого`]</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+				{/if}
+				<span class="small"><i class="icon16 trash"></i><a href="#/setbc/delrule/" class="js-action inline-link setbc-runner" rule_id="{$rule.id|escape}">[`Удалить правило`]</a></span>
+			</div>
+		{/if}
+	</div>
+	{if $rule}
+		<div id="cron-desc">
+			<hr>
+			<span>Для автоматического запуска только этого правила используйте команду в вашем планировщике заданий:<br><br><i>[путь до интерпретатора PHP]<strong>/php &nbsp;&nbsp;{$path|escape}/cli.php shop setbcPlugin -id {$rule.id|escape}</strong></i></span>
+			<br><br><span class="gray">Путь до интерпретатора php, а так же информацию о том, как создавать задания для cron, вы можете уточнить у своего хостинг-провайдера</span>
+		</div>
+	{/if}
+</form>
+<style>
+	.setbc-ac { margin-right: 15px; display:inline-block; }
+	.setbc-control { margin-right: 15px; display:inline-block; }
+</style>
+<script>
+	$('.setbc-ul-actions').sortable({
+		axis: 'y',
+		delay: 150,
+		update: function () {
+			var we = $(this);
+			var sorted = $(this).find('li');
+			var sdata = [];
+			sorted.each(function (indx) {
+				$(this).find('input.setbc-action-sort').val(indx);
+			});
+		},
+	});
+</script>

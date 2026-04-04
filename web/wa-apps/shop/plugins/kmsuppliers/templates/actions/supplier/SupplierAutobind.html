@@ -1,0 +1,233 @@
+{if isset($errors)}
+    <div class="block double-padded errormsg">{$errors}</div>
+{else}
+    {if isset($deleted)}
+        <div class="block double-padded">
+            <!--<div class="float-right">-->
+            <!--<ul class="menu-h with-icons">-->
+            <!--<li><a href="#/supplier/delete/{$supplier.id}" data-kmsupplier-action="restore" data-kmsupplier-id="{$supplier.id}"><i class="icon16 delete"></i>Восстановать</a></li>-->
+            <!--</ul>-->
+            <!--</div>-->
+            <h1>"{$supplier.name|escape}" УДАЛЕН</h1>
+        </div>
+    {else}
+        <div class="block double-padded bordered-bottom">
+            <div class="float-right">
+                <ul class="menu-h with-icons">
+                    <li><a href="#/supplier/{$supplier.id}"><i class="icon16 larr"></i>Назад</a></li>
+                </ul>
+            </div>
+            <h1>{$supplier.name|escape}</h1>
+        </div>
+        <div class="block double-padded">
+            <form action="?plugin=kmsuppliers&module=supplier&action=autobindskus" data-kmsupplier-action="applyrules" class="applyrules" target="kmsuppliers-upload-filecsv" method="post" enctype="multipart/form-data">
+                <div class="fields">
+                    <div class="field">
+                        <div class="name">Выберите правило, которому должен удовлетворять артикул поставщика и магазина</div>
+                        <div class="value">
+                            <ul class="tabs">
+                                <li class="selected" data-kmsupplier-action-show-tab="sku"><a href="#">на основе кода артикула магазина</a></li>
+                                <li data-kmsupplier-action-show-tab="name"><a href="#">на основе наименования артикула магазина</a></li>
+                                <li data-kmsupplier-action-show-tab="others"><a href="#">другие</a></li>
+                            </ul>
+                            <div class="fields form tab-content">
+                                <div data-kmsupplier-tab="sku" class="field-group">
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="article"/>
+                                            Код артикула магазина полностью совпадает с артикулом поставщика
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="containssupplierarticle"/>
+                                            Код артикула магазина содержит артикул поставщика
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="containsshoparticle"/>
+                                            Артикул поставщика содержит код артикула магазина
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="partlyarticle"/>
+                                            Код артикула магазина и артикул поставщика совпадают учитывая префикс и/или постфикс
+                                            <span class="input-param small">префикс: <input type="text" name="autobindrule_params[prefix]"/></span>
+                                            <span class="input-param small">постфикс: <input type="text" name="autobindrule_params[postfix]"/></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div data-kmsupplier-tab="name" class="field-group" style="display: none;">
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="articlename"/>
+                                            Наименование артикула магазина полностью совпадает с артикулом поставщика
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="containssupplierarticlename"/>
+                                            Наименование артикула магазина содержит артикул поставщика
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="containsshoparticlename"/>
+                                            Артикул поставщика содержит наименование артикула магазина
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="partlyarticlename"/>
+                                            Наименование артикула магазина и артикул поставщика совпадают учитывая префикс
+                                            <span class="input-param small">префикс: <input type="text" name="autobindrule_params[prefix_name]"/></span>
+                                            <span class="input-param small">постфикс: <input type="text" name="autobindrule_params[postfix_name]"/></span>
+                                        </label>
+                                    </div>
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="containsnamearticle"/>
+                                            В описании артикула поставщика присутствует наименование артикула магазина
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div data-kmsupplier-tab="others" class="field-group" style="display: none;">
+                                    <div class="block half-padded">
+                                        <label>
+                                            <input type="radio" name="autobindrule" value="feature"/>
+                                            Артикул поставщика содержится в характеристике товара
+                                            <span class="input-param small">характеристика:
+                                                <select name="autobindrule_params[feature_id]">
+                                                    <option value="0">---</option>
+                                                    {foreach $features as $f}
+                                                        <option value="{$f.id}">{$f.name} ({$f.code})</option>
+                                                    {/foreach}
+                                                </select>
+                                            </span>
+                                        </label>
+                                        <p class="hint">
+                                            Поиск по полному совпадению текстового значения характеристики и артикула постащика
+                                        </p>
+                                    </div>
+                                     <div class="block half-padded">
+                                         <label>
+                                             <input type="radio" name="autobindrule" value="csvfile"/>
+                                             Используя файл сопоставления:
+                                             {if $csv_bind_total}<span class="input-param small"><span class="highlighted">В таблице связей загружено {$csv_bind_total} сопоставлений для этого поставщика. Вы можете продолжить работать с ними или загрузить новый файл.</span></span>{/if}
+                                             <div class="input-param small upload-price" data-kmsupplier-upload-price="true">
+                                                 csv файл (разделитель ",", кодировка "UTF-8"): <input type="file" name="csvfile_file" data-kmsupplier-upload-price="file"/> <button data-kmsupplier-action="upload-price" style="display: none;">загрузить файл</button>
+                                             </div>
+
+                                             <span class="input-param small">
+                                                 "идентификатор из магазина" :
+                                                 <select name="autobindrule_params[csvfile_shop_id]">
+                                                    <option value="{shopKmsuppliersPluginAutobind::CSVBIND_TYPE_SKU_ID}">ID артикула</option>
+                                                    <option value="{shopKmsuppliersPluginAutobind::CSVBIND_TYPE_PRODUCT_ID}">ID товара</option>
+                                                    <option value="{shopKmsuppliersPluginAutobind::CSVBIND_TYPE_SKU_SKU}">код артикула</option>
+                                                    <option value="{shopKmsuppliersPluginAutobind::CSVBIND_TYPE_SKU_NAME}">наименование артикула</option>
+                                                    <option value="{shopKmsuppliersPluginAutobind::CSVBIND_TYPE_PRODUCT_NAME}">наименование товара</option>
+                                                </select>
+                                             </span>
+                                         </label>
+                                         <p class="hint">
+                                             Файл должен содержать 2 колонки без заголовков. В первой колонке должен быть "артикул поставщика", во второй - "идентификатор из магазина". <b>Работает только с форматом UTF-8 без BOM</b>.
+                                         </p>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                        {*<div class="value">
+                            <label><input type="radio" name="autobindrule" value="nameproduct"/> В описании артикула поставщика присутствует наименование товара магазина</label>
+                        </div>
+                        <div class="value">
+                            <label><input type="radio" name="autobindrule" value="feature"/> В описании артикула поставщика присутствует значение характеристики: </label>
+                            <div class="small value">
+                                <select name="autobindrule_params[feature]">
+                                    <option value="">---</option>
+                                </select>
+                            </div>
+                        </div>*}
+                    </div>
+                    <div class="field">
+                        <div class="name">Количество артикулов</div>
+                        <div class="value">
+                            <input type="text" name="autobindrule_params[articles_count]" value="300" placeholder="300"/>
+                            <p class="hint small">Чем больше артикулов, тем медленнее будет происходить поиск и сохранение.</p>
+                        </div>
+                        <div class="value">
+                            <label><input type="checkbox" name="autobindrule_params[use_indesex]" value="1"/> Создавать индексы</label>
+                            <p class="hint small">При большом количестве артикулов в магазине эта настройка может замедлять поиск, а может и нет. Все зависит от настроек вашего сервера и удачи. Пробуйте.</p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="value submit">
+                            <input type="hidden" name="id" value="{$supplier.id}"/>
+                            <input type="submit" class="button blue" value="Поиск">
+                        </div>
+                    </div>
+                </div>
+                {$wa->csrf()}
+            </form>
+
+            <iframe style="display: none;" frameborder="0" name="kmsuppliers-upload-filecsv" id="kmsuppliers-upload-filecsv-iframe"></iframe>
+
+            <div class="block" data-kmsupplier="skus">
+                {include './SupplierAutobindskus.html' inline}
+            </div>
+
+        </div>
+        <script>
+            "use strict";
+            (function () {
+                var $upload_wrapper = $('[data-kmsupplier-upload-price="true"]'),
+                    $upload_input = $upload_wrapper.find('[data-kmsupplier-upload-price="file"]'),
+                    $upload_progress = $upload_wrapper.find('[data-kmsupplier-upload-price="progress"]'),
+                    $upload_error = $upload_wrapper.find('[data-kmsupplier-upload-price="error"]'),
+                    $upload_result = $upload_wrapper.find('[data-kmsupplier-upload-price="result"]'),
+                    supplier_id = parseInt('{$supplier.id}'),
+                    file_uploading = false,
+                    $iframe = $('#kmsuppliers-upload-filecsv-iframe');
+
+                $('[data-kmsupplier-action-show-tab]').on('click', function(e) {
+                    e.preventDefault();
+
+                    var $li = $(this),
+                        tab = $li.data('kmsupplier-action-show-tab');
+
+                    $li.addClass('selected').siblings().removeClass('selected');
+
+                    $('[data-kmsupplier-tab="'+tab+'"]').show().siblings().hide();
+                });
+                $('[data-kmsupplier-action="related"]').on('click', function (e) {
+                    e.preventDefault();
+                    $.wa.shopKmSuppliers.relatedSku(this, function (){});
+                });
+
+                $('[data-kmsupplier-action="exclude"]').on('change', function () {
+                    $.wa.shopKmSuppliers.excludeSku(this, function (){});
+                });
+
+                $('form[data-kmsupplier-action="applyrules"]').on('submit', function (e) {
+                    var $this = $(this),
+                        $loading = $.wa.shopKmSuppliers.showLoading($this.find('input[type="submit"]')),
+                        $skus_wrapper = $('[data-kmsupplier="skus"]');
+
+                    $skus_wrapper.empty();
+
+                    $iframe.on('load', function () {
+                        $upload_progress.hide();
+                        var data =$(this).contents().find('body').html();
+                        $skus_wrapper.html(data);
+                        $loading.remove();
+                    });
+                });
+
+            }());
+        </script>
+    {/if}
+{/if}
+<div class="clear-both"></div>

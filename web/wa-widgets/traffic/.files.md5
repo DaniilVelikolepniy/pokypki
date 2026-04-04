@@ -1,0 +1,13 @@
+f3e4c802b31734e93b7e27fc1cffb2d4 *img/traffic.png
+a285da79a1cf95556e4eb1fd40059097 *lib/.htaccess
+ae5170f9f072425c647bcb44c2a552fd *lib/config/build.php
+62f96e9ec8c8ebd3f0ed70bac340e58b *lib/config/settings.php
+cbe5989e953dc53ac2cab1534c901b48 *lib/config/widget.php
+007564e489d2086eaed41781aa112956 *lib/traffic.widget.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+9a3b16f50c817781bdeb692ad7fe1c70 *locale/en_US/LC_MESSAGES/widget_traffic.mo
+d105388dbead681483872421d22a54e3 *locale/en_US/LC_MESSAGES/widget_traffic.po
+d985199b698852371f12fabc770e0600 *locale/ru_RU/LC_MESSAGES/widget_traffic.mo
+bfa911d5a2d94cbe245f6b65f86c2b25 *locale/ru_RU/LC_MESSAGES/widget_traffic.po
+a285da79a1cf95556e4eb1fd40059097 *templates/.htaccess
+566704758311ac89c6c1f3f52a515ec1 *templates/Default.html

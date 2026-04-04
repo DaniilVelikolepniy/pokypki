@@ -1,0 +1,117 @@
+<style>
+    .related-supplier-skus {
+        margin: 0;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .kmsupplier-supplir-sku {
+        padding: 5px 0 5px;
+    }
+    .kmsupplier-supplir-sku--disable {
+        font-style: italic;
+        color: gray;
+    }
+    .kmsupplier-supplir-sku--delete {
+        color: red;
+    }
+
+    .kmsupplier-supplir-sku span,
+    .kmsupplier-supplir-sku a {
+        margin-left: 10px;
+    }
+</style>
+<div class="field" data-kmsupplier-shopskuid="{$shopskuid}">
+    <div class="name" style="display: block;">Артикулы поставщиков</div>
+    <div class="value">
+        <ul class="related-supplier-skus" data-kmsupplier="related-supplier-skus">
+            {if $km_sskus}
+            {foreach $km_sskus as $km_ssku}
+            <li data-kmsupplier-skuid="{$km_ssku['id']}"
+                title="{if empty($km_suppliers[$km_ssku['supplier_id']]['enable'])}Поставщик неактивен{/if}
+                {if !empty($km_suppliers[$km_ssku['supplier_id']]['delete'])}Поставщик удален{/if}"
+                class="kmsupplier-supplir-sku
+                {if empty($km_suppliers[$km_ssku['supplier_id']]['enable'])}kmsupplier-supplir-sku--disable{/if}
+                {if !empty($km_suppliers[$km_ssku['supplier_id']]['delete'])}kmsupplier-supplir-sku--delete{/if}">
+                {$km_ssku['article']|escape} <span class="hint">({$km_suppliers[$km_ssku['supplier_id']]['name']|escape})</span> <a
+                    href="#"><i class="icon16 delete"></i></a>
+            </li>
+            {/foreach}
+            {/if}
+        </ul>
+        {if $km_suppliers}
+        <div data-kmsupplier="product-search" style="margin: 10px 0;">
+            <div data-kmsupplier="product-search-result" class="search-result">
+                <input type="search" style="width: 200px!important;" placeholder="Добавить артикул поставщика"
+                       data-kmsupplier-action="product-search">
+            </div>
+        </div>
+        {else}
+        <p class="hint">Нет ни одного доступного поставщика. <a
+                href="{$wa_app_url}?plugin=kmsuppliers#/supplier/create/" target="_blank">Добавить</a></p>
+        {/if}
+    </div>
+</div>
+<script>
+    (function ($) {
+        var $wrapper = $('[data-kmsupplier-shopskuid="{$shopskuid}"]'),
+                $search = $wrapper.find('[data-kmsupplier-action="product-search"]'),
+                $skus_wrapper = $wrapper.find('[data-kmsupplier="related-supplier-skus"]'),
+                $product_wrapper = $search.find('[data-kmsupplier="product-search-result"]'),
+                shop_sku_id = parseInt($wrapper.data('kmsupplier-shopskuid')),
+                $loading = $('<i class="icon16 loading">');
+
+        $search.off('**').autocomplete({
+            source: '?plugin=kmsuppliers&module=sku&action=autocomplete&id=' + shop_sku_id,
+            minLength: 3,
+            delay: 300,
+            select: function (event, ui) {
+                $search.after($loading);
+                $.post(
+                        '?plugin=kmsuppliers&module=sku&action=bind',
+                        {
+                            id: ui.item.id,
+                            shop_sku_id: shop_sku_id,
+                            type: 'Shop'
+                        },
+                        function (r) {
+                            $loading.remove();
+                            if (r.status === 'ok') {
+                                var $new_sku = $('<li data-kmsupplier-skuid="' + r.data.id + '" class="kmsupplier-supplir-sku" style="display:none;">' + r.data.article + '<span class="hint">(' + r.data.supplier_name + ')</span> <a href="#"><i class="icon16 delete"></i></a></li>');
+
+                                $skus_wrapper.append($new_sku.show(400));
+                                $search.val('').focus();
+                            }
+                        },
+                        'json'
+                );
+                return false;
+            },
+            close: function (event, ui) {
+            }
+        });
+
+        $skus_wrapper.on('click', 'a', function (e) {
+            e.preventDefault();
+            var $this = $(this),
+                    $wrapper = $this.closest('[data-kmsupplier-skuid]');
+
+            $this.after($loading);
+            $.post(
+                    '?plugin=kmsuppliers&module=sku&action=unbind',
+                    {
+                        id: parseInt($wrapper.data('kmsupplier-skuid'))
+                    },
+                    function (r) {
+                        $loading.remove();
+                        if (r.status === 'ok') {
+                            $wrapper.hide(function () {
+                                $wrapper.remove();
+                            });
+                        }
+                    },
+                    'json'
+            );
+        });
+    }(jQuery));
+</script>

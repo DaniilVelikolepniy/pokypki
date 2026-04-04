@@ -1,0 +1,72 @@
+<h3>Автоматическое обновление</h3>
+
+<div class="field-group">
+
+    <div class="field">
+        <div class="name">Включить</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->cli.enable|default:false}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[cli][enable]"
+                            value="0">
+                    <input
+                            id="cli_enable"
+                            type="checkbox"
+                            name="shop_kmsuppliers[cli][enable]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Вкл" data-off-text="Выкл">
+                    {if $ssum}Вкл{else}Выкл{/if}
+                </span>
+                </li>
+            </ul>
+        </div>
+
+        {if $ssum}
+            <div class="value highlighted">
+                {if $kmsettings->last_cli|default:false}Последний запуск {$kmsettings->last_cli|wa_datetime:humandatetime}
+                {else}Еще не запускалось
+                {/if}
+            </div>
+        {/if}
+    </div>
+
+    <div class="field">
+        <div class="name">Команды для запуска</div>
+        <div class="value">
+            <code>{' '|implode:$kmsettings->getCronJobInfo()}</code>
+        </div>
+        <p class="value hint">
+            Данная команда запустит обновление каждый день в 10 часов утра. Если вам необходимо изменить время, то вы можете воспользоваться
+            <a href="https://crontab-generator.org/" target="_blank"
+               rel="nofollow">генератором команд cron</a>. Выполняемая команда:
+            <code>{$kmsettings->getCronJobInfo('app')} {$kmsettings->getCronJobInfo('command')}</code>
+        </p>
+        <p class="value hint">
+            Так же возможны команды:<br>
+            <code style="border-bottom: 1px dashed">{$kmsettings->getCronJobInfo('app')} {$kmsettings->getCronJobInfo('command')} do</code> - только сам импорт, без применения (скачивание и обработка прайсов)<br>
+            <code style="border-bottom: 1px dashed">{$kmsettings->getCronJobInfo('app')} {$kmsettings->getCronJobInfo('command')} apply --import IMPORT_ID</code> - только применение импорта, обязательно нужно указать идентификатор импорта<br>
+            <code style="border-bottom: 1px dashed">{$kmsettings->getCronJobInfo('app')} {$kmsettings->getCronJobInfo('command')} revert --import IMPORT_ID</code> - только отмена импорта, обязательно нужно указать идентификатор импорта
+            <br>
+            Передав параметр <code>--profile PROFILE_ID</code>, вы сможете использовать для ранее сохраненный профиль настроек, иначе будут использоваться настройки по-умолчанию.
+            <br>
+            Передав параметр <code>--suppliers SUPPLIERS_IDS</code>, вы сможете выбрать от каких поставщиков обновлять (идентификаторы через запятую без пробелов), иначе будут использоваться настройки по-умолчанию.
+        </p>
+    </div>
+
+    <div class="field">
+        <div class="name">Отправлять письмо с результатом после импорта на почту</div>
+        <div class="value">
+            <input type="text" name="shop_kmsuppliers[cli][mail_to]"
+                   value="{$kmsettings->cli.mail_to|default:''|escape}"/>
+            <p class="hint">Добавьте свой email. После каждого импорта на него будет отсылаться письмо с кратким результатом.</p>
+        </div>
+    </div>
+
+</div>

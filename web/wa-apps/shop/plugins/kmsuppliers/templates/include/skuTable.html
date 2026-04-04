@@ -1,0 +1,60 @@
+<table class="zebra double-padded skus">
+    <thead>
+    <tr class="header" data-kmsupplier-skuid="all">
+        <th>Поставщик</th>
+        <th>Артикул</th>
+        <th>Описание</th>
+        <th>Артикул магазина</th>
+        <th style="white-space: nowrap;" class="small">
+            <label><input type="checkbox" data-kmsupplier-action="check-all"
+                   title="Выделить все"> Выделить все</label>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $articles as $art}
+    <tr data-kmsupplier-skuid="{$art.article_id}" data-kmsupplier-id="{$art.supplier_id}"
+        data-kmsupplier-shopskuid="{$art.product_sku_id}">
+        <td>{$art.supplier_name|escape}</td>
+        <td style="width: 20%;">
+            {if $art.product_id}<a href="#" data-kmsupplier-action="supplierskustat">{/if}
+            {$art.article|escape}
+            {if $art.product_id}</a>{/if}
+        </td>
+        <td style="width: 30%;" class="small">{$art.description|escape}</td>
+        <td style="width: 40%;">
+            {if $art.product_id}
+            {if $art.product_sku_name}
+            {$sku_name = $art.product_sku_name|cat:' / '|cat:$art.product_sku_sku}
+            {else}
+            {$sku_name = $art.product_sku_sku}
+            {/if}
+            <div class="product-name" data-kmsupplier-product-id="{$art.product_id|default:0}"><a
+                    href="{$wa_app_url}?action=products#/product/{$art.product_id}/" target="_blank">{$art.product_name|escape}
+                <span class="small">({$sku_name|escape})</span></a></div>
+            {/if}
+            {if $art.exclude == 0}
+            <div data-kmsupplier="related" class="related">
+                {if $art.product_id}<a href="#" data-kmsupplier-action="related" class="inline">Поменять связь</a>
+                <a href="#" data-kmsupplier-action="related-remove" class="inline">Удалить связь</a>
+                {else}
+                <a href="#" data-kmsupplier-action="related" class="inline">Добавить связь</a>
+                {/if}
+                <div data-kmsupplier="product-search"></div>
+                <div class="float-right" style="display: none;">
+                    <a href="{$wa_app_url}?action=products#/product/new/edit" class="small inline" target="_blank">Добавить
+                        новый товар</a>
+                    <a href="#" class="small inline cancel " data-kmsupplier-action="cancel">Отмена</a>
+                </div>
+            </div>
+            {/if}
+        </td>
+        {if isset($art.supplier_name)}{/if}
+        <td class="grouped" style="text-align: left">
+            <input type="checkbox" data-kmsupplier-checked-sku="{$art.article_id}">
+        </td>
+    </tr>
+    {foreachelse}
+    {/foreach}
+    </tbody>
+</table>

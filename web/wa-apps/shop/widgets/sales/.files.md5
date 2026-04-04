@@ -1,0 +1,16 @@
+709c3565fa41afaa1c2b6f5f821b1757 *css/salesWidget-legacy.css
+e557e07622cc65c8097372be7acfd042 *css/salesWidget.css
+f70d246bc8e916785fc30b4b0bd8751f *img/sales.png
+4a743ad132a94a26f00bc7c375dd371b *js/salesWidget.js
+a285da79a1cf95556e4eb1fd40059097 *lib/.htaccess
+a436615406dc512ce1f214c44056181f *lib/config/build.php
+5dca6e3181a24690cdad7375687c9597 *lib/config/settings.php
+b4dc968d384d5378e218506131db5d89 *lib/config/widget.php
+52a74251b47f7a45d90b2bfc2c2c9938 *lib/shopSales.widget.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+4a56cacf69655271acaae7b3eeb16fae *locale/en_US/LC_MESSAGES/shop_widget_sales.mo
+0b0f575329af63d54fc7d54a5544efc6 *locale/en_US/LC_MESSAGES/shop_widget_sales.po
+a71397a98223d6c5676cce89ae028cac *locale/ru_RU/LC_MESSAGES/shop_widget_sales.mo
+6409ef9de26b0d1d3b037177cf012513 *locale/ru_RU/LC_MESSAGES/shop_widget_sales.po
+a285da79a1cf95556e4eb1fd40059097 *templates/.htaccess
+a50708647aafc0ae2b1deb374e91a51c *templates/Default.html

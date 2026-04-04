@@ -1,0 +1,82 @@
+
+{if (!empty($message))}
+    
+    
+        <tr data-id="{$message.id}" class="contactme-message-content ">
+            <td colspan="6">
+                <div class="contactme-message-div custom-p-20">
+                
+                    <table class="zebra ">
+                        
+                        <tr>
+                            <td>[`Profile`]</td>
+                            <td>{$message.profile_name}</td>
+                        </tr>
+                        <tr>
+                            <td>[`Date`]</td>
+                            <td>{$message.create_datetime|wa_datetime:"humandatetime"}</td>
+                        </tr>
+                        <tr>
+                            <td>[`Status`]</td>
+                            <td>{$message.status}</td>
+                        </tr>
+                        <tr>
+                            <td>[`Contact`]</td>
+                            <td>
+                                {if !empty($message.contact)}
+                                    <div class="d-flex">
+                                        {if !empty($message.contact['photo_url'])}
+                                            <div class="profile image24px">
+                                                <div class="image">
+                                                    <img src="{$message.contact['photo_url']}" class="userpic custom-mr-4 contactme-contact-photo"/>
+                                                </div>
+                                            </div>
+                                            
+                                        {/if}
+                                        
+                                        {if !empty($message.contact['name'])}
+                                            {$message.contact['name']}
+                                        {/if}
+                                    </div>
+                                {/if}
+                            </td>
+                        </tr>
+                        
+                        {foreach $message['values'] as $value}
+                            
+                            <tr>
+                                <td>{$value.name|escape}</td>
+                                <td>
+                                    {if $value.field_type == "email"}
+                                        <a href="mailto:{$value.value|escape}">{$value.value|escape}</a>
+                                    {elseif $value.field_type == "phone"}
+                                        <a href='tel:{$value.value|regex_replace:"/[^+0-9]/":""}'>{$value.value|escape}</a>
+                                    {elseif $value.field_type == "file"}
+                                        {if !empty($value.value)}
+                                            <a href="{$value.download_url}" download>[`Download`]</a> ({$value.value})
+                                        {else}
+                                            -
+                                        {/if}
+                                    {else}
+                                        {$value.value|escape}
+                                    {/if}
+                                
+                                </td>
+                            </tr>
+                            
+                            
+                        {/foreach}
+                        
+                        
+                    </table>
+                </div>
+                
+            </td>
+            
+            
+            
+        </tr>
+    
+{else}
+    <div>[`Message not found`]</div>
+{/if}

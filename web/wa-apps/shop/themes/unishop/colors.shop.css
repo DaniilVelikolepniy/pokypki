@@ -1,0 +1,17 @@
+.product_options .inline-select a{
+    border: 1px solid #ff7420;
+    color: #ff7420;
+}
+
+.product_options .inline-select a.selected{
+    background: #ff7420;
+}
+
+.wa-product-edit-dialog .wa-cart-section .wa-features-wrapper .wa-feature-wrapper:not(.color) .wa-variants-list .wa-variant{
+    border: 1px solid #ff7420 !important;
+    color: #ff7420 !important;
+}
+.wa-product-edit-dialog .wa-cart-section .wa-features-wrapper .wa-feature-wrapper:not(.color) .wa-variants-list .wa-variant.selected{
+    background: #ff7420 !important;
+}
+

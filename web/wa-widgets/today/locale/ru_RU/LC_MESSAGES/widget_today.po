@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: /wa-widgets/today//templates/Default.html:21
+msgid "No events today"
+msgstr "На сегодня событий нет"
+
+#: /wa-widgets/today//lib/config/widget.php:3
+msgid "Today"
+msgstr "Сегодня"
+
+#: /wa-widgets/today//lib/today.widget.php:55
+msgid "Birthday"
+msgstr "День рождения"

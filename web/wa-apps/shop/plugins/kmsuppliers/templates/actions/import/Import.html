@@ -1,0 +1,172 @@
+{if isset($errors)}
+<div class="block double-padded errormsg">{$errors}</div>
+<div class="clear"></div>
+{else}
+<div class="block double-padded bordered-bottom kmsuppliers-import-report">
+    <div class="float-right">
+        <ul class="menu-h with-icons">
+            {if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED}<li><a href="#/supplier/save/{$import.id}" data-import-action="save" data-import-id="{$import.id}"><i class="icon16 merge"></i>Применить</a></li>{/if}
+            {if $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}<li><a href="#/supplier/revert/{$import.id}" data-import-action="revert" data-import-id="{$import.id}"><i class="icon16 rotate-left"></i>Отменить</a></li>{/if}
+            {if $import.status == shopKmsuppliersPluginImportModel::STATUS_IN_PROGRESS || $import.status == shopKmsuppliersPluginImportModel::STATUS_NEW}<li><a href="#/supplier/delete/{$import.id}" data-import-action="delete" data-import-id="{$import.id}"><i class="icon16 delete"></i>Удалить</a></li>{/if}
+        </ul>
+    </div>
+    <h1>
+        Импорт. {$import.create_datetime|wa_datetime:humandatetime}
+        <span class="hint">
+        {if $import.status == shopKmsuppliersPluginImportModel::STATUS_IN_PROGRESS}данные подготовлены <i class="icon10 edit"></i>
+        {elseif $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}применен <i class="icon10 yes"></i>
+        {elseif $import.status == shopKmsuppliersPluginImportModel::STATUS_REVERTED}отменен <i class="icon10 no"></i>
+        {elseif $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVE_PROCESSING}применяется <i class="icon10 clock"></i>
+        {elseif $import.status == shopKmsuppliersPluginImportModel::STATUS_REVERT_PROCESSING}отменяется <i class="icon10 clock"></i>
+        {else}не завершен импорт данных из прайсов <i class="icon10 exclamation"></i>{/if}</span></h1>
+</div>
+<input type="hidden" name="import_id" id="import_id" value="{$import.id}"/>
+<div class="block double-padded" data-kmsupplier="skus">
+
+    {include './importinfo.include.html' inline}
+
+    <div class="block padded">
+        <h2>Артикулы</h2>
+    </div>
+
+    <ul class="tabs" data-kmsupplier="skus-tabs">
+        <li class="{if $skus=='related'}selected{/if}"><a href="#/import/{$import.id}/related" data-kmsupplier-skus="related">{*if $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}Были{else}Будут{/if*}Активные</a>
+        {if $skus=='related'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Товар, Артикул, Артикул поставщика" value="{$search|escape}"></span>
+        {/if}
+        </li>
+        <li class="{if $skus=='out'}selected{/if}"><a href="#/import/{$import.id}/out" data-kmsupplier-skus="out">Неактивные</a>
+            {if $skus=='out'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Товар, Артикул, Связанный артикул поставщика" value="{$search|escape}"></span>
+            {/if}
+        </li>
+        <li class="{if $skus=='notinimport'}selected{/if}"><a href="#/import/{$import.id}/notinimport" data-kmsupplier-skus="notinimport">Не обновятся</a>
+            {if $skus=='notinimport'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Товар, Артикул, Связанный артикул поставщика" value="{$search|escape}"></span>
+            {/if}
+        </li>
+        <li class="{if $skus=='unrelated'}selected{/if}"><a href="#/import/{$import.id}/unrelated" data-kmsupplier-skus="unrelated">Новые</a>
+        {if $skus=='unrelated'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Поиск по всем полям" value="{$search|escape}"></span>
+        {/if}
+        </li>
+        <li class="{if $skus=='excluded'}selected{/if}"><a href="#/import/{$import.id}/excluded" data-kmsupplier-skus="excluded">Исключенные</a>
+        {if $skus=='excluded'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Поиск по всем полям" value="{$search|escape}"></span>
+        {/if}
+        </li>
+    </ul>
+    <div class="tab-content small" data-kmsupplier="skus-content">
+        {if $skus=='unrelated' || $skus=='excluded'}
+        <div class="block padded hint" style="font-size: 11px;">Связать новые артикулы поставщика с артикулами магазина или добавить артикул в исключения вы можете на странице поставщика.</div>
+        <table class="zebra double-padded skus">
+            <thead>
+            <tr class="header" data-kmsupplier-skuid="all">
+                <th>Поставщик</th>
+                <th>Артикул</th>
+                <th>Описание</th>
+                {if $settings->save_full_import_history}
+                <th>Цена поставщика</th>
+                {/if}
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $articles as $art}
+            <tr data-kmsupplier-skuid="{$art.article_id}" data-kmsupplier-id="{$art.supplier_id}" data-kmsupplier-shopskuid="{$art.product_sku_id}">
+                <td style="width: 20%;"><a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$art.supplier_id}" target="_blank">{$art.supplier_name|escape}</a></td>
+                <td style="width: 20%;">{$art.article|escape}</td>
+                <td class="small">{$art.description|escape}</td>
+                {if $settings->save_full_import_history}
+                <td>{$art.history_price|default:0|wa_format}</td>
+                {/if}
+            </tr>
+            {foreachelse}
+            {/foreach}
+            </tbody>
+        </table>
+        {elseif $skus=='out'}
+        {include './import.table.out.html' inline}
+        {elseif $skus=='related'}
+        {include './import.table.related.html' inline}
+        {elseif $skus=='notinimport'}
+        <table class="zebra double-padded skus">
+            <thead>
+            <tr class="header">
+                <th>Товар</th>
+                <th>Артикул</th>
+                <th>Закупочная цена</th>
+                <th>Цена продажи</th>
+                <th>Связанный артикул поставщика</th>
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $articles as $art_k => $art}
+            <tr data-kmsupplier-shopskuid="{$art.product_sku_id}" class="{if $art@iteration is odd by 1}odd{/if} product-sku">
+                <td><a href="{$wa_app_url}?action=products#/product/{$art.product_id}" target="_blank">{$art.product_name|escape}</a></td>
+                <td>{$art.product_sku_name|escape} {$art.product_sku_sku|escape}</td>
+                <td class="nowrap">
+                    {$art.product_sku_current_purchase_price|wa_format}
+                </td>
+                <td class="nowrap">
+                    {$art.product_sku_current_price|wa_format}
+                </td>
+                <td>
+                    {if isset($art.supplier_skus)}
+                    <ul class="relskus">
+                        {foreach $art.supplier_skus as $supsku}
+                        <li>
+                            {$supsku.supplier_sku_article|escape} <span class="hint">(Поставщик: <a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$supsku.supplier_id}" class="inline" target="_blank">{$supsku.supplier_name|escape}</a>)</span>
+                        </li>
+                        {/foreach}
+                    </ul>
+                    {else}
+                    <span class="hint">Нет связи</span>
+                    {/if}
+                </td>
+                {/foreach}
+            </tbody>
+        </table>
+        {/if}
+    </div>
+    <div class="block paging">
+        <div class="c-page-list">
+            <span style="margin-right:20px;">Всего артикулов: <span id="total-rows">{$total_rows}</span></span>
+            {if count($pagination) > 1}
+            <span>
+            {foreach $pagination as $page => $offset}
+            {if $offset !== false}
+                <a{if $current_page == $page} class="selected"{/if} href="#/import/{$import.id}/{$skus}/{$offset}/{$records}/{$search_url_append|urlencode}">{$page}</a>
+                {else}
+                ...
+            {/if}
+            {/foreach}
+            {if $current_page != 1}
+                <a href="#/import/{$import.id}/{$skus}/{$start-$records}/{$records}/{$search_url_append|urlencode}"
+                   class="prevnext"><i class="icon10 larr"></i> пред</a>
+            {/if}
+            {if $current_page != $page}
+                <a href="#/import/{$import.id}/{$skus}/{$start+$records}/{$records}/{$search_url_append|urlencode}"
+                   class="prevnext">след <i class="icon10 rarr"></i></a>
+            {/if}
+            </span>
+            {/if}
+        </div>
+        <div class="c-page-num">Показывать
+            {$records_on_page = [10, 30, 50, 100, 200, 500]}
+            <select id="records-per-page">
+                {foreach $records_on_page as $onpage}
+                <option value="{$onpage}" {if $records==$onpage} selected="selected" {/if}>{$onpage}</option>
+                {/foreach}
+            </select> артикулов поставщиков
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="block small">
+        <ul class="menu-h with-icons">
+            {if $settings->save_full_import_history}<li><a href="#" data-import-action="delete-history" data-import-id="{$import.id}"><i class="icon10 delete"></i>Удалить "сырые" данные обработанных поставщиков для этого импорта</a></li>{/if}
+        </ul>
+    </div>
+</div>
+{include './Import.js.html' inline}
+{/if}

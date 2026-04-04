@@ -1,0 +1,14 @@
+83014ea58a410d078f667855c027302f *css/reviews-legacy.css
+8fd5226ffd3f556cf0a5cdf0668a7add *css/reviews.css
+0ec1d37b2dfcadc71b429424c9b5b30d *img/reviews.png
+a285da79a1cf95556e4eb1fd40059097 *lib/.htaccess
+f2075fefa0e3bec25d4f1a21507ddba0 *lib/config/build.php
+7e9e4d1d18a811ca7bb6c2901d934ad4 *lib/config/widget.php
+5fec2b1a4361310340259db1bc95c506 *lib/shopReviews.widget.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+1133c5f202b0ec1c1bb572c93e2ff5db *locale/en_US/LC_MESSAGES/shop_widget_reviews.mo
+e2946598c206e72ed886eff1c55aa95f *locale/en_US/LC_MESSAGES/shop_widget_reviews.po
+6e305cd421008e9ac08a5d064298ea50 *locale/ru_RU/LC_MESSAGES/shop_widget_reviews.mo
+1bab1bab644a5bdd208a93ed388f7e86 *locale/ru_RU/LC_MESSAGES/shop_widget_reviews.po
+a285da79a1cf95556e4eb1fd40059097 *templates/.htaccess
+d399e6e310be0c71098dcee0a77cc0cf *templates/Default.html

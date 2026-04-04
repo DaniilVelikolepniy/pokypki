@@ -1,0 +1,74 @@
+<div class="s-inner-sidebar block">
+    <div class="block padded" style="text-align: center; padding-bottom: 20px;">
+        <a href="#/import/new/" class="button green"><i class="icon16 add"></i> Обновление</a>
+    </div>
+
+    <div class="block half-padded bottom-padded">
+        <h5 class="heading collapse-handler">
+            <i class="icon16 darr"></i>
+            <b>Последние обновления</b>
+        </h5>
+        <ul class="menu-v with-icons collapsible">
+            {foreach $imports as $s}
+            <li data-import-id="{$s.id}">
+                <a href="#/import/{$s.id}/related">
+                    {if $s.status == shopKmsuppliersPluginImportModel::STATUS_IN_PROGRESS}<i class="icon10 edit" title="данные подготовлены"></i>
+                    {elseif $s.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}<i class="icon10 yes" title="применен"></i>
+                    {elseif $s.status == shopKmsuppliersPluginImportModel::STATUS_REVERTED}<i class="icon10 no" title="отменен"
+                    ></i>
+                    {elseif $s.status == shopKmsuppliersPluginImportModel::STATUS_SAVE_PROCESSING}<i class="icon10 clock" title="применяется"></i>
+                    {elseif $s.status == shopKmsuppliersPluginImportModel::STATUS_REVERT_PROCESSING}<i class="icon10 clock" title="отменяется"></i>
+                    {else}<i class="icon10 exclamation"></i>
+                    {/if}{$s.create_datetime|wa_datetime:humandatetime}</a></li>
+            {foreachelse}
+            <p class="hint">Пока не было ни одного импорта</p>
+            {/foreach}
+        </ul>
+        {if $imports}
+        <div class="block half-padded">
+            <a href="#/import/list"><i class="icon16 view-table"></i> Все обновления</a>
+        </div>
+        {/if}
+    </div>
+
+    <div class="block half-padded bordered-top">
+        <h5 style="padding: 10px 0;"><i class="icon16 ss coupon"></i> <a href="#/markup/sku" title="Управление наценками" class="">Наценки</a></h5>
+    </div>
+
+    <div class="block half-padded bottom-padded bordered-top">
+        <span class="count c-action-link"><a href="#/supplier/create/" title="Новый поставщик"><i class="icon16 add"></i></a></span>
+        <h5 class="heading collapse-handler">
+            <i class="icon16 darr"></i>
+            <b>Поставщики</b>
+        </h5>
+        <ul class="menu-v collapsible" id="kmsidebar-suppliers">
+            {foreach $suppliers as $s}
+            <li data-supplier-id="{$s.id}" {if !$s.enable}class="gray"{/if}><a href="#/supplier/{$s.id}">{if $s.expire}<i class="icon10 no" title="последняя загрузка прайса: {$s.data.last_upload_date}"></i>{/if} {$s.name|escape}</a><a href="#/supplier/edit/{$s.id}" class="km-edit-link" style="display: none;" data-supplier-edit-link><i class="icon10 edit"></i></a></li>
+            {foreachelse}
+            <p class="hint">Добавьте первого поставщика</p>
+            {/foreach}
+        </ul>
+        {if $suppliers}
+        <div class="block half-padded">
+            <a href="#/supplier/list"><i class="icon16 view-table"></i> Все поставщики</a>
+        </div>
+        {/if}
+    </div>
+
+    <div class="block half-padded bordered-top">
+        <p class="hint"><a href="#/settingsProfiles/">Профили настроек</a></p>
+        <p class="hint"><a href="#/importCurrent/">Содержимое текущего импорта</a></p>
+        <p class="hint"><a href="#/utils/">Вспомогательные функции</a></p>
+        <p class="hint"><a href="{$wa_app_url}?action=plugins#/kmsuppliers/">Общие настройки плагина</a></p>
+    </div>
+
+    <div class="clear"></div>
+    <script type="text/javascript">
+        $('#kmsidebar-suppliers').on('mouseenter mouseleave', '[data-supplier-id]', function () {
+            $(this).find('[data-supplier-edit-link]').toggle();
+        });
+        if ($.wa.shopKmSuppliers) {
+            $.wa.shopKmSuppliers.suppliersSortable();
+        }
+    </script>
+</div>

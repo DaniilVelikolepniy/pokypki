@@ -1,0 +1,215 @@
+{strip}
+{if $theme_settings.test_settings}
+    {foreach from=$theme_settings key=name item=setting}
+        {$cookieSettings = $wa->cookie($name)}
+        {if $cookieSettings && $cookieSettings != 'null'}
+            {$theme_settings.$name = $cookieSettings}
+        {/if}
+    {/foreach}
+{/if}
+
+{if (!isset($wa_parent_theme_path) || !$wa_parent_theme_path)}
+    {$parent_theme_path = $wa_active_theme_path}
+{else}
+    {$parent_theme_path = $wa_parent_theme_path}
+{/if}
+
+{$is_icon_font_swap = !empty($theme_settings.load_icon_font_display_swap)}
+{$is_icon_font_include_footer = !empty($theme_settings.load_icon_font_footer)}
+{$is_icons_hidden = ($is_icon_font_include_footer || $is_icon_font_swap)}
+<!DOCTYPE html>
+<html lang="ru">
+<head prefix="og: http://ogp.me/ns#{if  isset($action) &&  $action == 'product'} product: http://ogp.me/ns/product#{/if}">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+    {if $wa->isMobile() && $wa->cookie("is_desktop_for_mobile") == 1 && $theme_settings.switch_version}
+        <meta name="viewport" content="width=1280" />
+    {else}
+        <meta name="viewport" content="width=device-width, initial-scale=1{if $wa->isMobile()}, maximum-scale=1, user-scalable=0{/if}" />
+    {/if}
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$wa->title()|escape}</title>
+    <meta name="Keywords" content="{$wa->meta('keywords')|escape}" />
+    <meta name="Description" content="{$wa->meta('description')|escape}" />
+
+    {if !empty($canonical)}<link rel="canonical" href="{$canonical}"/>{/if}
+    <link rel="shortcut icon" href="/favicon.ico"/>
+    {if $wa->blog}
+        {$rss=$wa->blog->rssUrl()}
+        {if $rss}<link rel="alternate" type="application/rss+xml" title="{$wa->accountName()}" href="{$rss}">{/if}
+    {/if}
+
+    {if !empty($wa->globals('preload_image'))}
+        <link rel="preload" as="image" href="{$wa->globals('preload_image')}">
+    {/if}
+    {if !empty($wa->globals('preload_image_2'))}
+        <link rel="preload" as="image" href="{$wa->globals('preload_image_2')}">
+    {/if}
+
+    {if !$is_icon_font_include_footer}
+        {include file="`$parent_theme_path`/font-icons.css.html"}
+    {/if}
+
+    {include file="`$parent_theme_path`/global-var.js.html"}
+
+    <!-- css -->
+    {include file="colors.css.html"}
+    {if $theme_settings.generation_style_off}
+        <link href="{$wa_theme_url}vendor.min.css?v{$wa_theme_version}" rel="stylesheet"/>
+        <link href="{$wa_theme_url}unishop.css?v{$wa_theme_version}" rel="stylesheet"/>
+    {else if !in_array($wa_app, ['shop', 'blog', 'photos', 'helpdesk', 'hub'])}
+        <link href="{$wa_theme_url}unishop.min.css?v{$wa_theme_version}" rel="stylesheet"/>
+    {/if}
+
+    {include file="`$parent_theme_path`/add.css.html"}
+
+    {if !$theme_settings.load_text_font_footer}
+        {include file="`$parent_theme_path`/fonts.html"}
+    {/if}
+
+    <script src="{$wa_theme_url}jquery.min.js?v{$wa_theme_version}"></script>
+
+    {if !$theme_settings.plugins_js_footer}
+        {$wa->js()} {* links active plugins JS *}
+    {/if}
+
+    {include file="`$wa_active_theme_path`/head.html"}
+
+    {$wa->head()}
+    {if $theme_settings.load_custom_styles == 'top'}
+		<link href="{$wa_theme_url}unishop.custom.css?v{$wa_theme_version}" rel="stylesheet"/>
+    {/if}
+    {$wa->block("custom_styles")}
+
+    {if $theme_settings.load_custom_js == 'top'}
+        <script src="{$wa_theme_url}unishop.custom.js?v{$wa_theme_version}"></script>
+    {/if}
+    {if method_exists($wa->shop, 'checkout')}
+        {$cartUrl = $wa->shop->checkout()->cartUrl()}
+    {else}
+        {$cartUrl = $wa->getUrl('shop/frontend/cart')}
+    {/if}
+    {$is_use_cartonestep_cart_and_order = class_exists('shopCartonestepPlugin') && $theme_settings.use_cartonestep_cart_and_order}
+</head>
+<body class="no-touch{if !empty($is_icons_hidden)} icons-hidden{/if} {$theme_settings.body_bg}">
+    {include file="`$parent_theme_path`/header.html"}
+
+    {if $wa->currentUrl(false, true) != $wa_app_url || $wa_app != 'shop' }
+       <div class="wrapper-inner clearfix">
+            <div class="l-wrapper">
+    {/if}
+
+    {if $wa->globals('isMyAccount')}
+        {$wa->myNav('pages')}
+    {/if}
+
+    <main id="main-content">
+        {include file="`$wa_active_theme_path`/main.html" inline}
+    </main>
+
+                {if $wa->currentUrl(false, true) != $wa_app_url || $wa_app != 'shop' }
+            </div> <!-- .l-wrapper -->
+        </div> <!-- .wrapper-inner.clearfix -->
+    {/if}
+
+    {include file="`$parent_theme_path`/footer.html"}
+
+    {if $theme_settings.button_to_top}<span class="btn-top icon-before sd-color" id="move-to-top"></span>{/if}
+    {if $theme_settings.fixed_panel || $wa->isMobile()}{include file="`$parent_theme_path`/fixed.panel.html" inline}{/if}
+
+    {if $theme_settings.widget_popup_advert_active && $theme_settings.widget_popup_advert_block_id}
+        {include file="popup.advert.html" inline}
+    {/if}
+
+    {if $theme_settings.quicklinks_show && $wa->user()->isAuth() && !$wa->isMobile()}
+        {$quick_access = false}
+        {if $wa->user()->isAdmin()}
+            {$quick_access = true}
+        {else}
+            {if $theme_settings.quicklinks_ids}
+                {$ids = ","|explode:$theme_settings.quicklinks_ids}
+                {if in_array($wa->userId(), $ids)}
+                    {$quick_access = true}
+                {/if}
+            {/if}
+        {/if}
+        {if $quick_access}
+            {include file="`$parent_theme_path`/quicklinks.html" inline}
+        {/if}
+    {/if}
+
+    {if $wa->shop && $theme_settings.plugin_callback && class_exists('shopCallbPlugin')}
+        {shopCallbPlugin::display()}
+    {/if}
+
+    {$is_sk_ui_slider = false}
+    {if $wa->shop && $theme_settings.plugin_callback && class_exists('shopSkcallbackHelper') && shopSkcallbackHelper::isActive()}
+        {include file="`$parent_theme_path`/skcallback.html" assign=skcallback_popup}
+        {$is_sk_ui_slider = $skcallback_popup|strpos:"js-sk-callback-slider"}
+        {$skcallback_popup}
+    {/if}
+
+    {if $wa->shop && $theme_settings.fastorder == "skoneclick" && class_exists('shopSkoneclickHelper') && shopSkoneclickHelper::isActive()}
+        {include file="`$parent_theme_path`/skoneclick.html" inline}
+    {/if}
+
+    {$cart_add_action = $theme_settings.cart_add_action}
+    {if $wa->isMobile()}{$cart_add_action = $theme_settings.cart_add_action_mobile}{/if}
+
+    {if $cart_add_action == 'popup'}
+        {include file="`$parent_theme_path`/cart.add.popup.html" inline}
+    {/if}
+
+    {if !$is_use_cartonestep_cart_and_order && $cart_add_action == 'fixed'}
+        {if !isset($action) || (isset($action) && $action != 'cart' && $action != 'checkout' && $action != 'checkoutone')}
+            <div class="js-fixed-cart-outer" data-cart-url="{$wa->getUrl('shop/frontend/cart')}"></div>
+        {/if}
+    {/if}
+
+    {if $theme_settings.test_settings}
+        {include file="`$parent_theme_path`/settings.html" inline}
+    {/if}
+
+    {$wa->block("footer_codes")}
+
+    <script src="{$wa_theme_url}vendor.min.js?v{$wa_theme_version}"></script>
+    {if !empty($filters) || $is_sk_ui_slider || $wa_app == 'hub'}
+        <script src="{$wa_theme_url}jquery.ui.min.js?v{$wa_theme_version}"></script>
+    {/if}
+
+    {$wa->css()}
+    {if $theme_settings.plugins_js_footer}
+        {$wa->js()} {* links active plugins JS *}
+    {/if}
+    <!--[if lt IE 9]>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+
+    {if $theme_settings.min_script_off}
+        <script src="{$wa_theme_url}unishop.js?v{$wa_theme_version}"></script>
+    {else}
+        <script src="{$wa_theme_url}unishop.min.js?v{$wa_theme_version}"></script>
+    {/if}
+
+    {include file="`$wa_active_theme_path`/sources.js.html" inline}
+
+    {if $theme_settings.load_custom_styles == 'bottom'}
+        <link href="{$wa_theme_url}unishop.custom.css?v{$wa_theme_version}" rel="stylesheet"/>
+    {/if}
+    {if $theme_settings.load_custom_js == 'bottom'}
+        <script src="{$wa_theme_url}unishop.custom.js?v{$wa_theme_version}"></script>
+    {/if}
+
+    {if $theme_settings.load_text_font_footer}
+        {include file="`$parent_theme_path`/fonts.html"}
+    {/if}
+
+    {if $is_icon_font_include_footer}
+        {include file="`$parent_theme_path`/font-icons.css.html"}
+    {/if}
+</body>
+</html>
+{/strip}

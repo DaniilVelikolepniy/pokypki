@@ -1,0 +1,21 @@
+<?php
+return array(
+    'no_value' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SELECT_ACTION, 'acts' => array(), 'rbox' => false),
+    'category' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_CATEGORY, 'acts' => array('set', 'del', 'setBase'), 'rbox' => true),
+    'set' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SET, 'acts' => array('set', 'del', 'clear'), 'rbox' => true),
+    'badge' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_BADGE, 'acts' => array('set', 'del', 'clear'), 'rbox' => true),
+    'tag' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_TAG, 'acts' => array('set', 'del', 'clear'), 'rbox' => true),
+    'tax' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_TAX, 'acts' => array('set', 'del', 'clear'), 'rbox' => false),
+    'service' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SERVICE, 'acts' => array('set', 'del', 'clear'), 'rbox' => true),
+    'status' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SET_STATUS, 'acts' => array(), 'rbox' => false),
+    'skuAvailable' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SET_SKUAVAILABLE, 'acts' => array(), 'rbox' => false),
+    'type' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SET_TYPE, 'acts' => array(), 'rbox' => false),
+    'price' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_SET_PRICE, 'acts' => array(), 'rbox' => false),
+    'plPrice' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_PPRICE, 'acts' => array('set', 'del'), 'rbox' => false),
+    'pluginPricex' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_PPRICEX, 'acts' => array('set', 'del'), 'rbox' => false),
+    'quantity' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_QUANTITY, 'acts' => array(), 'rbox' => true),
+    'feature' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_FEATURE, 'acts' => array('set', 'del', 'clear'), 'rbox' => false),
+    'advParams' => array('title' => shopSetbcPluginTextHelper::OPTION_CONDITIONS_ADV_PARAMS, 'acts' => array('set', 'setPriceValue', 'setFeatureValue','clearValue', 'delParam'), 'rbox' => false),
+    'prioritysort' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_PRIORITYSORT, 'acts' => array(), 'rbox' => false),
+    'ozonseller' => array('title' => shopSetbcPluginTextHelper::OPTION_ACTIONS_OZONSELLER, 'acts' => array(), 'rbox' => false),
+);

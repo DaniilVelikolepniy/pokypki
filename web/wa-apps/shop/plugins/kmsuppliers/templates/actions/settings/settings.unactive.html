@@ -1,0 +1,168 @@
+<p>Артикулы магазина, которых нет в прайс-листах при импорте.</p>
+<div class="field-group">
+    <div class="field">
+        <div class="name">В качестве неактивных артикулов магазина принять</div>
+        <div class="value">
+            <select id="unactive-type" name="shop_kmsuppliers[unactive][type]">
+                <option value="0" {if !$kmsettings->getUnactiveSkuSettings()->type}selected="true"{/if}>все артикула магазина</option>
+                <option value="1" {if $kmsettings->getUnactiveSkuSettings()->type == 1}selected="true"{/if}>только связанные с артикулами поставщиков</option>
+                <option value="2" {if $kmsettings->getUnactiveSkuSettings()->type == 2}selected="true"{/if}>только связанные с артикулами поставщиков из текущего импорта</option>
+            </select>
+            <p class="hint">
+                <u>все артикула магазина</u> - неактивными будут все артикулы магазина, включая даже несвязанные с артикулами поставщиков.<br>
+                <u>только связанные с артикулами поставщиков</u> - если у артикула магазина есть хоть одна связь с любым поставщиком (неважно загружается он в импорте или нет); артикулы магазина без поставщиков в любом случае не будут изменены.<br>
+                <u>только связанные с артикулами поставщиков из текущего импорта</u> - если у артикула магазина есть хоть связи с загружаемыми в текущем импорте поставщиками; если артикул не имеет связей с загружаемыми поставщиками - он не будет изменен.<br>
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Обнулять цену</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getUnactiveSkuSettings()->zero_price}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[unactive][zero_price]"
+                            value="0">
+                    <input
+                            id="unactive-product-zero-price"
+                            type="checkbox"
+                            name="shop_kmsuppliers[unactive][zero_price]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Да" data-off-text="Нет">
+                    {if $ssum}Да{else}Нет{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Если "да", то для каждого артикула, которого нет в текущем импорте, цена продажи будет обнулена.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Обнулять остаток на складе</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getUnactiveSkuSettings()->zero_count}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[unactive][zero_count]"
+                            value="0">
+                    <input
+                            id="unactive-product-zero-count"
+                            type="checkbox"
+                            name="shop_kmsuppliers[unactive][zero_count]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Да" data-off-text="Нет">
+                    {if $ssum}Да{else}Нет{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Если "да", то для каждого артикула, которого нет в текущем импорте, количество на складе будет обнулено.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Делать недоступными для заказа</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getUnactiveSkuSettings()->unavailable}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[unactive][unavailable]"
+                            value="0">
+                    <input
+                            id="unavailable"
+                            type="checkbox"
+                            name="shop_kmsuppliers[unactive][unavailable]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Да" data-off-text="Нет">
+                    {if $ssum}Да{else}Нет{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Делать недоступными для заказа артикулы, которых нет в прайсах.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Скрывать товар из каталога</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getUnactiveSkuSettings()->hide_product}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[unactive][hide_product]"
+                            value="0">
+                    <input
+                            id="hide-product-on-zero-price"
+                            type="checkbox"
+                            name="shop_kmsuppliers[unactive][hide_product]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Да" data-off-text="Нет">
+                    {if $ssum}Да{else}Нет{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Если ни одного артикула нет в текущем импорте - скрывать товар из каталога.
+            </p>
+        </div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getUnactiveSkuSettings()->check_nonbind_skus}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[unactive][check_nonbind_skus]"
+                            value="0">
+                    <input
+                            id="hide-product-on-zero-price"
+                            type="checkbox"
+                            name="shop_kmsuppliers[unactive][check_nonbind_skus]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}" data-on-text="Да" data-off-text="Нет">
+                    {if $ssum}Да{else}Нет{/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">
+                Дополнительно проверять несвязанные артикулы.
+                <br>Если у вас в товаре есть несвязанные артикулы, то плагин о них ничего не знает.
+                И может получиться так, что когда все связанные артикулы товара отсутствуют, но есть доступные артикулы, которые вы не
+                связывали с поставщиком, то товар будет все равно скрыт, так как плагин не учитывает несвязанные артикулы.
+                Настройка проверяет это и не скрывает товар, если есть хоть один доступный артикул.
+            </p>
+        </div>
+    </div>
+</div>

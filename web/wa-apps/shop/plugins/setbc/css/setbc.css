@@ -1,0 +1,125 @@
+.real-hint {
+    background-color: beige;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    font-size: 0.8em;
+    display: none;
+    padding: 10px 10px;
+    position: absolute;
+    width: 250px;
+    z-index: 99;
+}
+
+.real-hint .hint-caption {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.real-hint .prm-cross {
+    cursor: pointer;
+    float: right;
+    height: 16px;
+    margin-top: 3px;
+    padding-left: 15px;
+    right: 10px;
+    width: 16px;
+}
+
+.real-show-hint {
+    cursor: pointer;
+    border-bottom: dashed 1px;
+    color: #8c0000;
+}
+
+.icon16.setbc.shuffle {
+    background-size: 18px 18px;
+    background-image: url(../../setbc/img/shuffle.png);
+}
+
+@media
+(-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    .icon16.setbc.shuffle {
+        background-size: 18px 18px;
+    }
+}
+
+ul.menu-v.with-icons.setbc-groups-rules i.icon16 {
+    margin-left: 0px;
+}
+
+ul.menu-v.with-icons.setbc-groups-rules a.setbc-grouprules-a {
+    padding-left: 0px;
+    margin-left: 0px;
+    cursor: default;
+    color: black;
+    display: inline-block;
+}
+
+.ui-sortable.setbc-groups-rules i.view-table {
+    cursor: move;
+}
+
+a.setbc-rules-runner {
+    background: none !important;
+    color: #03c !important;
+    display: inline !important;
+}
+
+.setbc-group-li-loft {
+    background: lightgrey;
+    margin: 10px 0px 10px 40px;
+    border-radius: 5px;
+}
+
+.setbc-ul-rules {
+    margin: 15px 0px 15px 0px !important;
+}
+
+.setbc-group-li-loft a {
+    margin-left: 10px !important;
+}
+
+.setbc-rule-checkbox {
+    margin-left: -15px;
+    display: none;
+}
+
+.setbc-rule-i {
+    margin-left: 0px !important;
+}
+
+.setbc-main-div-progressbar {
+    background: none !important;
+}
+
+div.setbc-attention {
+    background-color: yellow !important;
+    font-weight: bold;
+    display: block !important;
+    color: red;
+    padding: 20px;
+    border: 5px solid;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.setbc-rule-string {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.setbc-ul-actions {
+    list-style-type: none;
+}
+.alert {
+    display: block;
+    border-radius: 0.75em;
+    padding: 0.75em 1em;
+    font-weight: normal;
+    font-style: normal;
+    margin-bottom: 1.25em;
+    background: beige;
+    border: 0.125em solid gray;
+    width: max-content;
+    line-height: 150%;
+}

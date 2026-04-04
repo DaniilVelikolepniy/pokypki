@@ -1,0 +1,59 @@
+{if !empty($services)}
+{foreach  $services as $service}
+    {if $service.variants|count > 0}
+        <div class="alaali feature block bordered">
+        <div class='alaali feature name'>{$service.name}{if !empty($service.description)}({$service.description}){/if}</div>
+        <ul>
+        {foreach $service.variants as $key => $value name=foo}
+            {if $smarty.foreach.foo.first}
+                {$current_block=0}
+                <form action="?plugin=alaali&action=uploadimg_service" method="post" enctype="multipart/form-data">
+            {else if ($smarty.foreach.foo.index % $max_file_uploads == 0)}
+                {$current_block=$smarty.foreach.foo.index}
+                <form action="?plugin=alaali&action=uploadimg_service" method="post" enctype="multipart/form-data">
+            {/if}
+                <li data-imgname='{$service.id}_{$value.id}' data-serviceid='{$service.id}'>
+                    <div class='alaali value name'>{if !empty($value.name)}{$value.name}{else}<span class="hint">не заданно</span>{/if}</div>
+                    <div class='alaali value image'>
+                    {if $value.image}
+                    <a href='{$value.image}' target='new'>
+                        <img src='{$value.image}?atime={$smarty.now}' title='показать полноразмерное изображение'/>
+                    </a>
+                    {else}
+                        <div class='alaali value dragupload' data-name="{$service.id}_{$value.id}">
+                            Перетащите изображение сюда.
+                        </div>
+                        &nbsp;<span>или</span>
+                    {/if}                        
+                    </div>
+                    <input type="hidden" name="service_id" value="{$service.id}" />
+                    <input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+                    {if empty($value.image) || !$value.image}
+                        <div class='alaali value filebutton'>
+                        <input type="file" name="{$service.id}_{$value.id}"/>
+                        </div>
+                    {else}
+                        <div class='alaali value s-delete'>
+                            <input type='button' value='Удалить изображение'/>
+                        </div>
+                        <div class='alaali value alert'>
+                            <span></span>
+                        </div>
+                    {/if}
+                </li>
+            {if ($smarty.foreach.foo.index == $current_block + $max_file_uploads - 1) 
+                || 
+                ($smarty.foreach.foo.last)
+            }
+                <div class='alaali submit'>
+                    <input type="submit" value="Загрузить" name="uploadimg_service_submit">&nbsp;<span class='hint'>Загрузить изображения для этого блока</span>
+                </div>
+                {$wa->csrf()}
+                </form>
+            {/if}               
+        {/foreach}
+        </ul>
+    </div>
+    {/if}
+{/foreach}
+{/if}

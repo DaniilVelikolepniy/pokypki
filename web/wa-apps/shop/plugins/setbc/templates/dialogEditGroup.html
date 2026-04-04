@@ -1,0 +1,17 @@
+<div id="setbc_group_edit">
+    <form id='setbc_form_group_edit' method="post" action="#">
+        <div class='dialog-content'>
+            <div>
+                <input name="id" value="{ifset($group.id)}" type="hidden">
+                <input name="sort" value="{ifset($group.sort)}" type="hidden">
+                <span class="gray large">[`Название группы правил`]: </span>
+                <input name="name" type="text" value="{ifset($group.name)|escape}" class="bold long">
+            </div>
+            <div class="dialog-buttons">
+                <input type="submit" value="{if $group.id}[`Сохранить`]{else}[`Создать`]{/if}" class="button green">&nbsp;&nbsp;&nbsp;
+                <input type="button" value="[`Отмена`]" class="button blue cancel">&nbsp;&nbsp;&nbsp;&nbsp;
+                <span id="setbc_group_edit_attention" class="bold red hidden">[`Название группы правил не может быть пустым`]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            </div>
+        </div>
+    </form>
+</div>

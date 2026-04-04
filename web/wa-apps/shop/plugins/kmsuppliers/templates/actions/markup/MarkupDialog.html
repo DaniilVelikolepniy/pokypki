@@ -1,0 +1,238 @@
+<div>
+    <div class="dialog-content">
+        {if isset($markup.id)}
+        <h1>Редактирование наценки</h1>
+        {else}
+        <h1>Добавление наценки</h1>
+        {/if}
+        {$wa->csrf()}
+        <input type="hidden" name="type" value="{$type}"/>
+        <input type="hidden" name="markup[id]" value="{$markup.id|default:0}"/>
+        <input type="hidden" name="markup[rule_id]" value="{$markup.rule_id|default:0}"/>
+        <div class="fields form">
+            <div class="field-group">
+                <div class="field">
+                    <div class="name">Название</div>
+                    <div class="value"><input type="text" name="markup[name]" value="{$markup.name|default:''|escape}" placeholder="Вольное название"/></div>
+                </div>
+                {if $type == 'sku'}
+                <div class="field">
+                    <div class="name">Товар</div>
+                    <div class="value related" data-markup="articles-list">
+                        {if !isset($markup_list)}
+                        <div data-kmsupplier="product-search">
+                            <input type="search" placeholder="Поиск товаров" data-kmsupplier-action="product-search">
+
+                            <div data-kmsupplier="product-search-result" class="search-result">
+
+                            </div>
+                        </div>
+                        {else}
+                        <a href="{$wa_app_url}?action=products#/product/{$product.id}/" target="_blank">Товар: {$product.name|escape}</a><br><div>Выберите артикулы:</div>
+                        <input type="text" class="hint" data-kmsuppliers-markup-action="filter" placeholder="фильтр"/>
+                        <ul class="articles" data-kmsuppliers-markup-filter="target">
+                            {foreach $list as $v}
+                            {$sku_name = $v.sku}
+                            {if $v.name}{$sku_name = $v.name|cat:' ('|cat:$v.sku|cat:')'}{/if}
+                            <li><label><input type="checkbox" name="rel_id[]" value="{$v.id}" {if isset($markup_list) && (in_array($v.id, $markup_list))}checked="checked"{/if}> {$sku_name|escape}</label></li>
+                            {/foreach}
+                        </ul>
+                        {if count($list) > 4}<label style="font-size: 12px;"><input type="checkbox" data-markup-action="select-all" {if isset($markup_list) && count($markup_list) == count($list)}checked="checked"{/if}> Выбрать все</label>
+                        {/if}
+                        {/if}
+                    </div>
+                </div>
+                {elseif $type == 'category'}
+                <div class="field">
+                    <div class="name">Категория</div>
+                    <div class="value" data-markup="articles-list">
+                        <input type="text" class="hint" data-kmsuppliers-markup-action="filter" placeholder="фильтр"/>
+                        <ul class="articles" data-kmsuppliers-markup-filter="target">
+                            {foreach $list as $v}
+                            <li><label><input type="checkbox" name="rel_id[]" value="{$v.id}" {if isset($markup_list) && (in_array($v.id, $markup_list))}checked="checked"{/if}> {$v.name|escape}</label></li>
+                            {/foreach}
+                        </ul>
+                        {if count($list) > 4}<label style="font-size: 12px;"><input type="checkbox" data-markup-action="select-all" {if isset($markup_list) && count($markup_list) == count($list)}checked="checked"{/if}> Выбрать все</label>
+                        {/if}
+                    </div>
+                </div>
+                {elseif $type == 'set'}
+                <div class="field">
+                    <div class="name">Список товаров</div>
+                    <div class="value" data-markup="articles-list">
+                        <input type="text" class="hint" data-kmsuppliers-markup-action="filter" placeholder="фильтр"/>
+                        <ul class="articles" data-kmsuppliers-markup-filter="target">
+                            {foreach $list as $v}
+                            <li><label><input type="checkbox" name="rel_id[]" value="{$v.id}" {if isset($markup_list) && (in_array($v.id, $markup_list))}checked="checked"{/if}> {$v.name|escape}</label></li>
+                            {/foreach}
+                        </ul>
+                        {if count($list) > 4}<label style="font-size: 12px;"><input type="checkbox" data-markup-action="select-all" {if isset($markup_list) && count($markup_list) == count($list)}checked="checked"{/if}> Выбрать все</label>
+                        {/if}
+                    </div>
+                </div>
+                {elseif $type == 'type'}
+                <div class="field">
+                    <div class="name">Тип товаров</div>
+                    <div class="value" data-markup="articles-list">
+                        <input type="text" class="hint" data-kmsuppliers-markup-action="filter" placeholder="фильтр"/>
+                        <ul class="articles" data-kmsuppliers-markup-filter="target">
+                            {foreach $list as $v}
+                            <li><label><input type="checkbox" name="rel_id[]" value="{$v.id}" {if isset($markup_list) && (in_array($v.id, $markup_list))}checked="checked"{/if}> {$v.name|escape}</label></li>
+                            {/foreach}
+                        </ul>
+                        {if count($list) > 4}<label style="font-size: 12px;"><input type="checkbox" data-markup-action="select-all" {if isset($markup_list) && count($markup_list) == count($list)}checked="checked"{/if}> Выбрать все</label>
+                        {/if}
+                    </div>
+                </div>
+                {elseif $type == 'brand'}
+                <div class="field">
+                    <div class="name">Брэнды товаров</div>
+                    <div class="value" data-markup="articles-list">
+                        <input type="text" class="hint" data-kmsuppliers-markup-action="filter" placeholder="фильтр"/>
+                        <ul class="articles" data-kmsuppliers-markup-filter="target">
+                            {foreach $list as $v}
+                            <li><label><input type="checkbox" name="rel_id[]" value="{$v.id}" {if isset($markup_list) && (in_array($v.id, $markup_list))}checked="checked"{/if}> {$v.name|escape}</label></li>
+                            {/foreach}
+                        </ul>
+                        {if count($list) > 4}<label style="font-size: 12px;"><input type="checkbox" data-markup-action="select-all" {if isset($markup_list) && count($markup_list) == count($list)}checked="checked"{/if}> Выбрать все</label>
+                        {/if}
+                    </div>
+                </div>
+                {/if}
+            </div>
+            <div class="field-group" id="conditions">
+                <div class="field">
+                    <div class="name">
+                        <label for="condition">Условие отбора артикулов
+                            <span class="hint">(все условия используют логическое "И")</span>
+                        </label>
+                    </div>
+                    <div class="value">
+                        <input type="checkbox" id="condition" name="markup[condition][enable]" value="1" {if !empty($markup.condition.enable)}checked{/if}/>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <div class="field" data-markup="condition" style="{if empty($markup.condition.enable)}display:none;{/if}">
+                        <div class="value">
+                            <select name="markup[condition][param]" id="condition_param">
+                                <option value="" {if !isset($markup.condition.param)}selected{/if}>---</option>
+                                {foreach $condition_param as $k => $v}
+                                <option value="{$k}" {if isset($markup.condition.param) && $markup.condition.param == $k}selected{/if}>{$v}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                        <div class="value">
+                            <select name="markup[condition][operation]" data-markup="condition_input">
+                                <option value="" {if !isset($markup.condition.operation)}selected{/if}>---</option>
+                                {foreach $condition_operation as $ko => $vo}
+                                <option value="{$ko}" {if isset($markup.condition.operation) &&  $markup.condition.operation == $ko}selected{/if}>{$vo}</option>
+                                {/foreach}
+                            </select>
+                            <input type="text" class="small" name="markup[condition][value]" data-markup="condition_input" value="{$markup.condition.value|default:''|escape}"/>
+                        </div>
+                        <div class="value">
+                            <select name="markup[condition][operation2]" data-markup="condition_input">
+                                <option value="" {if !isset($markup.condition.operation2)}selected{/if}>---</option>
+                                {foreach $condition_operation as $ko => $vo}
+                                <option value="{$ko}" {if isset($markup.condition.operation2) &&  $markup.condition.operation2 == $ko}selected{/if}>{$vo}</option>
+                                {/foreach}
+                            </select>
+                            <input type="text" class="small" name="markup[condition][value2]" data-markup="condition_input" value="{$markup.condition.value2|default:''|escape}"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field" data-markup="condition" {if empty($markup.condition.enable)}style="display:none;"{/if}>
+                        <div class="value">
+                            Поставщик
+                        </div>
+                        <div class="value">
+                            <select name="markup[condition][supplier]" id="condition_supplier">
+                                <option value="" {if !isset($markup.condition.supplier)}selected{/if}>---</option>
+                                {foreach $condition_suppliers as $vo}
+                                <option value="{$vo.id}" {if isset($markup.condition.supplier) &&  $markup.condition.supplier == $vo.id}selected{/if}>{$vo.name|escape}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group" id="markuprules">
+                <div class="field">
+                    {if !isset($markup.rule)}{$markup.rule = 'percent_markup'}{/if}
+
+                    <div class="name">Как вычисляется цена?</div>
+                    <div class="value">
+                        <label><input type="radio" name="markup[rule]" value="fix_price" {if $markup.rule == 'fix_price'}checked="checked"{/if}> Фиксированная цена</label>
+                    </div>
+                    <div class="value">
+                        <label><input type="radio" name="markup[rule]" value="percent_markup" {if $markup.rule == 'percent_markup'}checked="checked"{/if}/> Процентная наценка</label>
+                    </div>
+                    <div class="value">
+                        <label><input type="radio" name="markup[rule]" value="fix_markup" {if $markup.rule == 'fix_markup'}checked="checked"{/if}/> Фиксированная наценка</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">Значение</div>
+                    <div class="value"><input type="text" value="{$markup.value|default:''|escape}" name="markup[value]"/></div>
+                </div>
+            </div>
+
+            <div class="field-group" id="minmaxmarkup" style="{if $markup.rule != 'percent_price'}display:none{/if}">
+                <div class="field">
+                    <div class="name">Минимальная наценка</div>
+                    <div class="value"><input type="text" name="markup[min]" value="{$markup.min|default:''|escape}"/></div>
+                </div>
+                <div class="field">
+                    <div class="name">Максимальная наценка</div>
+                    <div class="value"><input type="text" name="markup[max]" value="{$markup.max|default:''|escape}"/></div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <div class="field">
+                    <div class="name"><label for="allow_lower">Разрешать цену ниже закупочной</label></div>
+                    <div class="value"><input type="checkbox" name="markup[allow_lower]" id="allow_lower" {if !empty($markup.allow_lower)}checked="checked"{/if}></div>
+                </div>
+                <div class="field" id="markupround">
+                    <div class="name">Округление</div>
+                    {if !isset($markup.round)}{$markup.round = 1}{/if}
+                    <div class="value">
+                        <label><input type="radio" name="markup[round]" value="0" {if $markup.round == 0}checked="checked"{/if}> Не округлять
+                    </div>
+                    <div class="value">
+                        <label><input type="radio" name="markup[round]" value="1" {if $markup.round == 1}checked="checked"{/if}/> Округлять вверх</label>
+                    </div>
+                    <div class="value">
+                        <label><input type="radio" name="markup[round]" value="2" {if $markup.round == 2}checked="checked"{/if}/> Округлять вниз</label></label>
+                    </div>
+                </div>
+                {if !isset($markup.round_to)}{$markup.round_to = 1}{/if}
+                <div class="field" id="roundto" style="{if $markup.round == 0}display:none{/if}">
+                    <div class="name">Округлять до</div>
+                    <div class="value"><select name="markup[round_to]" id="round_to">
+                        {$t = array(1, 10, 100, 1000)}
+                        {foreach $t as $v}
+                        <option value="{$v}" {if $v == $markup.round_to}selected="selected"{/if}>{$v}</option>
+                        {/foreach}
+                    </select></div>
+                </div>
+            </div>
+
+            <div class="field" id="currency">
+                <div class="name">Валюта наценки</div>
+                <div class="value"><select name="markup[currency]" id="currency">
+                        {foreach $currencies as $currency}
+                        <option value="{$currency.code}" {if isset($markup.id) && $currency.code == $markup.currency}selected="selected"{/if}>{$currency.code}</option>
+                        {/foreach}
+                    </select></div>
+            </div>
+        </div>
+    </div>
+    <div class="dialog-buttons">
+        <input class="button green" type="submit" value="{if isset($markup.id)}Редактировать{else}Добавить{/if}"> или <a class="cancel" href="javascript:void(0);">отмена</a>
+        <i class="icon16 loading" style="display: none;"></i>
+    </div>
+</div>

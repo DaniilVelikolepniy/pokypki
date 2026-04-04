@@ -1,0 +1,460 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Contactme 4.0.0\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2025-03-23 19:36+0300\n"
+"Last-Translator: welldi-studio.ru <n.grineva@welldi-studio.ru>\n"
+"Language-Team: welldi-studio <support@welldi-studio.ru>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: en_US\n"
+"X-Generator: Poedit 2.3\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "Contact us"
+msgstr "Contact us"
+
+msgid "Send us a message"
+msgstr "Send us a message"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Sender"
+msgstr "Sender"
+
+msgid "The message will be sent from this e-mail"
+msgstr "The message will be sent from this e-mail"
+
+msgid "Subject"
+msgstr "Subject"
+
+msgid "User subject"
+msgstr "User subject"
+
+msgid "My subject (e.g. 'Message from mysite.com'):"
+msgstr "My subject (e.g. 'Message from mysite.com'):"
+
+msgid "Subject for messages to be send"
+msgstr "Subject for messages to be send"
+
+msgid "Recipient of the message"
+msgstr "Recipient of the message"
+
+msgid "E-mail for receiving messages"
+msgstr "E-mail for receiving messages"
+
+msgid "Recipient of copy"
+msgstr "Recipient of copy"
+
+msgid "E-mail for receiving copies of messages"
+msgstr "E-mail for receiving copies of messages"
+
+msgid "Header"
+msgstr "Header"
+
+msgid "Header of the popup-window"
+msgstr "Header of the popup-window"
+
+msgid "Button"
+msgstr "Button"
+
+msgid "Text on the button"
+msgstr "Text on the button"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Show captcha"
+msgstr "Show captcha"
+
+msgid "File"
+msgstr "File"
+
+msgid "Show file loading form"
+msgstr "Show file loading form"
+
+msgid "Placing of the button"
+msgstr "Placing of the button"
+
+msgid "Top"
+msgstr "Top"
+
+msgid "Right"
+msgstr "Right"
+
+msgid "Bottom"
+msgstr "Bottom"
+
+msgid "Left"
+msgstr "Left"
+
+msgid "Use hepler:"
+msgstr "Use hepler:"
+
+msgid "Placing of the popup-button"
+msgstr "Placing of the popup-button"
+
+msgid "Style of the form"
+msgstr "Style of the form"
+
+msgid "You can specify your own CSS here."
+msgstr "You can specify your own CSS here."
+
+msgid "Fields"
+msgstr "Fields"
+
+msgid "Fields of the form"
+msgstr "Fields of the form"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Show"
+msgstr "Show"
+
+msgid "Required"
+msgstr "Required"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Add field"
+msgstr "Add field"
+
+msgid "Saved"
+msgstr "Saved"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Message subject"
+msgstr "Message subject"
+
+msgid "Your message"
+msgstr "Your message"
+
+msgid "Attach a file"
+msgstr "Attach a file"
+
+msgid "Refresh CAPTCHA"
+msgstr "Refresh CAPTCHA"
+
+msgid "Submit"
+msgstr "Submit"
+
+msgid "Please fill all required fields."
+msgstr "Please fill all required fields."
+
+msgid "Message successfully sent"
+msgstr "Message successfully sent"
+
+msgid "Thanks!"
+msgstr "Thanks!"
+
+msgid "Captcha is not valid."
+msgstr "Captcha is not valid."
+
+msgid "An error occured"
+msgstr "An error occured"
+
+msgid "Please, try again later."
+msgstr "Please, try again later."
+
+msgid "General options"
+msgstr "General options"
+
+msgid "Popup-form options"
+msgstr "Popup-form options"
+
+msgid "'Submit' button"
+msgstr "'Submit' button"
+
+msgid "Text on the submit-button"
+msgstr "Text on the submit-button"
+
+msgid "Placeholder for the textarea"
+msgstr "Placeholder for the textarea"
+
+msgid "Hint for the textarea (e.g. 'Type your message here.')"
+msgstr "Hint for the textarea (e.g. 'Type your message here.')"
+
+msgid "Placeholder for the subject field"
+msgstr "Placeholder for the subject field"
+
+msgid "Hint for the subject field (e.g. 'Message subject')"
+msgstr "Hint for the subject field (e.g. 'Message subject')"
+
+msgid "Button options"
+msgstr "Button options"
+
+msgid "To make it work, put (once only) inside the tag"
+msgstr "To make it work, put (once only) inside the tag"
+
+msgid "Read more..."
+msgstr "Read more..."
+
+msgid "Show the text area"
+msgstr "Show the text area"
+
+msgid "Show the area for text message"
+msgstr "Show the area for text message"
+
+msgid "Text is required"
+msgstr "Text is required"
+
+msgid "Text message is required"
+msgstr "Text message is required"
+
+msgid "Warning 'Required fields'"
+msgstr "Warning 'Required fields'"
+
+msgid "Warning text when not all required fields filled"
+msgstr "Warning text when not all required fields filled"
+
+msgid "I consent to the processing of personal data"
+msgstr "I consent to the processing of personal data"
+
+msgid "Consent to the processing of personal data"
+msgstr "Consent to the processing of personal data"
+
+msgid "Ask for consent to the processing of personal data"
+msgstr "Ask for consent to the processing of personal data"
+
+msgid "Link to the text of the agreement"
+msgstr "Link to the text of the agreement"
+
+msgid "Link to the text of the agreement for the processing of personal data"
+msgstr "Link to the text of the agreement for the processing of personal data"
+
+msgid "Text of the link"
+msgstr "Text of the link"
+
+msgid "Text of the link to the agreement for the processing of personal data"
+msgstr "Text of the link to the agreement for the processing of personal data"
+
+msgid "Rounded corners"
+msgstr "Rounded corners"
+
+msgid "The button has rounded corners (by top/bottom/right/left position)"
+msgstr "The button has rounded corners (by top/bottom/right/left position)"
+
+msgid "Rotate"
+msgstr "Rotate"
+
+msgid "Rotate the button (for right or left position only)"
+msgstr "Rotate the button (for right or left position only)"
+
+msgid "Do not correct it unnecessarily! Specify if the application is used in subdomains."
+msgstr "Do not correct it unnecessarily! Specify if the application is used in subdomains."
+
+msgid "URL sending domain"
+msgstr "URL sending domain"
+
+msgid "Instructions"
+msgstr "Instructions"
+
+msgid "Feedback PRO"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "Profiles"
+msgstr ""
+
+msgid "Add profile"
+msgstr ""
+
+msgid "First create a profile"
+msgstr ""
+
+msgid "Choose the profile"
+msgstr ""
+
+msgid "Add a profile"
+msgstr ""
+
+msgid "Name of the profile"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "or"
+msgstr ""
+
+msgid "cancel"
+msgstr ""
+
+msgid "Confirm deleting of this profile"
+msgstr ""
+
+msgid "Delete the profile"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Delete message"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Message not found"
+msgstr ""
+
+msgid "Delete profile"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Profile enabled"
+msgstr ""
+
+msgid "Profile name"
+msgstr ""
+
+msgid "Sending options"
+msgstr ""
+
+msgid "Send email"
+msgstr ""
+
+msgid "Send e-mail message"
+msgstr ""
+
+msgid "Border color"
+msgstr ""
+
+msgid "Color of the fields borders"
+msgstr ""
+
+msgid "e.g."
+msgstr ""
+
+msgid "Border radius"
+msgstr ""
+
+msgid "Radius of borders"
+msgstr ""
+
+msgid "Rounding"
+msgstr ""
+
+msgid "The button has rounded corners"
+msgstr ""
+
+msgid "Rotate the button (right or left only)"
+msgstr ""
+
+msgid "Name of the field"
+msgstr ""
+
+msgid "Type of the field"
+msgstr ""
+
+msgid "Placeholder"
+msgstr ""
+
+msgid "Enabled by default"
+msgstr ""
+
+msgid "Profile not found"
+msgstr ""
+
+msgid "ID"
+msgstr ""
+
+msgid "Messages not found"
+msgstr ""
+
+msgid "Referer"
+msgstr ""
+
+msgid "Message from your site"
+msgstr ""
+
+msgid "Noname"
+msgstr ""
+
+msgid "A new message from your site"
+msgstr ""
+
+msgid "Single line text field"
+msgstr ""
+
+msgid "Email field"
+msgstr ""
+
+msgid "Phone field"
+msgstr ""
+
+msgid "Big text field (textarea)"
+msgstr ""
+
+msgid "Checkbox"
+msgstr ""
+
+msgid "Helper for placing a form on a page"
+msgstr ""
+
+msgid "Helper for placing a popup form button on a page"
+msgstr ""
+
+msgid "Report a bug / Suggest an improvement"
+msgstr ""
+
+msgid "Write a review"
+msgstr ""
+
+msgid "The file could not be uploaded. Check the file size."
+msgstr ""
+
+msgid "Max filesize:"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Send a message"
+msgstr ""
+
+msgid "The file could not be uploaded. Check the file size and type."
+msgstr ""
+
+msgid "Documents, archives, and images are accepted."
+msgstr ""
+
+msgid "Incorrect value"
+msgstr ""

@@ -1,0 +1,358 @@
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-wa/wa.dialog.js"></script>
+
+{* Dirpic settings. *}
+<style>
+	#wa .CodeMirror {
+		border: 1px solid #ccc;
+		padding: 2px;
+	}
+
+	.CodeMirror-scroll {
+		height: auto;
+		overflow-y: hidden;
+		overflow-x: auto;
+	}
+
+
+	/* user steps */
+	.dirpic-step  {
+		padding: 15px;
+		border-radius: 4px;
+	}
+	.dirpic-hr {
+		border: 0;
+		border-bottom: 1px dashed #BEBEBE;
+	}
+	/* user step 1: thumbs settings.*/
+	.dirpic-step-one {
+		background: #E1EB71;
+	}
+	.dirpic-step-two {
+		background: #C6EC8F;
+		margin-top: 20px;
+	}
+	.dirpic-step-three {
+		background: #C2D9FC;
+	}
+
+	.dirpic-step-one .dirpic-step-heading {
+		color: #545d2e;
+	}
+	.dirpic-step-two .dirpic-step-heading {
+		color: #324E17;
+	}
+	.dirpic-step-three .dirpic-step-heading {
+		color: #4a557a;
+	}
+	.dirpic-step-one-back {
+		background: #FAF9EC;
+		padding-left: 15px;
+		margin-bottom: 10px;
+		padding-bottom: 15px;
+	}
+	.dirpic-step-two-back {
+		padding-bottom: 20px;
+		padding-left: 15px;
+		background: #F6FDD9;
+	}
+	.dirpic-step-three-back {
+		background: #E7EFFF;
+		padding-left: 15px;
+		padding-bottom: 20px;
+	}
+	.dirpic-step span.dirpic-step-note {
+		text-transform: none;
+	}
+
+	#dirpic-button-editor-container {
+		padding-top: 20px;
+		padding-left: 20px;
+	}
+	.dialog-content-indent {
+		height: 90%;
+	}
+	div.field-group.dirpic-step-one-back {
+		padding-bottom: 35px;
+	}
+	/* user step 2: uploading dirpic's. */
+	div.field-group.dirpic-step-two-back div.field div.name p {
+		font-size: 11px;
+	}
+	div.field-group.dirpic-step-two-back div.field div.value {
+		margin-bottom: 20px;
+	}
+	/* user step 3: code snippet to template. */
+</style>
+
+
+<div id="dirpic-settings">
+	<div class="block double-padded blank s-settings-form">
+		<h1 style="margin-bottom: 1em;">Изображения для категорий 2.0</h1>
+
+		<div id="s-settings-block">
+			<form action="?module=settings&plugin=dirpic" method="post" id="s-settings-form">
+				<div class="fields form">
+					<!-- Dirpic step one. -->
+					<h6 class="heading dirpic-step-one dirpic-step">
+						<span class="dirpic-step-heading">Шаг 1: Версии изображений.</span> <span class="dirpic-step-note">(&nbsp;&nbsp;&nbsp;<i class="icon16 exclamation"></i> рекомендуется задать размеры версий заранее, т.к. версии изображения создаются при загрузке изображения.)
+						</span>
+					</h6>
+
+					<div class="field-group dirpic-step-one-back">
+						<div class="field" id="s-thumbnail-size">
+							<div class="name">
+								<h3>Важно:</h3>Если разрешение версии больше загружаемого, изображение версии получится размытым.
+							</div>
+							<div class="value">
+								{if !empty($settings.image_sizes)}
+									<div id="s-saved-size">
+										<ul class="zebra">
+											{foreach $settings.image_sizes as $set_type => $sizes_set}
+												{foreach $sizes_set as $key => $size_item}
+													<li>
+														{foreach $size_item as $type => $size}
+															{if $type == 'crop'}
+																Квадратная обрезка:
+																<strong>{$size}x{$size} px</strong>
+															{elseif $type == 'max'}
+																Макс ( Ширина, Высота ) =
+																<strong>{$size} px</strong>
+															{elseif $type == 'width'}
+																Ширина =
+																<strong>{$size} px</strong>
+																, Высота = авто
+															{elseif $type == 'height'}
+																Ширина = авто, Высота =
+																<strong>{$size} px</strong>
+															{elseif $type == 'rectangle'}
+																Ширина =
+																<strong>{$size[0]} px</strong>
+																, Высота =
+																<strong>{$size[1]} px</strong>
+															{/if}
+														{/foreach}
+														{if $set_type == 'custom'}
+															<a href="javascript:void(0)" class="s-delete-action hint inline-link" data-key="{$key}"><b><i>удалить</i></b></a>
+														{/if}
+													</li>
+												{/foreach}
+											{/foreach}
+										</ul>
+									</div>
+								{/if}
+							</div>
+							<div class="s-size-set block" id="s-size-set" style="display:none">
+								<div class="value no-shift">
+									<label class="s-label-with-check">
+										<input type="radio" name="size_type[0]" value="max"> Макс ( Ширина,
+										Высота ) =
+										<strong><span class="star">*</span></strong><input type="text" name="size[0]" value="" size="4" class="small-int short numerical" style="display:none;" disabled>px
+									</label>
+								</div>
+								<div class="value">
+									<label class="s-label-with-check">
+										<input type="radio" name="size_type[0]" value="width"> Ширина =
+										<strong><span class="star">*</span></strong><input type="text" name="size[0]" value="" size="4" class="small-int short numerical" style="display:none;" disabled>px,
+										Высота = <span class="gray">авто</span> </label>
+								</div>
+								<div class="value">
+									<label class="s-label-with-check">
+										<input type="radio" name="size_type[0]" value="height"> Ширина =
+										<span class="gray">авто</span>, Высота =
+										<strong><span class="star">*</span></strong><input type="text" name="size[0]" value="" size="4" class="small-int short numerical" style="display:none;" disabled>px
+									</label>
+								</div>
+								<div class="value">
+									<label class="s-label-with-check">
+										<input type="radio" name="size_type[0]" value="crop"> Квадратная обрезка: Размер
+										=
+										<strong><span class="star">*</span></strong><input type="text" name="size[0]" value="" size="4" class="small-int short numerical" style="display:none;" disabled>px
+									</label>
+								</div>
+								<div class="value">
+									<label class="s-label-with-check">
+										<input type="radio" name="size_type[0]" value="rectangle"> Прямоугольная обрезка:
+										Ширина =
+										<strong><span class="star">*</span></strong><input type="text" name="width[0]" value="" class="small-int short numerical" style="display:none;" disabled>px,
+										Высота =
+										<strong><span class="star">*</span></strong><input type="text" name="height[0]" value="" size="4" class="small-int short numerical" style="display:none;" disabled>px
+									</label>
+								</div>
+							</div>
+							<div class="value block">
+								<a id="s-add-action" href="javascript:void(0);" class="small inline-link"><i class="icon10 add"></i><b><i>Добавить</i></b></a>
+							</div>
+						</div>
+					</div>
+
+					<div class="field">
+						<div class="value submit">
+							<button id="dirpic-submit" type="button" name="save" class="button green">Сохранить
+							</button>
+							<span id="dirpic-settings-form-status" style="display:none">
+	                            <i style="vertical-align:middle" class="icon16 yes"></i> Сохраняется...
+	                        </span>
+						</div>
+					</div>
+
+					<hr class="dirpic-hr">
+
+					<!-- Dirpic step two. -->
+					<h6 class="heading dirpic-step-two dirpic-step">
+						<span class="dirpic-step-heading">Шаг 2: Загрузка изображений.</span> <span class="dirpic-step-note">(&nbsp;&nbsp;&nbsp;<i class="icon16 exclamation"></i> рекомендуется задать размеры версий заранее, т.к. версии изображения создаются при загрузке изображения.)
+						</span>
+					</h6>
+					<div class="field-group dirpic-step-two-back">
+						<div class="field">
+							<div class="name">
+								<h3>Важно:</h3>
+
+								<p>
+									Расш.: <b>.jpg, .gif, .png</b>
+								</p>
+							</div>
+							<div class="value">
+								<!-- Dirpic redactor button. -->
+								<div id="dirpic-button-editor-container">
+									<button id="dirpic-editor" class="button green">
+										<i class="icon16 settings"></i><i class="icon16 view-thumbs"></i>&nbsp;Изображения
+										категорий
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					<!-- Dirpic dialog open. -->
+					<script type="text/javascript">
+						$('#dirpic-editor').click(function () {
+
+							var dialog = $('div.dirpic-dialog');
+
+							if (dialog.length == 0) {
+								$('<iframe name="dirpic-iframe" ' +
+										'src="{$wa->domainUrl()}{$wa_app_url}?plugin=dirpic&action=redactor" ' +
+										'scrolling="no" width="100%" height="100%">' +
+										'</iframe>').waDialog({
+											className: 'dirpic-dialog',
+											width: '1200',
+											height: '900'
+								});
+							} else {
+								dialog.show();
+							}
+
+						});
+					</script>
+
+					<hr class="dirpic-hr">
+
+					<!-- Dirpic step three. -->
+					<h6 class="heading dirpic-step-three dirpic-step">
+						<span class="dirpic-step-heading">Шаг 3: Место в шаблоне.</span>
+						<span class="dirpic-step-note">(&nbsp;&nbsp;&nbsp;<i class="icon16 exclamation"></i> по размещению в шаблонах, рекомендуется обращаться к разработчикам активного шаблона.)
+												</span>
+					</h6>
+					<div class="field-group dirpic-step-three-back">
+						<div class="field">
+							<div class="name">
+								<b>Для вывода изображения категории</b>.(category.html)
+							</div>
+							<div class="value no-shift">
+								<div class="s-editor-core-wrapper">
+									<textarea class="template-code">{$template_categories}</textarea>
+								</div>
+								<p class="small grey">редактируемо</p>
+							</div>
+						</div>
+						<div class="field">
+							<div class="name">
+								Для вывода <b>подкатегорий</b>.(category.html)
+							</div>
+							<div class="value no-shift">
+								<div class="s-editor-core-wrapper">
+									<textarea class="template-code">{$template_subcategories}</textarea>
+								</div>
+								<p class="small grey">редактируемо</p>
+							</div>
+						</div>
+						<div class="field">
+							<div class="name">
+								<p>Для вывода желаемого <b>уровня</b> категорий.</p>
+								<b>Например</b>: <br><b class="small">$wa->shop->categories(0, 0)</b> - выведет только список категорий первого уровня.
+							</div>
+							<div class="value no-shift">
+								<div class="s-editor-core-wrapper">
+									<textarea class="template-code">{$template_level_categories}</textarea>
+								</div>
+								<p class="small grey">редактируемо</p>
+							</div>
+						</div>
+						<div class="field">
+							<div class="name">
+								<p>Примечания:</p>
+							</div>
+							<div class="value no-shift">
+								<p>Версии изображения сохраняются в формате:
+									<b>{literal}{$category.id}.##x##.jpg{/literal}</b><br>
+									Шаблон вывода категорий - <b>category.html</b><br>
+									<b>$wa->shop->categories(0, 0)</b> - описание в «Шпаргалке» редактора шаблона. (вкладка «Магазин»).
+								</p>
+								<p>{literal}
+									<b>{$category.id}.96.jpg</b> - ширина и высота одинаковые(при загруженном квадратном, иначе макс. большая сторона).<br>
+									<b>{$category.id}.96x48.jpg</b> - ширина 96px и высота 48px.<br>
+									<b>{$category.id}.96x0.jpg</b> - ширина 96px и высота выставлена автоматически.<br>
+									<b>{$category.id}.0x96.jpg</b> - ширина выставлена автоматически и высота 96px.<br>
+									{/literal}
+								</p>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+				{$wa->csrf()}
+			</form>
+		</div>
+	</div>
+	<p class="small grey float-right">версия: {$version}</p>
+</div>
+
+{* dirpic-settings.js *}
+<script type="text/javascript" src="{$wa_app_static_url}/plugins/dirpic/js/dirpic.settings.js?v{$version}"></script>
+
+<script type="text/javascript">
+	if (typeof($) != 'undefined') {
+		$.settings.imagesInit();
+	}
+</script>
+
+<script>
+	$("#dirpic-submit").click(function () {
+		var $stat = $("#dirpic-settings-form-status");
+		$stat.find("i").removeClass("yes");
+		$stat.find("i").addClass("loading");
+		$stat.show();
+
+		var $t = $("#s-settings-form");
+		$.post($t.attr('action'), $t.serialize(), function (response) {
+			$("#dirpic-settings").html(response);
+		});
+
+		return false;
+	});
+</script>
+<script type="text/javascript">
+	$(function () {
+
+		$("textarea.template-code").each(function () {
+			CodeMirror.fromTextArea(this, {
+				mode: "text/html",
+				tabMode: "indent",
+				height: "dynamic",
+				lineWrapping: true
+			});
+		});
+	});
+</script>

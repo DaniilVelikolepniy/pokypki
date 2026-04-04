@@ -1,0 +1,12 @@
+371846fa39f00277584e066644c9c36d *img/robokassa.png
+f735f1342e31c40dd43eaa67495a9735 *img/robokassa16.png
+a1751e1f10a3b96b05d0401c97e72008 *lib/.htaccess
+b2b1964eb59bc691857bbff7d92b658b *lib/config/build.php
+c93419f9716b577051d5b1eaa660107a *lib/config/guide.php
+56eabb7ea0781c50f14c6607e8bdbab2 *lib/config/plugin.php
+216dab099a675bbe16b0d776ac78eb57 *lib/config/requirements.php
+9ce6ce4cd6786212fc810a7ed452fcd2 *lib/config/settings.php
+f8c053adbd92684c5e656ced83e279f3 *lib/robokassaPayment.class.php
+a1751e1f10a3b96b05d0401c97e72008 *templates/.htaccess
+8077a0b2a320ace1ff97839204711a9b *templates/callback.html
+f01847641fea1466a61c082e49e79b5b *templates/payment.html

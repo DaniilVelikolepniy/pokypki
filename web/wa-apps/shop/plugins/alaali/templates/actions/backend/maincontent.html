@@ -1,0 +1,140 @@
+<script type='text/javascript'>
+    $.alaali.view = {if isset($view)}{$view}{else}""{/if};
+</script>
+
+{if $view == 0 || $view == 2}
+{foreach  $features as $feature}
+    {if $feature.values|count > 0}
+        <div class="alaali feature block bordered">
+        <div class='alaali feature name'>{$feature.name}({$feature.code})</div>
+        <ul>
+        {foreach $feature.values as $key => $value name=foo}
+            {if $smarty.foreach.foo.first}
+                {$current_block = 0}
+                <form action="?plugin=alaali&action=uploadimg" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="view" value="{$view}">
+            {else if ($smarty.foreach.foo.index % $max_file_uploads == 0)}
+                <form action="?plugin=alaali&action=uploadimg" method="post" enctype="multipart/form-data">
+                {$current_block = $smarty.foreach.foo.index}
+                <input type="hidden" name="view" value="{$view}">
+            {/if}            
+                <li data-imgname='{$feature.id}_{$key}_{$feature.type}'>
+                    <div class='alaali value name'>{$value.value}</div>
+                    <div class='alaali value image'>
+                        {if $value.img}
+                        <a href='{$value.img}' target='new'>
+                            <img src='{$value.img}?atime={$smarty.now}' title='{$value.value}'/>
+                        </a>
+                        {else}
+                        {*<span class='hint'>(изображение отсутствует)</span>*}
+                        <div class='alaali value dragupload' data-name="{$feature.id}_{$key}_{$feature.type}">
+                            Перетащите изображение сюда.
+                        </div>
+                        &nbsp;<span>или</span>
+                        {/if}
+                    </div>
+                    <input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+                    {if !$value.img}                        
+                        <div class='alaali value filebutton'>
+                            <input type="file" name="{$feature.id}_{$key}_{$feature.type}"/>
+                        </div>
+                    {else}
+                        <div class='alaali value delete'>
+                            <input type='button' value='Удалить изображение'/>
+                        </div>
+                        <div class='alaali value alert'>
+                            <span></span>
+                        </div>                        
+                    {/if}
+                </li>
+            {if ($smarty.foreach.foo.index == $current_block + $max_file_uploads - 1) 
+                || 
+                ($smarty.foreach.foo.last)
+            }
+                <div class='alaali submit'>
+                    <input type="submit" value="Загрузить" name="uploadimgsubmit">&nbsp;<span class='hint'>Загрузить изображения для этого блока</span>
+                </div>
+                 {$wa->csrf()}
+                </form>
+            {/if}                   
+        {/foreach}
+        </ul>
+    </div>
+    {/if}
+{/foreach}
+{/if}
+
+{*По типам товаров*}
+{if $view == 1}
+  {foreach  $features as $product_type}
+        <div class="alaali product_type block {if !$product_type.id|in_array:$opened}collapse{else}expand{/if}" data-id="{$product_type.id}">
+            {if $product_type.features|count > 0}
+                <h3><i class="icon">{if !$product_type.id|in_array:$opened}+{else}-{/if}</i> {$product_type.name|escape} ({$product_type.features|count})</h3>
+            {else}
+                <h3 class="no_features"><i class="icon">&nbsp;</i>{$product_type.name|escape} ({$product_type.features|count})</h3>
+            {/if}
+            {foreach  $product_type.features as $feature}
+            {if $feature.values|count > 0}
+                <div class="alaali feature block bordered {if !$product_type.id|in_array:$opened}hidden{/if}">
+                    <div class='alaali feature name'>{$feature.name}({$feature.code})</div>
+                    <ul>
+                        {foreach $feature.values as $key => $value name=foo}
+                            {if $smarty.foreach.foo.first}
+                                {$current_block=0}
+                                <form action="?plugin=alaali&action=uploadimg" method="post" enctype="multipart/form-data">
+                                    <input type="hidden" name="view" value="{$view}">
+                            {else if ($smarty.foreach.foo.index % $max_file_uploads == 0)}
+                                <form action="?plugin=alaali&action=uploadimg" method="post" enctype="multipart/form-data">
+                                {$current_block=$smarty.foreach.foo.index}
+                                <input type="hidden" name="view" value="{$view}">
+                            {/if}   
+                            <li data-imgname='{$feature.id}_{$key}_{$feature.type}'>
+                            <div class='alaali value name'>{$value.value}</div>
+                            <div class='alaali value image'>
+                                {if $value.img}
+                                <a href='{$value.img}' target='new'>
+                                    <img src='{$value.img}?atime={$smarty.now}' title='{$value.value}'/>
+                                </a>
+                                {else}
+                                    {*<span class='hint'>(изображение отсутствует)</span>*}
+                                    <div class='alaali value dragupload' data-name="{$feature.id}_{$key}_{$feature.type}">
+                                        Перетащите изображение сюда.
+                                    </div>
+                                    &nbsp;<span>или</span>
+                                {/if}
+                            </div>
+                            <input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+                            {if !$value.img}
+                                <div class='alaali value filebutton'>
+                                    <input type="file" name="{$feature.id}_{$key}_{$feature.type}"/>
+                                </div>
+                            {else}
+                                <div class='alaali value delete'>
+                                    <input type='button' value='Удалить изображение'/>
+                                </div>
+                                <div class='alaali value alert'>
+                                    <span></span>
+                                </div>                        
+                            {/if}
+                            </li>
+                            {if ($smarty.foreach.foo.index == $current_block + $max_file_uploads - 1) 
+                                || 
+                                ($smarty.foreach.foo.last)
+                            }
+                                <div class='alaali submit'>
+                                    <input type="submit" value="Загрузить" name="uploadimgsubmit">&nbsp;<span class='hint'>Загрузить изображения для этого блока</span>
+                                </div>
+                                {$wa->csrf()}
+                                </form>
+                            {/if}                                
+                        {/foreach}
+              
+                    </ul>
+                </div>
+            {/if}
+        {/foreach}
+        </div>
+    {/foreach}  
+    
+{/if}
+

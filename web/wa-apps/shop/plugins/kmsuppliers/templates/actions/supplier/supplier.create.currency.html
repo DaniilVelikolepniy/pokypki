@@ -1,0 +1,70 @@
+<div data-kmsupplier-settings-tab="currency" class="field-group">
+    <div class="block">
+        <div class="field">
+            <div class="name">
+                Валюта прайса
+            </div>
+            <div class="value">
+                <select name="supplier[settings][currency]">
+                    {if !isset($currency)}{$currency = $shop_currency.code}{/if}
+                    {foreach $currencies as $cur}
+                    <option value="{$cur.code}" {if $cur.code == $currency}selected{/if}>{$cur.title}</option>
+                    {/foreach}
+                </select>
+                <div class="block"><span class="small">Будет использован курс из <a href="?action=settings#/currencies/" target="_blank">настроек магазина</a> или введите курс вручную </span><input type="text" name="supplier[settings][currency_manual]" class="small" value="{$supplier.settings.currency_manual|default:''|escape}">
+                </div>
+                <p class="hint">Позволяет конвертировать валюту прайс-листа в валюту магазина ({$shop_currency.title}). Применяется для всех цен в прайс-листе поставщика.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                Использовать столбец с валютами из прайса
+            </div>
+            <div class="value">
+                <input type="text" placeholder="J" name="supplier[settings][column_currencies]" value="{$supplier.settings.column_currencies|default:''|escape}" data-kmtype="letter"/>
+                <br>
+                <label class="hint">В каждой строке прайса вместе с артикулов должен стоять идентификатор валюты. Если в строке нет идентификатора - будет применена настройка для всего прайса (выше).</label>
+
+                <div data-kmsupplier-wrapper="currencies" class="block">
+                    {if !empty($supplier.settings.currencies)}
+                    {foreach $supplier.settings.currencies as $cid => $currency}
+                    <div class="field">
+                        <span class="small">Идентификатор из прайса</span> <input type="text" name="supplier[settings][currencies][{$cid}][id]" class="small" value="{$currency.id|default:''|escape}"> <span class="small">соответствует валюте магазина</span>
+                        <select name="supplier[settings][currencies][{$cid}][shop]">
+                            <option value="">-</option>
+                            {foreach $currencies as $cur}
+                            <option value="{$cur.code}" {if isset($currency.shop) && $cur.code == $currency.shop}selected{/if}>{$cur.title}</option>
+                            {/foreach}
+                        </select> <span class="small">или введите курс вручную</span> <input type="text" name="supplier[settings][currencies][{$cid}][manual]" class="small" value="{$currency.manual|default:''|escape}"> <a href="javascript:void();" data-kmsupplier-action="delete-currencies-row"><i class="icon16 delete"></i></a>
+                    </div>
+                    {/foreach}
+                    {else}
+                    <div class="field">
+                        <span class="small">Идентификатор из прайса</span> <input type="text" name="supplier[settings][currencies][0][id]" class="small" value=""> <span class="small">соответствует валюте магазина</span>
+                        <select name="supplier[settings][currencies][0][shop]">
+                            <option value="">-</option>
+                            {foreach $currencies as $cur}
+                            <option value="{$cur.code}">{$cur.title}</option>
+                            {/foreach}
+                        </select> <span class="small">или введите курс вручную</span> <input type="text" name="supplier[settings][currencies][0][manual]" class="small" value=""> <a href="javascript:void();" data-kmsupplier-action="delete-currencies-row"><i class="icon16 delete"></i></a>
+                    </div>
+                    {/if}
+                    <div>
+                        <a href="javascript:void(0)" data-kmsupplier-action="add-currencies-row" class="inline-link"><b><i>Добавить</i></b></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {*<div class="field">
+        <div class="name">
+            Курс конвертации
+        </div>
+        <div class="value">
+            <input type="text" name="supplier[settings][conversion]" value="{$supplier.settings.conversion|default:1|escape}"/>
+            <p class="hint">Позволяет конвертировать валюту прайс-листа в валюту магазина. По умолчанию 1 к 1. Применяется для всех цен в прайс-листе поставщика.</p>
+        </div>
+    </div>*}
+    </div>
+</div>

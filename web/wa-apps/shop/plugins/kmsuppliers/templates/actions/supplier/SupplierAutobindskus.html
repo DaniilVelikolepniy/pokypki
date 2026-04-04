@@ -1,0 +1,126 @@
+{if !empty($errors)}
+<div class="errormsg">
+    {$errors}
+</div>
+{/if}
+{if isset($articles)}
+{if empty($articles)}
+    <div>Не данному условию ничего не найдено</div>
+{else}
+<h2>Отобранные артикулы</h2>
+<form data-kmsupplier-action="autobindsave">
+<table class="zebra double-padded skus autobind">
+    <thead>
+    <tr class="header" data-kmsupplier-skuid="all">
+        <th>Артикул</th>
+        <th>Описание</th>
+        <th>Артикул магазина</th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $articles as $art}
+    <tr data-kmsupplier-skuid="{$art.article_id}" data-kmsupplier-id="{$art.supplier_id}" data-kmsupplier-shopskuid="0" class="{if $art.product_articles_count > 1}attention{/if}">
+        <td style="width: 20%;">
+            <input type="radio" style="display: none;" data-kmsupplier-autobind="supplier" name="autobind[{$art.article_id}][supplier_article_id]" value="{$art.article_id}" checked/>
+            {$art.article|escape}
+        </td>
+        <td style="width: 30%;" class="small">{$art.description|escape}</td>
+        <td style="width: 40%;">
+            {foreach $art.product_articles as $shop_article}
+            <div class="product_article">
+                {if $shop_article.product_sku_name}
+                {$sku_name = $shop_article.product_sku_name|cat:' / '|cat:$shop_article.product_sku_sku}
+                {else}
+                {$sku_name = $shop_article.product_sku_sku}
+                {/if}
+                <div class="product-name" data-kmsupplier-product-id="{$shop_article.product_id|default:0}">
+                    <div>
+                        <label class="small">
+                            <input type="radio" data-kmsupplier-autobind="shop" name="autobind[{$art.article_id}][product_article_id]" value="{$shop_article.product_sku_id}" {if $shop_article@first}checked{/if}/>
+                            <a href="{$wa_app_url}?action=products#/product/{$shop_article.product_id}/" target="_blank">{$shop_article.product_name|escape} <span class="small">({$sku_name|escape})</span></a>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            {/foreach}
+            <div>
+                <label class="small">
+                    <input type="radio" data-kmsupplier-autobind="shop" name="autobind[{$art.article_id}][product_article_id]" value="0" />
+                    Пропустить
+                </label>
+            </div>
+            <div>
+                <label class="small">
+                    <input type="radio" data-kmsupplier-autobind="shop" name="autobind[{$art.article_id}][product_article_id]" value="-1" />
+                    Исключить
+                </label>
+            </div>
+        </td>
+    </tr>
+    {foreachelse}
+    {/foreach}
+    </tbody>
+</table>
+
+<div class="field">
+    <input type="hidden" name="id" value="{$supplier.id}"/>
+    <input type="submit" class="button green" value="Связать все артикулы на странице">
+    <span data-kmsupplier="status" style="display:none"><i style="vertical-align:middle" class="icon16 yes"></i></span>
+    <span data-kmsupplier-action="nextautobind" style="display:none"><a href="#">Следующие артикулы</a></span>
+</div>
+</form>
+<script>
+    (function(){
+        'use strict';
+
+        var $form = $('form[data-kmsupplier-action="autobindsave"]'),
+                $submit = $form.find('input[type="submit"]');
+        $form.on('submit', function (e) {
+            e.preventDefault();
+            var $loading = $.wa.shopKmSuppliers.showLoading($submit);
+            $submit.prop('disabled', true);
+
+            var supplier_ids = $form.find('input[data-kmsupplier-autobind="supplier"]').map(function() {
+                return parseInt($(this).val());
+            }).get();
+            var shop_ids = $form.find('input[data-kmsupplier-autobind="shop"]:checked').map(function() {
+                return parseInt($(this).val());
+            }).get();
+
+            if (supplier_ids.length != shop_ids.length) {
+                alert('не сопоставлены');
+                return;
+            }
+
+            $.post(
+                    '?plugin=kmsuppliers&module=supplier&action=autobindsave',
+                    {
+                        supplier_sku_ids: supplier_ids.join(','),
+                        shop_sku_ids: shop_ids.join(','),
+                        id: parseInt($form.find('input[name="id"]').val())
+                    },
+//                    $form.serialize(),
+                    function (r) {
+                        if (r.status === 'ok') {
+                            $form.find('[data-kmsupplier="status"]').show(100).delay(5000).hide(100);
+                            $form.find('[data-kmsupplier-action="nextautobind"]').show(100);
+                            $form.find('input[type="submit"]').hide();
+                            $form.find('table').slideUp(200);
+                        } else {
+                            alert(r.errors);
+                        }
+                        $loading.remove();
+                        $submit.prop('disabled', false);
+                    }, 'json'
+            );
+            return false;
+        });
+        $form.find('[data-kmsupplier-action="nextautobind"]').on('click', 'a', function (e) {
+            e.preventDefault();
+
+            $('form[data-kmsupplier-action="applyrules"]').trigger('submit');
+        })
+    }());
+</script>
+{/if}
+{/if}

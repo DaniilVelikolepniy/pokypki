@@ -1,0 +1,1 @@
+((n,o)=>{n(function(){n("html").on("ajax.success",".city__form",function(){window.location="?plugin=regions",o.refreshFavicon()})})})(window.jQuery,window.StorefrontSettings);

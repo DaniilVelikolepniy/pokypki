@@ -1,0 +1,23 @@
+<?php
+return array (
+  0 => 'city',
+  1 => 'street',
+  2 => 'house_number',
+  3 => 'frame_number',
+  4 => 'entrance',
+  5 => 'intercom_code',
+  6 => 'floor',
+  7 => 'sex',
+  8 => 'im',
+  9 => 'address',
+  10 => 'url',
+  11 => 'birthday',
+  12 => 'locale',
+  13 => 'timezone',
+  14 => 'socialnetwork',
+  15 => 'about',
+  16 => 'istochnik_zakaza',
+  17 => 'categories',
+  18 => 'company_contact_id',
+  19 => 'apartment',
+);

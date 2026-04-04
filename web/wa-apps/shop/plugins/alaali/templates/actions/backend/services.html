@@ -1,0 +1,61 @@
+<link type="text/css" href="{$plugin_url}css/alaali.css" rel="stylesheet" />
+<script type='text/javascript' src='{$plugin_url}js/alaali.js'></script>
+<script>
+    var alaali_ajax = {if empty($alaali_ajax)}0{else}1{/if};
+</script>
+<div class="alaali-info">
+    Картинки для <a href="?action=products#services">услуг</a>.<br>
+</div>
+
+<div class="alaali-page">
+{if !empty($services)}
+    <div class='filter'>
+        <input type='text' placeholder="Фильтрация по названию/id услуг" id='alaali-filter'>
+    </div>
+{foreach  $services as $service}
+    <div class="feature" data-serviceid='{$service.id}'>
+        <div class="feature-visible-trigger{if !empty($show["serviceid_"|cat:$service.id])} show{/if}">{if empty($show["serviceid_"|cat:$service.id])}+{else}-{/if}</div>
+        <div class="feature-name-block">
+            <span class="hint">(ID: {$service.id})</span>
+            <div class='feature-name'>{$service.name}{if !empty($service.description)}({$service.description}){/if}</div>
+        </div>
+        <div class="hidden-block" {if empty($show["serviceid_"|cat:$service.id])}style="display: none;"{/if}>
+            <div class="values">
+            {if !empty($service.variants)}
+            {foreach $service.variants as $key => $value name=foo}
+                <div class="value {if !empty($value.image)}ready{/if}">
+                    <form action="?plugin=alaali&action=uploadimgajax" method="post" enctype="multipart/form-data">
+                        <div class="value-image" data-imgname='{$service.id}_{$value.id}'>
+                            <div class='value-image'>
+                            {if !empty($value.image)}
+                                <div class='value-name'>{if !empty($value.name)}{$value.name}{else}<span class="hint">не заданно</span>{/if}</div>
+                                <a href='{$value.image}' target='new'>
+                                    <img src='{$value.image}?atime={$smarty.now}' title='{$value.name}' class="image"/>
+                                </a>
+                            {else}
+                                <div class='dragupload' data-name="{$service.id}_{$value.id}">
+                                    <div class="value-name">{if !empty($value.name)}{$value.name}{else}<span class="hint">не заданно</span>{/if}</div>
+                                    <div class="hint">Нажмите или перетащите изображение сюда</div>
+                                    <input type="file" name="{$service.id}_{$value.id}">
+                                    <input type="submit" value="Загрузить">
+                                </div>
+                            {/if}                        
+                            </div>
+                            {if !empty($value.image)}
+                                <div class="delete">
+                                    <input type='button' class="button red" value='удалить'/>
+                                </div>
+                            {/if}
+                        </div>
+                        <input type="hidden" name="service_id" value="{$service.id}" />
+                        {$wa->csrf()}
+                    </form>
+                </div>
+            {/foreach}
+            {/if}
+            </div>
+        </div>
+    </div>
+{/foreach}
+{/if}
+</div>

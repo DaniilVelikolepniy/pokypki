@@ -1,0 +1,17 @@
+<a href="#" class="units-hint" style="display: inline-block;" data-hint="#setbc-real-hint"><i class="icon16 light-bulb"></i></a>
+<div id="setbc-real-hint" class="real-hint" style="display: none;">
+	<div class="prm-cross">
+		<i class="icon10 close"></i>
+	</div>
+	Произвольные числовые значения необходимо указывать в базовых единицах
+	измерения магазина. 
+	{if isset($units) && is_array($units)}
+		<ul>
+		{foreach $units as $unit}
+			<li>{$unit.name}: {$unit.units[$unit.base_unit]['name']}</li>
+		{/foreach}
+		</ul>
+	{/if}
+</div>
+
+<link href="{$path_css}" rel="stylesheet">

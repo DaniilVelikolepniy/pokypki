@@ -1,0 +1,367 @@
+<script src="{$wa_url}wa-content/js/jquery-ui/jquery-ui-1.7.2.custom.min.js" type="text/javascript"></script>
+<script src="{$wa_url}wa-apps/shop/plugins/ymleasyimport/js/ace_code_editor/ace.js" type="text/javascript" charset="utf-8"></script>
+
+<style>
+:focus {
+    outline: none;
+}
+
+summary em {
+    color:#03c;
+}
+
+span.version {
+     color:#a04400;
+}
+</style>
+
+<div class="block ymleasyimport">
+
+    <h1>Yml Easy Import</h1>
+    <p>Импорт каталога товаров из YML с характеристиками</p>
+    
+    <ul class="tabs">
+        {foreach $yml as $line}
+    	    <li style="float:left;" {if $yml[0] == $line} class="selected" {/if}><a href="#tab{$line.id}" class="a-tab{$line.id}">{$line.name}{if $line.ready == 0}*{/if}</a></li>
+	    {/foreach}
+	    <li style="float:left;background: #ffffff;border:1px solid #ffffff;"><a href="javascript:ymleasyimportAddTab();"><i class="icon16 add pointer"></i>добавить прайс</a></li>
+	    <li style="float:left;background: #ffffff;border:1px solid #ffffff;"><a href="#tabinfo"><i class="icon16 info pointer"></i>информация</a></li>
+    </ul>
+    
+    <div class="tab-content">
+        
+        {foreach $yml as $line}
+            <div class="block fields" style="display:none; width:100%;" id="tabinfo">
+                <div style="text-align: center;padding: 10px;background: rgba(255, 212, 0, 0.63);">
+                    Часто задаваемые вопросы и ответы по плагину                
+                </div>    
+                <div style="padding: 10px;font-size:0.94em;">
+                    Плагин Yml Easy Import создан для удобного импорта товаров с нескольких независимых прайсов, структура которых может быть отлична друг от друга. Для каждого прайса сохраняются свои настройки, которые надо настроить всего лишь 1 раз.
+                    Плагин можно использовать также для ежедневного обновления товаров из прайса поставщика. При обновлении изменяется кол-во, доступность товаров, изображения, характеристики и опции заказа (размер, цвет и т.д.)
+                    <br><br>
+
+  
+                    <details>
+                        <summary>
+                            <em>Системные требования</em><br>
+                        </summary><br>
+                        Для работы плагина необходимо в настройках php включить модули: <b>curl, xml, xmlreader, dom, libxml</b>. А также функции <b>system</b> и <b>proc_open</b> должны быть разрешены!
+                    </details>
+                    <br>
+                    
+                    <details>
+                        <summary>
+                            <em>Может ли плагин при первом запуске сопоставить уже загруженные товары с товарами из прайса?</em><br>
+                        </summary><br>    
+                    Да это возможно, но с оговоркой на то что данное сопоставление работает только по артикулу. Артикул должен быть у каждого товара, а также он должен быть уникальным в пределах сайта! Для того чтобы запустить импорт в таком режиме, надо выставить настройку
+                    "Уникальный ключ товара: VendorCode". Почему нельзя сопоставить товары по ID ? дело в том что идентификатор товара имеет числовое значение. У вас на сайте уже могут быть товары ID которых найдутся в YML прайсе, но в нем могут встретиться такие же
+                    значения у других товаров. То же самое касается URL товара - нельзя, т.к. плагин сам создает ссылки для товаров, отличные от тех, что содержатся в прайсе, кроме того URL товара можно изменять вручную в карточке товара. 
+                    При повторном импорте, Yml Easy Import всегда найдет товар по уникальному ключу который создается 1 раз при добавлении, и дальше не меняется.
+                    </details>
+                    <br>
+
+                    <details>
+                        <summary>                    
+                            <em>Можно ли после импорта переименовать/скрыть категории которые создались плагином? Переместить товары в другие категории?</em><br>
+                        </summary><br> 
+                    Да, вы можете настроить дерево категорий как вам удобно, можно изменить их название, родительский узел, и даже ссылку на категорию. Плагин всегда найдет добавленный ранее товар по уникальному ключу, также и категории не будет создавать повторно, 
+                    если вдруг вы их переместили в другое место.
+                    </details>
+                    <br>
+                   
+                    <details>
+                        <summary>                      
+                            <em>Можно ли обработать цену товара и назначить свою, отличную от той что есть в прайсе?</em><br>
+                        </summary><br>     
+                    Да, возможно! В плагин встроен гибкий редактор обработки цен, вы можете создать свою формулу, используя доступные переменные! Чтобы увидеть их список - запустите импорт в "режиме отладки", остановите после импорта нескольких товаров и посмотрите лог. Вы можете использовать 
+                    переменные в своей формуле.
+                    </details>
+                    <br> 
+                    
+                    
+                    <details>
+                        <summary>                      
+                            <em>Может ли плагин обработать любой XML прайс, отличный от формата YML (Yandex Market language)?</em><br>
+                        </summary><br>  
+                    Нет, плагин создан для работы исключительно с этим форматом, для большинства CMS существует возможность выгрузки товаров на Yandex market и это бесплатно. Поэтому если у вашего поставщика еще нет такой возможности - попросите его это сделать, тогда вы сможете пользоваться плагином
+                    Yml Easy Import для вашего магазина!
+                    </details>
+                    <br> 
+                    
+                    <details>
+                        <summary>  
+                            <em>Список последних изменений</em><br>
+                        </summary><br>                              
+                        <span class="version">Версия 2.1.2.1</span><br>
+                        - добавлена возможность обрабатывать разные типы цен в скрипте: $result = основная, $resultold = зачеркнутая, $resultpurchase = закупочная, при расчете любой цены можно использовать все доступные переменные<br>
+                        - если указаны "характеристики, доступные как опции товара при заказе" то артикулы теперь создаются без лишних комбинаций, только те, которые присутствуют в прайсе. Каждый артикул будет иметь свою цену, количество, доступность и т. д.<br><br>
+    
+                        <span class="version">Версия 2.1.1.1</span><br>
+                        - добавлен режим обновления цен и наличия. Новые товары не добавляются, скорость обновления гораздо выше чем в обычном режиме<br>
+                        - категории назначаются во время импорта только новым товарам, на случай если они были изменены вручную после импорта<br><br>
+                        <span class="version">Версия 2.1.0.1</span><br>
+                        - добавлена возможность создавать несколько профилей импорта и сохранять их настройки<br>
+                        - добавлена обработка цены, встроен скриптовый редактор формул<br>
+                        - добавились гибкие настройки импорта (выбор категории по-умолчанию, настройки имени товара и т.д... )<br>
+                        - плагин научился читать ссылки yml, закрытые логином-паролем (с http авторизацией)<br>
+                        - появилась возможность превращать значения выбранных характеристик (цвет, размер и т.д.) в качестве опций товара при заказе<br>
+                        - добавлен "отладочный режим" - его можно использовать, к примеру, чтобы узнать список переменных, доступных в скрипте обработки цены, и другую детальную информацию<br>
+                        - добавилась опция поиска видео на youtube по наименованию товара и вставка его в карточку товара<br><br>
+                        <span class="version">Версия 1.2.5.1</span><br>
+                        - добавилась возможность загрузки остатков товара из YML тэга "quantity" либо установки "кол-во = бесконечность"<br>
+                        - Плагин стал работать корректно, в случае если на сайте установлено какое-либо приложение автоматической генерации артикулов для добавляемых товаров<br>
+                        - Для существующих товаров при повторном импорте "Ссылка товара" теперь не изменяется, на случай если она был изменена вручную после импорта<br>
+                        - Исправлена ошибка импорта характеристик, в названии которых присутствовал знак ":"<br><br>
+                        <span class="version">Версия 1.2.4.1</span><br>
+                        - Для существующих товаров при повторном импорте "Тип товара" теперь не изменяется, на случай если он был изменен вручную после импорта<br>
+                        - Если в YML отсутствует тэг товара "name", название берется из тега "model"<br>
+                        - Импортированные ранее категории можно перетаскивать в другие узлы дерева, переименовывать и изменять их URL, при повторном импорте плагин их найдет по уникальному ключу<br><br>
+                        <span class="version">Версия 1.2.3.1</span><br>
+                        - Плагин научился работать в режиме "обновления", теперь его можно запускать сколько угодно раз, например для быстрого обновления цен и наличия товаров, заданных в источнике YML тегами "price" и "available";<br>
+                        - Новым категориям автоматически ставится признак "Включить товары из подкатегорий";<br>
+                        - Ускорен процесс импорта изображений, при повторном запуске обрабатываются только новые изображения.<br><br>
+                        <span class="version">Версия 1.1.1.1</span><br>
+                        - Выпуск первой версии<br>
+                    </details>    
+                    
+                    <br><br>
+                    Если плагин еще не умеет делать того, что вам надо, 
+                    <a href="mailto:kornilovdv@gmail.com?subject=YML Easy Import">напишите мне</a>, и мы что-нибудь придумаем! Буду рад за оставленные отзывы в списке приложений webasyst!
+                    
+                </div>
+            </div>    
+            
+            <div class="block fields" style="{if $yml[0] != $line} display:none; {/if} width:100%;" id="tab{$line.id}">
+                
+                <form id="s-plugin-ymleasyimport-tab" name="s-plugin-ymleasyimport-tab{$line.id}" class="s-plugin-ymleasyimport-tab{$line.id}" method="post" action="?plugin=ymleasyimport&action=process">
+                
+                <!--защита от межсайтовых атак-->
+                {$wa->csrf()}
+
+                <div style="padding: 10px; background: rgba(255, 212, 0, 0.63);">
+
+                        <div class="control-buttons{$line.id}">
+                            
+                            <i class="icon16 delete pointer"></i>
+                            <a href="javascript:ymleasyimportDelTab({$line.id});">Удалить текущий прайс</a>
+                            
+                            <span class="start-import-btn{$line.id}" {if $line.ready == 0 } style="display:none;"{/if}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                            <i class="icon16 play pointer start-import-btn{$line.id}" {if $line.ready == 0 } style="display:none;"{/if}></i>
+                            <a class="start-import-btn{$line.id}" href="javascript: ymleasyimportProcessTab('run', {$line.id}); 
+                              $('.s-plugin-ymleasyimport-tab{$line.id}').submit();" {if $line.ready == 0 } style="display:none;"{/if}>Запустить импорт</a>
+                            
+                            <span class="stop-import-btn{$line.id}" {if $line.ready != 0 } style="display:none;"{/if}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                            <i class="icon16 progress pointer stop-import-btn{$line.id}" {if $line.ready != 0 } style="display:none;"{/if}></i>
+                            <a class="stop-import-btn{$line.id}" href="javascript:ymleasyimportStopTab({$line.id});" {if $line.ready != 0 } style="display:none;"{/if}>Остановить импорт</a>
+                            
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <i class="icon16 text pointer"></i>
+                            <a class="a-show-log{$line.id}" href="javascript:ymleasyimportShowlogTab({$line.id});">Показать лог</a>                    
+                            
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input name="debug" id="debug" value="1" type="checkbox" {if $line.debug == 1 } checked = "checked" {/if} /> 
+                            <span style="color: #03c;">Режим отладки</span>
+                            
+                        </div>   
+                    </div>
+
+                <br>
+                
+
+                    <input type="hidden" name="id" value="{$line.id}">
+                    
+				    <div class="field">
+					    <div class="name">Наименование</div>
+					    <div class="value">
+					        <input name="name" value="{$line.name}" style="width: 300px;font-size: 0.9em;">
+					        <br><span class="hint">Введите любое понятное вам название прайса</span>
+					    </div>
+                    </div>    					
+                    
+				    <div class="field">
+					    <div class="name">Ссылка на Yml</div>
+					    <div class="value">
+					        <input name="url" value="{$line.url}" style="width: 300px;font-size: 0.9em;" class="form-input-url{$line.id}">
+					        <br><span class="hint">Ссылка на источник данных, только в формате YML!</span>
+					    </div>
+					</div>    
+					
+			    <div class="field-group tab-field-group{$line.id}" {if $line.ready == 0 } style="display:none;"{/if}>					
+					
+				    <div class="field">
+					    <div class="name">Родительская категория</div>
+	  			        <div class="value">
+	  			           <select id="category_id" name="category_id" style="font-size: 0.9em;">
+							    <option value="0">Категория не выбрана</option> 
+	  			                {foreach $categories as $cat} 
+    							    <option value="{$cat.id}" id="{$cat.id}" {if $cat.id == $line.category_id} selected {/if} >{$cat.name}</option> 
+	  			                {/foreach}
+	  			           </select>    
+					        <br><span class="hint">Верхний уровень в который будут добавлены категории прайса во время импорта</span>
+					    </div>
+					</div>    
+					
+				    <div class="field">
+					    <div class="name">Тип товара по умалчанию</div>
+	  			        <div class="value">
+	  			           <select id="type_id" name="type_id" class="form-input-type{$line.id}" style="font-size: 0.9em;">
+							    <option value="0">Тип не выбран</option> 
+	  			                {foreach $types as $type} 
+    							    <option value="{$type.id}" id="{$type.id}" {if $type.id == $line.type_id} selected {/if} >{$type.name}</option> 
+	  			                {/foreach}
+	  			           </select>     
+    				       <br><span class="hint">Тип товара будет присвоен всем добавляемым товарам во время импорта</span>
+					    </div>
+					</div> 
+					
+				    <div class="field">
+					    <div class="name">Уникальный ключ товара</div>
+	  			        <div class="value">
+	  			           <select id="typeid_id" name="typeid_id">
+							    <option value="0" id="0" {if $line.typeid_id == 0 } selected {/if} >id + url + vendorCode</option> 
+							    <option value="1" id="1" {if $line.typeid_id == 1 } selected {/if} >url + vendorCode</option> 
+							    <option value="2" id="2" {if $line.typeid_id == 2 } selected {/if} >vendorCode</option> 
+							    <option value="3" id="3" {if $line.typeid_id == 3 } selected {/if} >url</option> 
+							    <option value="4" id="4" {if $line.typeid_id == 4 } selected {/if} >id</option> 
+							    <option value="5" id="5" {if $line.typeid_id == 5 } selected {/if} >group_id</option> 
+	  			           </select>     
+    				       <br><span class="hint">Ключ, по которому один товар отличается от другого </span>
+					    </div>
+					</div> 			
+
+				    <div class="field">
+					    <div class="name">Наименование товара</div>
+	  			        <div class="value">
+	  			           <select id="typename_id" name="typename_id">
+							    <option value="0" id="0" {if $line.typename_id == 0 } selected {/if} >name</option> 
+							    <option value="1" id="1" {if $line.typename_id == 1 } selected {/if} >model</option> 
+							    <option value="2" id="2" {if $line.typename_id == 2 } selected {/if} >typePrefix + vendor + model</option> 
+	  			           </select>     
+    				       <br><span class="hint">Как формируется имя для добавляемых товаров </span>
+					    </div>
+					</div> 			
+					
+				    <div class="field">
+					    <div class="name">Url товара</div>
+	  			        <div class="value">
+	  			           <select id="typeurl_id" name="typeurl_id">
+							    <option value="0" id="0" {if $line.typeurl_id == 0 } selected {/if} >translit (name)</option> 
+							    <option value="1" id="1" {if $line.typeurl_id == 1 } selected {/if} >translit (VendorCode)</option>
+							    <option value="2" id="2" {if $line.typeurl_id == 2 } selected {/if} >translit (id)</option> 
+	  			           </select>     
+    				       <br><span class="hint">Как формируется Url для добавляемых товаров </span>
+					    </div>
+					</div> 					
+					
+				    <div class="field">
+					    <div class="name">Характеристики, доступные как опции товара при заказе</div>
+					    <div class="value">
+					        <input name="features_selectable" value="{$line.features_selectable}" style="width: 300px; font-size: 0.9em;">
+					        <br><span class="hint">Укажите через запятую наименования характеристик</span>
+					    </div>
+					</div> 		
+					
+				    <div class="field">
+					    <div class="name" style="">Режим обновления наличия и цен</div>
+					    <div class="value">
+					        <input name="s6" id="s6" {if $line.s6 == 1 } value="s6" checked = "checked" {/if} type="checkbox" />
+					        <span class="small" style="">&nbsp;В ЭТОМ РЕЖИМЕ НОВЫЕ ТОВАРЫ НЕ СОЗДАЮТСЯ, ОБНОВЛЯЮТСЯ ТОЛЬКО ЦЕНЫ И НАЛИЧИЕ!</span><br>
+					    </div>
+                    </div>   					
+					
+				    <div class="field">
+					    <div class="name">Дополнительные настройки</div>
+					    <div class="value">
+					        <input name="s1" id="s1" {if $line.s1 == 1 } value="s1" checked = "checked" {/if} type="checkbox" /><span class="small">&nbsp;Обнулить кол-во ранее загруженных товаров из текущего прайса перед импортом</span><br>
+					        <input name="s2" id="s2" {if $line.s2 == 1 } value="s2" checked = "checked" {/if} type="checkbox" /><span class="small">&nbsp;Снять доступность ранее загруженных товаров из текущего прайса перед импортом</span><br>
+                            <input name="s3" id="s3" {if $line.s3 == 1 } value="s3" checked = "checked" {/if} type="checkbox" /><span class="small">&nbsp;Загружать изображения товаров</span><br>
+                            <input name="s4" id="s4" {if $line.s4 == 1 } value="s4" checked = "checked" {/if} type="checkbox" /><span class="small">&nbsp;Попытаться найти ссылку на youtube видео по наименованию товара</span><br>
+                            <input name="s5" id="s5" {if $line.s5 == 1 } value="s5" checked = "checked" {/if} type="checkbox" /><span class="small">&nbsp;Обновлять кол-во товара из yml (если галка не стоит кол-во = бесконечность)</span><br>
+					    </div>
+                    </div>   		
+
+                    <br>
+                    
+				    <div class="field">
+					    <div class="name">Обработка цены</div>
+					    <div class="value">
+					        <span class="small"> 
+					            <a href="javascript:ymleasyimportCalcPrice({$line.id}, false);" style="color:#000000;text-decoration:underline;">
+					                Нажмите сюда, чтобы проверить скрипт обработки цены на ошибки
+					            </a>
+					            &nbsp;&nbsp;&nbsp;
+					            <a href="javascript:ymleasyimportCalcPrice({$line.id}, true);" style="color:#000000;text-decoration:underline;">
+					                Текст скрипта по-умолчанию
+					            </a>					            
+					        </span>
+					    </div>
+					    
+			            <textarea name="calcprice" class="editor textarea{$line.id}">{$line.calcprice}</textarea>
+			            <span class="small result-check-calcprice{$line.id}"></span>			            
+					</div> 						
+					
+                    <br><br>
+                    
+				    <div class="field">
+					    <div class="name">HTTP авторизация для доступа к ссылке yml</div>
+	  			        <div class="value">
+	  			           Логин:&nbsp;<input name="http_login" value="{$line.http_login}" style="width:90px; background:#fdda3b;border: 1px inset;"> 
+	  			           Пароль:&nbsp;<input name="http_passw" value="{$line.http_passw}" style="width:90px; background:#fdda3b;border: 1px inset;"> 
+    				       <br><span class="hint">Указать, только если доступ по ссылке yml закрыт логином и паролем </span>
+					    </div>
+					</div> 	
+
+				    <div class="field control-buttons{$line.id}">
+				        
+				        <div class="name" style="float: left;">
+				            <input type="hidden" id="func{$line.id}" name="func" value="">
+				            <input type="submit" name="submit" value="Сохранить изменения" onclick="javascript:ymleasyimportProcessTab('save', {$line.id})" > 
+				        </div>
+				        <div class="msg-info{$line.id}" style="float:left;margin:4px;padding-left:5px;"></div>
+				        <div class="msg-info" style="float:left;margin:4px;padding-left:5px;"></div>
+					</div>    
+				</div>
+                
+				</form>
+				
+			<br>
+
+            <a class="show-import-progress{$line.id}" href="javascript:ymleasyimportCheckStateTab({$line.id});"
+            {if $line.ready != 0 } style="display:none;"{/if}>Нажмите сюда, чтобы посмотеть текущее состояние импорта ...</a>
+
+            <div class="js-progressbar-container tab-progressbar-container{$line.id}" style="display: none;">
+                <div class="progressbar tab-progressbar{$line.id} blue float-left" style="display: none; width: 65%;">
+                    <div class="progressbar-outer tab-progressbar-outer{$line.id}">
+                        <div class="progressbar-inner tab-progressbar-inner{$line.id}" style="width: 0;"></div>
+                    </div>
+                </div>
+                <br style="clear" />
+                <span class="progressbar-description tab-progressbar-description{$line.id}" style="float:left; margin-top:8px;"></span>
+                <br style="clear: left" />
+                
+                <span class="small italic msg-not-close{$line.id}" >
+                    [`Пожалуйста, не закрывайте браузер и не покидайте эту страницу, пока процесс импорта не будет полностью завершен.`]
+                </span>                
+            </div>
+            
+            <em class="errormsg tab-errormsg{$line.id}"></em>
+            <em class="report tab-report{$line.id}"></em>			
+            <span class="tab-log{$line.id}" style = "font-size: 0.8em;"></span> 
+
+		</div>
+		    
+	    {/foreach}
+    </div>
+    
+    
+
+    
+</div>
+
+<div class="clear"></div>
+<script type="text/javascript">
+    $.wa.locale = $.extend($.wa.locale, {
+        'Загрузка...':'[`Загрузка...`]'}
+    );
+{include file="../../../js/ymleasyimport.js"}
+</script>

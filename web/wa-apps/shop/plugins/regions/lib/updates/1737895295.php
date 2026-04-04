@@ -1,0 +1,3 @@
+<?php
+
+shopRegionsPlugin::getHelper()->cleanFiles();

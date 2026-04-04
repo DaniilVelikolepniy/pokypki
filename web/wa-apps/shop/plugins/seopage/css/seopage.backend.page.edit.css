@@ -1,0 +1,27 @@
+.seopage-rules .icon16.loading {
+    display: none;
+}
+.seopage-rules.loading .icon16.loading {
+    display: inline-block;
+}
+.seopage-page-rule-output .rule {
+	margin-top: 5px;
+	margin-bottom: 10px;
+}
+.seopage-select-rule-link {
+	font-size: 1.3em;
+}
+.seopage-select-rule-link .icon16 {
+	display: none;
+}
+.seopage-select-rule-link.selected {
+	color: #009300;
+}
+a.seopage-select-rule-link.selected:hover {
+	color: #004500 !important;
+}
+.seopage-select-rule-link.selected .icon16 {
+	display: inline-block;
+	position: relative;
+	top: 3px;
+}

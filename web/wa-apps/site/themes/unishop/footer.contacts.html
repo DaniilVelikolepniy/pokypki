@@ -1,0 +1,46 @@
+{strip}
+<div class="footer-content_col-head footer-head-contacts">[`Contacts`]</div>
+
+{$phone = $theme_settings.phone}
+{if $phone && $theme_settings.static_var_smarty}{eval var=$phone assign='phone'}{/if}
+{if $wa->shop && empty($theme_settings.phone)}{$phone = $wa->shop->settings('phone')}{/if}
+{if $phone}
+    {if $wa->isMobile()}
+        <div class="footer_phone"><a itemprop="telephone" href="tel:{$phone|regex_replace:'/[^0-9\+]+/':''}">{$phone}</a></div>
+    {else}
+        <div class="footer_phone" itemprop="telephone">{$phone}</div>
+    {/if}
+{/if}
+
+{$phone_2 = $theme_settings.phone_2}
+{if $phone_2}
+    {if $theme_settings.static_var_smarty}{eval var=$phone_2 assign='phone_2'}{/if}
+    {if $wa->isMobile()}
+        <div class="footer_phone"><a itemprop="telephone" href="tel:{$phone_2|regex_replace:'/[^0-9\+]+/':''}">{$phone_2}</a></div>
+    {else}
+        <div class="footer_phone" itemprop="telephone">{$phone_2}</div>
+    {/if}
+{/if}
+
+{$email = $theme_settings.email}
+{if $email && $theme_settings.static_var_smarty}{eval var=$email assign='email'}{/if}
+{if $wa->shop && empty($theme_settings.email)}{$email = $wa->shop->settings('email')}{/if}
+{if $email}
+    <a href="mailto:{$email}" itemprop="email">{$email}</a>
+{/if}
+
+{$address = $theme_settings.address}
+{if $address}
+    {if $theme_settings.static_var_smarty}{eval var=$address assign='address'}{/if}
+    <div class="footer_address" itemprop="address">{$address}</div>
+{/if}
+
+{if $wh = $wa->shop->settings('workhours')}
+    <div class="hint">
+        {if isset($wh.days) && count($wh.days) > 1}{$wh.days|@array_shift}—{$wh.days|@end}{/if}
+        {if isset($wh.hours_from) && !empty($wh.hours_from) && isset($wh.hours_to) && !empty($wh.hours_to)}
+            {$wh.hours_from}—{$wh.hours_to}
+        {/if}
+    </div>
+{/if}
+{/strip}

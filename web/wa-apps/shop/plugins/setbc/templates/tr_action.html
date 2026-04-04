@@ -1,0 +1,24 @@
+{if !isset($acount)}{$acount=0}{/if}
+<li>
+<div id="setbc-action-{$acount}" class="setbc-rule-action setbc-rule-string" mode="{$atype}" data-count="{$acount}">
+	<div class="setbc-ac">
+		<input name="rule[{$atype}s][{$acount}][sort]" value="{$acount}" class="setbc-action-sort" type="hidden">
+		<i class="icon16 sort"></i>
+	</div>
+	<div class="setbc-ac">
+		<a href="#/setbc/delstr/" class="js-action inline-link small"><i class="icon16 trash"></i></a>
+	</div>&nbsp;&nbsp;&nbsp;
+	<div class="setbc-ac">
+		<select class="setbc-rule-action-param" name="rule[{$atype}s][{$acount}][param]" count={$acount}>
+			{foreach $select_actions as $value => $option}
+				<option value="{$value}" {if isset($action) && $action.param == $value}selected="selected"{/if}>{$option.title}</option>
+			{/foreach}
+		</select>
+	</div>
+	<div id="td-setbc-rule-action-value-{$acount}" class="setbc-ac td-setbc-rule-action-value">
+		{if isset($action)}
+			{$action.html}
+		{/if}
+	</div>
+</div>
+</li>

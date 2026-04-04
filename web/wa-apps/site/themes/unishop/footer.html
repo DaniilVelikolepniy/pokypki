@@ -1,0 +1,93 @@
+{strip}
+<footer class="footer" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="{$wa->shop->settings('name')}">
+    <div class="footer-content l-wrapper">
+        <div class="footer-content_inner">
+            <div class="footer-content_col">
+                {if $theme_settings.display_footer_links_1 == 'block'}
+                    {$wa->block("footer_links_company")}
+                {else}
+                    {include file="`$parent_theme_path`/footer.links-company.html"}
+                {/if}
+            </div>
+            <div class="footer-content_col">
+                {if $theme_settings.display_footer_links_2 == 'block'}
+                    {$wa->block("footer_links_sections")}
+                {else}
+                    {include file="`$parent_theme_path`/footer.links-section.html"}
+                {/if}
+            </div>
+            <div class="footer-content_col">
+                {* footer contacts *}
+                {if $theme_settings.display_footer_contacts == 'block'}
+                    {$wa->block("footer_contacts")}
+                {else}
+                    {include file="`$parent_theme_path`/footer.contacts.html"}
+                {/if}
+            </div>
+            <div class="footer-content_col footer-content_col--about">
+                <div class="footer-text">
+                    {$wa->block("footer_text")}
+                </div>
+                <div class="footer-social">
+                    {if !empty($theme_settings.facebook)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.facebook}"><i class="fa fa-facebook-square sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if !empty($theme_settings.twitter)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.twitter}"><i class="fa fa-twitter-square sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if !empty($theme_settings.vk)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.vk}"><i class="fa fa-vk sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if !empty($theme_settings.odnoclassniki)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.odnoclassniki}"><i class="fa fa-odnoklassniki sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if !empty($theme_settings.instagram)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.instagram}"><i class="fa fa-instagram sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if !empty($theme_settings.youtube)}
+                        <a target="_blank" class="footer-social_el" href="{$theme_settings.youtube}"><i class="fa fa-youtube-square sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                    {if $wa->blog && $rss && $theme_settings.rss}
+                        <a target="_blank" class="footer-social_el" href="{$rss}"><i class="fa fa-rss-square sd-color" aria-hidden="true"></i></a>
+                    {/if}
+                </div>
+            </div>
+        </div>
+        {if $wa_app == "site"}
+            {if !$theme_settings.hide_links_to_webasyst}
+                <div class="poweredby" role="complementary">
+                    <span class="dots" title="Webasyst"></span>
+                    [`We are using <a href="http://www.webasyst.com/">Webasyst</a>`]
+                </div>
+            {/if}
+        {else}
+            {include file="`$wa_active_theme_path`/footer.html" inline}
+        {/if}
+    </div>
+    <div class="footer-bottom">
+        <div class="l-wrapper clearfix">
+            <div class="footer-bottom_text">
+                <div class="copyright">
+                    © {time()|wa_datetime:"Y"} Copyright
+                </div>
+            </div>
+            {if !empty($theme_settings.dislay_payment_footer)}
+                <div class="footer-payments">
+                    {$availabe_options = $wa->shop->payment()}
+                    {$_cnt = 0}
+                    {foreach $availabe_options as $option name=options}
+                        {if $_cnt == 8}{break}{/if}
+                        {if $option.logo}
+                            <img src="{$option.logo}" alt="{$option.name}">
+                            {$_cnt = $_cnt + 1}
+                        {/if}
+                    {foreachelse}
+                    &nbsp;
+                    {/foreach}
+                </div>
+            {/if}
+        </div>
+    </div>
+</footer>
+{/strip}

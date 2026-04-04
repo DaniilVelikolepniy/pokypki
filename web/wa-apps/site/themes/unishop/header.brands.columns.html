@@ -1,0 +1,19 @@
+{strip}
+{$brands_count = count($brands)}
+{$count_cols = 4}
+{if $brands_count < $count_cols}{$count_cols = $brands_count}{/if}
+<div class="subcat-menu cols-{$count_cols} subcat-menu--disclosed js-submenu">
+    <div class="subcat_cols">
+        {foreach $brands as $b}
+            {$url = ''}
+            {if $is_productbrands}{$url = $b.url}{/if}
+            {if $is_brandspro}{$url = $b.frontend_url}{/if}
+            <div class="subcat_col">
+                <div class="subcat-disclosed__el-name">
+                    <a title="{$b.name|escape}" href="{$url}">{$b.name|escape}</a>
+                </div>
+            </div>
+        {/foreach}
+    </div>
+</div>
+{/strip}

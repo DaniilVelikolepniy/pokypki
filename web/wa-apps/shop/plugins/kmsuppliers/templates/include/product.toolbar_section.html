@@ -1,0 +1,15 @@
+{if $kmsuppliers_suppliers}
+<div id="kmsuppliers_suppliers">
+    <h5>Поставщики</h5>
+    <ul class="menu-v compact with-icons">
+        {foreach $kmsuppliers_suppliers as $s}
+        <li>
+            <a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$s.supplier_id}" target="_blank">
+            <i class="icon16 agreement"></i>
+            {$s.supplier_name}
+            </a>
+        </li>
+        {/foreach}
+    </ul>
+</div>
+{/if}

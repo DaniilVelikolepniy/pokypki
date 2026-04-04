@@ -1,0 +1,73 @@
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.css?30"/>
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.backend.collection.edit.css"/>
+<div class="block double-padded">
+	<h1><a href="#/seopage/collections/" class="back">← Назад</a> {$title}</h1>
+	
+	<form data-id="{$collection.id}" data-action="{$form_action}" id="seopage-collection-form" method="post" action="?plugin=seopage&module=collections&action={$form_action}&type=main" class="fields form seopage" style="width: 100%;">
+		{$wa->csrf()}
+		{if $form_action == 'save' && !empty($collection.id)}
+		<input type="hidden" name="id" value="{$collection.id}"/>
+		{/if}
+		{if $form_action == 'create' && empty($selected)}
+		<p style="margin-bottom: 5px;">
+			Вы можете выбрать нужные товары из общих списков, отметив их галочками, а затем нажав в правом меню <b>"Создать список для SEO-страниц"</b>.
+		</p>
+		<p>
+			<a class="inline-link" href="#/products/"><i style="position: relative; top: 3px;" class="icon16 folders"></i> <b><i>Ко всем товарам...</i></b></a>
+		</p>
+		{/if}
+		<div class="field-group">
+			<div class="field">
+				<div class="name">
+					Название списка
+				</div>
+				<div class="value">
+					<input type="text" class="large" name="name" value="{ifset($collection.name)|escape}"/>
+				</div>
+			</div>
+			<div class="field seopage-rules">
+				<div class="name">
+					Товары
+				</div>
+				<div class="value no-shift">
+					<table class="zebra" width="100%">
+						{if !empty($collection.products)}
+						{foreach $collection.products as $product_param}
+						{$product = $wa->shop->product($product_param.product_id)}
+						<tr>
+							<td>
+								{$product.name|escape}
+							</td>
+							<td align="right">
+								<input type="hidden" name="product_id[]" value="{$product.id}"/>
+								<a data-id="{$product.id}" href="#" class="seopage-collection-delete-product"><i class="icon16 delete"></i></a>
+							</td>
+						</tr>
+						{/foreach}
+						{/if}
+						<tr>
+							<td colspan="2">
+								<input class="product-autocomplete long ui-autocomplete-input" type="text" placeholder="Начните вводить название товара или артикул" autocomplete="off" role="textbox" aria-autocomplete="list" aria-haspopup="true">
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<div id="s-product-edit-save-panel" style="display: block;">
+			<div class="block bordered-top">
+				<input type="submit" class="button green" value="Сохранить" id="seopage-save-button">
+				<span id="seopage-save-message" class="s-product-save-message">
+					<span style="display: inline !important;"></span>
+				</span>
+			</div>
+		</div>
+	</form>
+</div>
+
+{$title = $title|cat:" — ":{$wa->accountName(false)}}
+<script type="text/javascript">
+document.title = '{$title|escape:'javascript'}';
+</script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.collection.edit.js"></script>

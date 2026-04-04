@@ -1,0 +1,29 @@
+<div class="dialog width400px height300px" id="kmsuppliers-process-dialog" style="display: none;">
+    <div class="dialog-background"></div>
+    <div class="dialog-window">
+        <div class="dialog-content">
+            <div class="dialog-content-indent">
+                <h1>Идет процесс импорта</h1>
+                <div>
+                    <ul class="menu-v with-icons" id="kmsuppliers-import-suppliers">
+                        {foreach $suppliers as $supplier}
+                            <li data-kmsupplier-sid="{$supplier.id}"
+                                data-kmsupplier-suploadedfilename="{$supplier.uploaded_filename|escape}"
+                                data-kmsupplier-articles="{$supplier.articles|default:0}"
+                                data-kmsupplier-sfilesize="{$supplier.filesize}"><span>{$supplier['name']|escape}</span>
+                            </li>
+                        {/foreach}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="dialog-buttons">
+            <div class="dialog-buttons-gradient">
+                <input type="submit" disabled class="button green" value="Далее" data-kmsupplier-action="next">
+                <input type="submit" disabled class="button green" value="Перейти на страницу импорта"
+                       data-kmsupplier-action="done" style="display: none;">
+                или <a class="cancel" href="#">отмена</a>
+            </div>
+        </div>
+    </div>
+</div>

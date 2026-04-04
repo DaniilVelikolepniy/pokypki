@@ -1,0 +1,199 @@
+<link type="text/css" rel="stylesheet" href="{$contactme_path}css/contactme.css?v={$contactme_version}">
+<style>
+    {$contactme_data.css}
+    {if !empty($contactme_data.border_radius)}#contactme_{$id} .contactme-form .contactme-rounding, #contactme_{$id} input[type="checkbox"]:checked + .checkbox-label:before, #contactme_{$id} input[type="checkbox"]:not(:checked) + .checkbox-label:before { border-radius:{$contactme_data.border_radius};}{/if}
+    {if !empty($contactme_data.border_color)}#contactme_{$id} .contactme-form .contactme-border-color, #contactme_{$id} input[type="checkbox"]:checked + .checkbox-label:before, #contactme_{$id} input[type="checkbox"]:not(:checked) + .checkbox-label:before { border-color:{$contactme_data.border_color};}{/if}
+</style>
+    
+<div class=" contactme-form-in-page" id="contactme_{$id}">
+    
+    <div class="contactme-form">
+        <h5>{$contactme_data.header}</h5>
+        <form enctype="multipart/form-data" action="" method="POST" target="contactme_frame_contactme_{$id}" >
+        
+            <input name="email" value="" type="text" class="hide"/>
+            <input name="name" value="" type="text" class="hide"/>
+            <input name="url" value="" type="text" class="hide"/>
+            <input class="contactme-form-action" value="{$contactme_send_path}" type="hidden" />
+            <input value="{$contactme_profile_id}" name="profile_id" type="hidden" />
+            <input value="{$id}" name="form_id" type="hidden" />
+            <input value="{$current_page_name}" name="current_page_name" type="hidden" />
+            
+            {foreach $contactme_fields as $field}
+                {if $field.show > 0}
+                    <div class="contactme-field {if $field.required > 0} required{/if}">
+                        {if $field.type == 'text'}
+                            <input class="contactme-txt contactme-border-color contactme-rounding" type="text" maxlength="255" name="contactme_{$field.id}" placeholder="{$field.placeholder}" />
+                        {elseif $field.type == 'email'}
+                            <input class="contactme-txt contactme-border-color contactme-rounding" type="email" maxlength="255" name="contactme_{$field.id}" placeholder="{$field.placeholder}" />
+                        {elseif $field.type == 'tel'}
+                            <input class="contactme-txt contactme-border-color contactme-rounding" type="tel" maxlength="255" name="contactme_{$field.id}" placeholder="{$field.placeholder}" />
+                        {elseif $field.type == 'textarea'}
+                            <textarea class="contactme-txt contactme-border-color contactme-rounding" type="text" name="contactme_{$field.id}" placeholder="{$field.placeholder}" ></textarea>
+                        {elseif $field.type == 'checkbox'}
+                            <label><input class="" type="checkbox" value="1" {if $field.default > 0}checked="checked"{/if} name="contactme_{$field.id}" /><span class="checkbox-label">{$field.name|escape}</span></label>
+                        {elseif $field.type == 'file'}
+                            <div class="contactme-file-block contactme-border-color contactme-rounding">
+                                
+                                <label>
+                                    <span class="input-file-btn">{$field.name|escape}</span>
+                                    <input class="contactme-txt" type="file" name="contactme_{$field.id}"  title='[`Attach a file`]'/>
+                                </label>
+                            </div>
+                        {/if}
+                    </div>
+                {/if}
+            {/foreach}
+            
+            {if $contactme_data.captcha}
+                <div >{$wa->captcha(['app_id' => 'contactme'])}
+
+                </div>
+            {/if}
+            <div class="contactme-submit">
+                <input type="button" value="{$contactme_data.submit}"  class="btn btn-dark-gray btn-small contactme-btn-sbm1">
+                    <!-- Это обман для ботов -->
+                    <input type="button" value="{$contactme_data.submit}" class="hide">
+                    <input type="button" value="{$contactme_data.submit}" class="hide">
+                    <!-- /Это обман для ботов -->
+                
+            </div>
+            <div class="contactme-warning">{$contactme_data.req_warning}</div>
+            <div class="contactme-valid-warning">{$contactme_incorrect_message}</div>
+        </form>
+        <div class="contactme-result"></div>
+        
+        <iframe id="contactme_frame_contactme_{$id}" name="contactme_frame_contactme_{$id}" class="contactme-frame">
+        
+        </iframe>
+    </div>
+        
+    
+</div>
+
+
+{literal}
+<script>
+
+(function ($) {
+    $("document").ready(function(){
+
+        
+        var form_id = {/literal}"contactme_{$id}"{literal};
+        var form = $("#" + form_id);
+        
+        form.find("form").attr("action", form.find(".contactme-form-action").val());
+        form.find(".contactme-btn-sbm1").click(function() {
+            
+            form.find("form").submit();
+            
+        });
+        
+        
+        form.find("form input[type='file']").on('change', function(){
+                
+            for(var i = 0; i < this.files.length; i++){
+        		let new_file_input = '<div class="contactme-hint">' + this.files.item(i).name + '</div>';
+        		$(this).closest(".contactme-file-block").find(".contactme-hint").remove();
+                $(this).closest(".contactme-file-block").append(new_file_input);
+        	};
+            
+                
+            
+        });
+        
+        
+        form.find("form").submit(function(){
+            form.addClass("contactme-wait");
+            var contactme_err = 0;
+            form.find(".contactme-warning").hide(300);
+            form.find(".contactme-valid-warning").hide(300);
+            form.find("form .required-warning").removeClass("required-warning");
+            form.find(".contactme-result").html("");
+            
+            form.find("form .required input").each(function(){
+                
+                if ($(this).attr('type') == "checkbox") {
+                    if (!$(this).is(':checked')) {
+                        $(this).addClass("required-warning");
+                        form.find(".contactme-warning").fadeIn(300);
+                        contactme_err= 1;
+                    }
+                } else {
+                    if ($(this).attr('type') == "file") {
+                        if ($(this).get(0).files.length == 0) {
+                            $(this).closest(".contactme-file-block").addClass("required-warning");
+                            form.find(".contactme-warning").fadeIn(300);
+                            contactme_err= 1;
+                        }
+                    } else {
+                        if (!$(this).val()) {
+                            $(this).addClass("required-warning");
+                            form.find(".contactme-warning").fadeIn(300);
+                            contactme_err= 1;
+                        }
+                    }
+                }
+            });
+            form.find("form .required textarea").each(function(){
+                
+                if (!$(this).val()) {
+                    $(this).addClass("required-warning");
+                    form.find(".contactme-warning").fadeIn(300);
+                    contactme_err= 1;
+                }
+            });
+            
+            if (!contactme_err) {
+                form.find("form input[type=email]").each(function(){
+                    if (!isValidEmail($(this).val())) {
+                        $(this).addClass("required-warning");
+                        form.find(".contactme-valid-warning").fadeIn(300);
+                        contactme_err = 1;
+                    }
+                });
+                
+                form.find("form input[type=tel]").each(function(){
+                    if (!isValidPhone($(this).val())) {
+                        $(this).addClass("required-warning");
+                        form.find(".contactme-valid-warning").fadeIn(300);
+                        contactme_err = 1;
+                    }
+                });
+            }
+            
+                
+            if (contactme_err > 0) {
+                form.removeClass("contactme-wait");
+                return false;
+            } else {
+                
+                $('#contactme_frame_' + form_id).on('load', function(){
+                    form.find(".contactme-result").html($('#contactme_frame_' + form_id).contents().find('body').html()); 
+                    form.removeClass("contactme-wait");
+                });
+            }
+        });
+        
+        
+        
+        function isValidEmail(value) {
+            var re = /^[\w-\.]+@[\w-]+\.[a-z]{2,}$/i;
+            return re.test(value);
+        }
+         
+        function isValidPhone(value) {
+            var re = /^[\d\+][\d\(\)\ -]{4,14}\d$/;
+            return re.test(value);
+        } 
+        
+        
+
+    });
+    
+
+
+})(jQuery);
+    
+</script>
+{/literal}

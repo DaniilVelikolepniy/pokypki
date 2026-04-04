@@ -1,0 +1,24 @@
+<h1>Создать список товаров для SEO-страниц</h1>
+<p>
+	Созданный список можно будет использовать в правилах формирования SEO-страниц, создав, например, общую страницу для выбранного списка товаров.
+</p>
+<form id="seopage-collections-dialog-form" class="form fields">
+	<div class="field">
+		<div class="name">
+			Название списка
+		</div>
+		<div class="value">
+			<input style="width: 300px;" type="text" class="large" name="name" value=""/>
+		</div>
+	</div>
+	<div class="field">
+		<div class="name">
+			Товары
+		</div>
+		<div class="value no-shift">
+			{$selected_titles[0] = 'Выбран'}{$selected_titles[1] = 'Выбрано'}{$selected_titles[2] = 'Выбрано'}
+			{$products_titles[0] = 'товар'}{$products_titles[1] = 'товара'}{$products_titles[2] = 'товаров'}
+			<span>{decl_of_num n=$count t=$selected_titles} <b>{$count}</b> {decl_of_num n=$count t=$products_titles}</span>
+		</div>
+	</div>
+</form>

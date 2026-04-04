@@ -1,0 +1,10 @@
+{strip}
+<aside class="js-left-sidebar left-sidebar" role="navigation">
+    {if $theme_settings.show_sidebar_app_photos_blog}
+        {include file="`$wa_parent_theme_path`/sidebar.news.html" blog_id=(int)$theme_settings.sidebar_app_photos_blog_id}
+    {/if}
+    {if $theme_settings.show_sidebar_photos_social}
+        {include file="`$wa_parent_theme_path`/sidebar.widgets.html"}
+    {/if}
+</aside>
+{/strip}

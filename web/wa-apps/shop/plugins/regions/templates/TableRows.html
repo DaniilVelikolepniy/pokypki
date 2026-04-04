@@ -1,0 +1,113 @@
+{function name=iconClassSwitcher iconUI2='' iconUI1=''}
+	{if $wa->whichUI() == '2.0'}
+		<i class="{$iconUI2}"></i>
+	{else}
+		<i class="{$iconUI1}"></i>
+	{/if}
+{/function}
+
+	{foreach $cities as $_city}
+		<tr class="region__row" data-id="{$_city.id}">
+			{if $is_custom_sortable}
+				<td class="drag-handle min-width">
+					<div>
+					    {iconClassSwitcher iconUI2='fas fa-bars sort' iconUI1='icon16 sort'}
+					</div>
+				</td>
+			{/if}
+
+			<td class="min-width">
+				<label>
+					<input class="js-region_selected" type="checkbox"/>
+				</label>
+			</td>
+
+			<td>
+				<a class="link-box" href="?plugin=regions&action=edit&id={$_city.id}">
+					<div>{$_city.name|default:'<без названия>'}<i class="shortener"></i></div>
+				</a>
+				{if $_city.storefront && !$is_single_for_storefront.{$_city.id} && $_city.is_default_for_storefront}
+					<span class="default_storefront_hint">
+				По-умолчанию для
+				<a class="js-switch_region link-box" href="{$_city.url}" target="_blank">
+					<div>{$_city.storefront_title}<i class="shortener"></i></div>
+				</a>
+			</span>
+				{/if}
+			</td>
+
+			<td>
+				{if $_city.storefront}
+					<a class="js-switch_region link-box" href="{$_city.url}" target="_blank">
+						{$_city.storefront_title}
+					</a>
+				{else}
+					<span>
+			&lt;витрина не указана&gt;
+		</span>
+				{/if}
+			</td>
+
+			{if !$without_country_column}
+				<td>
+					{if isset($_city['country_name'])}
+						<div>{$_city['country_name']}<i class="shortener"></i></div>
+					{/if}
+				</td>
+			{/if}
+
+			{if !$without_region_column}
+				<td>
+					{if isset($_city['region_name'])}
+						<div>{$_city['region_name']}<i class="shortener"></i></div>
+					{/if}
+				</td>
+			{/if}
+
+			<td class="align-center">
+
+				{if $wa->whichUI() == '2.0'}
+					<i class="js-is_popular_icon fas fa-regular fa-check {if !$_city.is_popular}hidden{/if}"></i>
+				{else}
+					<i class="js-is_popular_icon icon16 yes {if !$_city.is_popular}hidden{/if}"></i>
+				{/if}
+			</td>
+
+			<td class="align-center">
+
+				{if $wa->whichUI() == '2.0'}
+					<i class="js-is_popular_icon fas fa-regular fa-check {if !$_city.is_enable}hidden{/if}"></i>
+				{else}
+					<i class="js-is_popular_icon icon16 yes {if !$_city.is_enable}hidden{/if}"></i>
+				{/if}
+
+			</td>
+
+			<td class="align-center min-width">
+				<a class="link-box region__edit-btn" href="?plugin=regions&action=edit&id={$_city.id}">
+					{iconClassSwitcher iconUI2='fas fa-pencil-alt' iconUI1='icon16 edit'}
+				</a>
+			</td>
+
+			<td class="align-center min-width">
+				<a class="link-box js-delete-city delete-city">
+					{iconClassSwitcher iconUI2='fas fa-times' iconUI1='icon16 no-bw'}
+				</a>
+			</td>
+
+			{*
+            <td class="align-center">
+                <span>
+                    {$_city.create_datetime|wa_date:'datetime'}
+                </span>
+            </td>
+
+            <td class="align-center">
+                <span>
+                    {$_city.update_datetime|wa_date:'datetime'}
+                </span>
+            </td>
+            *}
+		</tr>
+	{/foreach}
+

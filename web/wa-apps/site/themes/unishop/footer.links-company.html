@@ -1,0 +1,31 @@
+{strip}
+{$pages = []}
+{if $theme_settings.footer_links_block_1 == 'site-pages'}
+    {if $wa->site}{$pages = $wa->site->pages()}{/if}
+{elseif $theme_settings.footer_links_block_1 == 'shop-pages'}
+    {if $wa->shop}{$pages = $wa->shop->pages()}{/if}
+{elseif $theme_settings.footer_links_block_1 == 'blog-pages'}
+    {if $wa->blog}{$pages = $wa->blog->pages()}{/if}
+{elseif $theme_settings.footer_links_block_1 == 'photos-pages'}
+    {if $wa->photos}{$pages = $wa->photos->pages()}{/if}
+{elseif $theme_settings.footer_links_block_1 == 'hub-pages'}
+    {if $wa->hub}{$pages = $wa->hub->pages()}{/if}
+{elseif $theme_settings.footer_links_block_1 == 'app-menu'}
+    {if $wa->menu && !empty($theme_settings.id_app_footer_menu_block_1) && (int)$theme_settings.id_app_footer_menu_block_1 > 0}
+        {$pages = $wa->menu->get($theme_settings.id_app_footer_menu_block_1)}
+    {/if}
+{elseif $theme_settings.footer_links_block_1 != 'none'}
+    {$pages = $wa->apps()}
+{/if}
+
+{if !empty($pages)}
+    <div class="footer-content_col-head">[`Company`]</div>
+    <ul class="footer_menu ul-block">
+        {foreach $pages as $p}
+           {if $p.url != $wa_url && !isset($p.footer_menu_hide)}
+                <li{if strlen($p.url)>1 && $wa->currentUrl() == $p.url} class='selected'{/if}><a{if isset($p.target)} target="{$p.target}"{/if} href="{$p.url}">{$p.name}</a></li>
+            {/if}
+        {/foreach}
+    </ul>
+{/if}
+{/strip}

@@ -1,0 +1,25 @@
+{if $category.subcategories}
+    <ul class="sub-categories">
+        {foreach $category.subcategories as $sc}
+            {if $sc.dirpic}
+                <li>
+                    <a href="{$sc.url}"><img src="{$wa_url}wa-data/public/shop/dirpic/dirpics/{$sc.id}/{$sc.id}.96x0.jpg"></a>
+                    <a href="{$sc.url}">{$sc.name|escape}</a>
+                </li>
+            {else}
+                <li><a href="{$sc.url}">{$sc.name|escape}</a></li>
+            {/if}
+        {/foreach}
+    </ul>
+{/if}
+
+<style type="text/css">
+    /* Важно! Стили подираются для каждой темы дизайна, индивидуально. */
+    /* Создатели тем дизайна, быстро найдут решение. */
+    ul.sub-categories li {
+        display: inline-block;
+        width: 96px;
+        margin-left: 10px;
+        vertical-align: top;
+    }
+</style>

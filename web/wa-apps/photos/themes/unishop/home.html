@@ -1,0 +1,47 @@
+{strip}
+{* homepage template *}
+
+{$albums = $wa->photos->childAlbums()}
+
+{if !empty($photos) || !empty($albums)}
+
+    <!-- albums -->
+    {if !empty($albums)}
+        <ul class="albums">
+            {foreach $albums as $a}
+                <li class="album-el">
+                    <a href="{$a.full_url}">
+                        <div class="album-el_cover">
+                            {if $a.count != ''}
+                                <span class="album-el_count bg-bs-color">{$a.count}</span>
+                            {/if}
+
+                            {if $a.key_photo}
+                                <img src="{$a.key_photo.thumb.url}{if $a.key_photo.edit_datetime}?{strtotime($a.key_photo.edit_datetime)}{/if}" alt="{$a.name}">
+                            {else}
+                                <img src="{$wa_app_static_url}img/album-dummy.png" alt="{$a.name}">
+                            {/if}
+
+                            <div class="album-el_title {if $a.status <= 0} gray{/if}"{if $a.status <= 0} title="[`Private album`]"{/if}>
+                                {$a.name|default:'[`(no name)`]'}
+                                {if $a.status <= 0} <i class="icon10 lock-bw"></i>{/if}
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            {/foreach}
+        </ul>
+    {/if}
+
+    <h1 class="search-criteria">[`Photostream`]</h1>
+
+    {if !empty($photos)}
+        {include file='photos-thumbs.html'}
+    {/if}
+
+
+{else}
+    <h1>[`Welcome to your new photo gallery!`]</h1>
+    <p>{sprintf('[`Start by <a href="%s">uploading photos</a> in your gallery backend.`]', $wa_backend_url|cat:'photos/')}</p>
+{/if}
+{/strip}

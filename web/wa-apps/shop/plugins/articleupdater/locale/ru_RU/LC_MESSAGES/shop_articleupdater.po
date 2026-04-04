@@ -1,0 +1,236 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/articleupdater\n"
+"POT-Creation-Date: 2022-10-12 15:04+0300\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/articleupdater\n"
+"Language-Team: shop/plugins/articleupdater\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: utf-8\n"
+"X-Generator: Poedit 3.5\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+msgid "Off"
+msgstr "Выкл"
+
+msgid "Product ID"
+msgstr "ID товара"
+
+msgid "Article ID"
+msgstr "ID артикула"
+
+msgid "Category ID"
+msgstr "ID категории"
+
+msgid "Category name"
+msgstr "Название категории"
+
+msgid "Serial number of the article"
+msgstr "Порядковый номер артикула"
+
+msgid "Auto generate blank SKUs when saving"
+msgstr "Авто генерация при сохранении если пустой SKU"
+
+msgid "Update articles"
+msgstr "Обновление артикулов"
+
+msgid "The plugin is enabled"
+msgstr "Включить плагин"
+
+msgid "Articles"
+msgstr "Артикулы"
+
+msgid "Adding and updating product articles"
+msgstr "Добавление и обновление артикулов товаров"
+
+msgid "On"
+msgstr "Вкл"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "To perform"
+msgstr "Выполнить"
+
+msgid "Translate"
+msgstr "Транслитерация"
+
+msgid "in Latin"
+msgstr "на латинский"
+
+msgid "Register"
+msgstr "Регистр"
+
+msgid "lower"
+msgstr "нижний"
+
+msgid "UPPER"
+msgstr "ВЕРХНИЙ"
+
+msgid "Shorten to (sim.)"
+msgstr "Сократить до (сим.)"
+
+msgid "missing characters"
+msgstr "отсутствующие символы"
+
+msgid "Min. number of characters"
+msgstr "Мин. символов"
+
+msgid "Product category name"
+msgstr "Название категории товара"
+
+msgid "Postfix"
+msgstr "Постфикс"
+
+msgid "Separator"
+msgstr "Разделитель"
+
+msgid "Prefix"
+msgstr "Префикс"
+
+msgid "Autogeneration %d"
+msgstr "Автогенерация %d"
+
+msgid "Update codes articles %d"
+msgstr "Обновление кодов артикулов %d"
+
+msgid "The name of the current category"
+msgstr "Название текущей категории"
+
+msgid "The name of the root product category"
+msgstr "Название корневой категории товара"
+
+msgid "Delete article codes of selected products"
+msgstr "Удалить коды артикулов выбранных товаров"
+
+msgid "Add/Update the article codes of the selected products"
+msgstr "Добавить/Обновить коды артикулов выбранных товаров"
+
+msgid "Update/Add a SKU for %d!<br>You sure?"
+msgstr "Добавить/Обновить коды артикулов выбранных товаров<br>Вы уверены?"
+
+msgid "The SKU codes are %d products will be removed!<br>You sure?"
+msgstr "Коды артикулов %d выбранных товаров будут удалены!<br>Вы уверены?"
+
+msgid "The SKU codes are %d will be removed!<br>You sure?"
+msgstr "Коды артикулов %d выбранных товаров будут удалены!<br>Вы уверены?"
+
+msgid "product"
+msgid_plural "products"
+msgstr[0] "товар"
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "products"
+msgstr "товара"
+
+msgid "products`"
+msgstr "товаров"
+
+msgid "prod."
+msgstr "тов."
+
+msgid "Automatically generate blank SKUs when saving"
+msgstr "Авто при сохранении если пустом"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Upper register"
+msgstr "Верхний регистр"
+
+msgid "Up.Reg"
+msgstr "Верх.Рег"
+
+msgid "Short."
+msgstr "Обрез."
+
+msgid "Translat."
+msgstr "Транслит."
+
+msgid "Reduce to N characters"
+msgstr "Обрезать до N символов"
+
+msgid "Add data to generate"
+msgstr "Добавьте данные для генерации"
+
+msgid "Please select at least one product"
+msgstr "Пожалуйста, выберите хотя бы один товар"
+
+msgid "Auto generation when saving if empty"
+msgstr "Авто генерация если пустой"
+
+msgid "To use the desired category, go to it and perform the update!"
+msgstr "Чтобы использовать нужную категорию, перейдите в нее и выполните генерацию!"
+
+msgid "Select text or separator"
+msgstr "Введите текст или разделитель"
+
+msgid "Text or separator"
+msgstr "Текст или разделитель"
+
+msgid "<b>Cron</b> job is set up properly."
+msgstr "Задание <b>Cron</b> настроено правильно."
+
+msgid "Set up the cron task (<a href=\"https://developers.webasyst.com/docs/tips/cron/\" target=\"_blank\">setup instructions</a>) with the following command in the control panel of your hosting."
+msgstr "Настройте задание cron (<a href=\"https://developers.webasyst.ru/docs/tips/cron/\" target=\"_blank\">инструкция по настройке</a>) с помощью следующей команды в панели управления вашего хостинга."
+
+msgid "You do not have cron jobs configured, which are necessary for automatic actions!"
+msgstr "У вас не настроены задания cron, которые необходимы для автоматических действий!"
+
+msgid "Last execution time: "
+msgstr "Время последнего выполнения: "
+
+msgid "Premium version"
+msgstr "Премиум версия"
+
+msgid "More features"
+msgstr "Более широкие возможности"
+
+msgid "auto"
+msgstr "авто"
+
+msgid "Not specified"
+msgstr "Не указан"
+
+msgid "List of codes"
+msgstr "Список кодов"
+
+msgid "Show the list of items in the product table"
+msgstr "Показать список арт. в таблице товаров"
+
+msgid "Field"
+msgstr "Поле"
+
+msgid "Products list"
+msgstr "Список товаров"
+
+msgid "Product"
+msgstr "Товар"
+
+msgid "Only UI mode >= 2"
+msgstr "Только режим интерфейс UI >= 2"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "The text has been copied to the clipboard"
+msgstr "Текст был скопирован в буфер обмена"

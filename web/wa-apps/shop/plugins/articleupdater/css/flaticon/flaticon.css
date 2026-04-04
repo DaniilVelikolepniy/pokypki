@@ -1,0 +1,94 @@
+/*Flaticon icon font: Flaticon Creation date: 06/10/2018 18:13*/
+@font-face {
+  font-family: "Flaticon";
+  src: url("./Flaticon.eot");
+  src: url("./Flaticon.eot?#iefix") format("embedded-opentype"),
+       url("./Flaticon.woff") format("woff"),
+       url("./Flaticon.ttf") format("truetype"),
+       url("./Flaticon.svg#Flaticon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "Flaticon";
+    src: url("./Flaticon.svg#Flaticon") format("svg");
+  }
+}
+
+[class^="flaticon-"]:before, [class*=" flaticon-"]:before,
+[class^="flaticon-"]:after, [class*=" flaticon-"]:after {   
+	font-family: Flaticon;
+	font-size: 24px;
+	font-style: normal;
+	color: #535353;
+	cursor: pointer;
+}
+.flaticon-demon:before { content: "\f10a"; }
+.flaticon-shop:before { content: "\f131"; }
+.flaticon-cart:before { content: "\f132"; }
+.flaticon-hand:before { content: "\f133"; }
+.flaticon-email-white:before { content: "\f134"; }
+.flaticon-email-black:before { content: "\f135"; }
+.flaticon-email-black.sended:before,.flaticon-email-white.sended:before { color: #0fc63f;}
+.flaticon-two-gears:before { content: "\f136";font-size: 14px;}
+.flaticon-cancel:before { color: #eb2626 !important;font-size: 10px !important;}
+.flaticon-cancel:before { content: "\f139"; }
+.flaticon-download:before { content: "\f13a"; }
+.flaticon-upload:before { content: "\f13b"; }
+.flaticon-pencil:before { content: "\f13c";font-size: 14px !important;float: left;padding-right: 5px;}
+.flaticon-save-icon:before { content: "\f13d";font-size: 14px !important;float: left;padding-right: 5px; }
+.flaticon-logs:before { content: "\f13e"; } 
+.flaticon-logs-clear:before { content: "\f140"; }
+.flaticon-bucket:before {content: "\f13f";font-size: 14px; padding-right: 10px;}
+/* MIME */
+.flaticon-blank:before { content: "\f10a"; }
+.flaticon-pdf:before { content: "\f100"; }
+.flaticon-doc:before { content: "\f101"; }
+.flaticon-xlsx:before { content: "\f102"; }
+.flaticon-ppt:before { content: "\f103"; }
+.flaticon-html:before { content: "\f104"; }
+.flaticon-txt:before { content: "\f105"; }
+.flaticon-jpg:before { content: "\f106"; }
+.flaticon-sql:before { content: "\f107"; }
+.flaticon-demon:before { content: "\f108"; }
+.flaticon-xls:before { content: "\f109"; }
+.flaticon-csv:before { content: "\f10b"; }
+.flaticon-zip:before { content: "\f10c"; }
+.flaticon-log:before { content: "\f10d"; }
+.flaticon-css:before { content: "\f10e"; }
+.flaticon-cad:before { content: "\f10f"; }
+.flaticon-docx:before { content: "\f110"; }
+.flaticon-png:before { content: "\f111"; }
+.flaticon-zip:before { content: "\f112"; }
+.flaticon-xml:before { content: "\f113"; }
+.flaticon-eml:before { content: "\f114"; }
+.flaticon-rom:before { content: "\f115"; }
+.flaticon-msg:before { content: "\f116"; }
+.flaticon-debian:before { content: "\f117"; }
+.flaticon-apk:before { content: "\f118"; }
+.flaticon-gif:before { content: "\f119"; }
+.flaticon-mp3:before { content: "\f11a"; }
+.flaticon-cer:before { content: "\f11b"; }
+.flaticon-python:before { content: "\f11c"; }
+.flaticon-mp4:before { content: "\f11d"; }
+.flaticon-ipa:before { content: "\f11e"; }
+.flaticon-mach:before { content: "\f11f"; }
+.flaticon-elf:before { content: "\f120"; }
+.flaticon-psd:before { content: "\f121"; }
+.flaticon-pub:before { content: "\f122"; }
+.flaticon-rar:before { content: "\f123"; }
+.flaticon-ai:before { content: "\f124"; }
+.flaticon-jar:before { content: "\f125"; }
+.flaticon-eps:before { content: "\f126"; }
+.flaticon-js:before { content: "\f127"; }
+.flaticon-pptx:before { content: "\f128"; }
+.flaticon-wmv:before { content: "\f129"; }
+.flaticon-sql-1:before { content: "\f12a"; }
+.flaticon-bmp:before { content: "\f12b"; }
+.flaticon-mov:before { content: "\f12c"; }
+.flaticon-aspx:before { content: "\f12d"; }
+.flaticon-exe:before { content: "\f12e"; }
+.flaticon-avi:before { content: "\f12f"; }
+.flaticon-xhtml:before { content: "\f130"; }

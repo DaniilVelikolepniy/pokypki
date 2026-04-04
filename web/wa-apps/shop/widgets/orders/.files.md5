@@ -1,0 +1,14 @@
+908c83d2e8806464a84f73f6eac3b405 *css/orders.css
+eec48d0348c42d567d543e5516be4fb0 *img/orders.png
+a1751e1f10a3b96b05d0401c97e72008 *lib/.htaccess
+1a95107e4716cebd3019a641459a7652 *lib/config/build.php
+9095e9690d62168ec65f187a5e8b0571 *lib/config/widget.php
+b3b78fba9d886ddb6e1d28136ae459ed *lib/shopOrders.widget.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+11db38804effe47e71b3d64d370d9703 *locale/en_US/LC_MESSAGES/shop_widget_orders.mo
+facc7b8f13a75b4f470ab4646160436c *locale/en_US/LC_MESSAGES/shop_widget_orders.po
+0579161434d0d01785b78207fa3298e0 *locale/ru_RU/LC_MESSAGES/shop_widget_orders.mo
+d375a28e516bd4dcb9743b681aa484bc *locale/ru_RU/LC_MESSAGES/shop_widget_orders.po
+a1751e1f10a3b96b05d0401c97e72008 *templates/.htaccess
+3c3f0b5b363b462b553a306929714834 *templates/Default.html
+83833b21a817fbd03674c5c7a8a1c34f *templates/NoAccess.html

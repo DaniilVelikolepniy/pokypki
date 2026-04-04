@@ -1,0 +1,41 @@
+<h3>Общие настройки</h3>
+
+<div class="field-group">
+
+    <div class="field kmhideonnew">
+        <div class="name">
+            Характеристика "Бренд"
+        </div>
+        <div class="value">
+            <select name="shop_kmsuppliers[feature_id]">
+                <option {if $kmsettings->getFeatureId()}selected="true"{/if} value="0">---</option>
+                {foreach $kmsettings->getShopFeatures() as $f}
+                    <option {if $f.id == $kmsettings->getFeatureId()}selected="true"{/if}
+                            value="{$f.id}">{$f.name} ({$f.code})
+                    </option>
+                {/foreach}
+            </select>
+            <p class="hint">Выберите характеристику, по которой будет осуществляться отбор по бренду.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Использовать склад</div>
+        <input name="shop_kmsuppliers[stock_ids]" type="hidden">
+        {foreach $kmsettings->getShopStocks() as $s}
+            <div class="value">
+                <label><input name="shop_kmsuppliers[stock_ids][]" type="checkbox" value="{$s.id}"
+                              {if in_array($s.id, $kmsettings->stock_ids)}checked{/if}/> {$s.name}
+                </label>
+            </div>
+        {/foreach}
+        <div class="value">
+            <p class="hint">
+                Выберете склады, на которых обновлять наличие.<br>
+                Эта настройка используется при создание поставщика и при обновление неактивных артикулов.<br>
+                Для обновления количества активных артикулов используются склады из настроек выбранного поставщика.
+            </p>
+        </div>
+    </div>
+
+</div>

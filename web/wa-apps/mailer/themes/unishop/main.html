@@ -1,0 +1,22 @@
+{* required when parenting default Mailer design theme from the Default design themes of the Site app; this file woun't be used when parented from the Default theme of the Site app (!) *}
+<!-- navigation breadcrumbs -->
+{$position = 1}
+<ul class="breadcrumbs" itemscope itemtype="http://schema.org/BreadcrumbList">
+    <li itemscope itemprop="itemListElement" itemtype="http://schema.org/ListItem">
+        <a itemprop="item" href="{$wa_url}"><span itemprop="name">[`Home`]</span></a> <span class="rarr">&rarr;</span>
+        <meta itemprop="position" content="{$position}" />
+    </li>
+    {if isset($breadcrumbs) && !empty($breadcrumbs)}
+        {foreach $breadcrumbs as $breadcrumb}
+            {$position = $position + 1}
+            <li itemscope itemprop="itemListElement" itemtype="http://schema.org/ListItem">
+                 <a itemprop="item" href="{$breadcrumb.url}"><span itemprop="name">{$breadcrumb.name|escape}</span></a>
+                <meta itemprop="position" content="{$position}" />
+            </li>
+        {/foreach}
+    {/if}
+</ul>
+
+<article id="page-content" class="js-content content content-block">
+    {$content} {* see page.html *}
+</article>

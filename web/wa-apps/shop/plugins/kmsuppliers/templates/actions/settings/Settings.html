@@ -1,0 +1,43 @@
+<style>
+    .kmsuppliers-markup-sort { }
+    .kmsuppliers-markup-sort li { padding-bottom: 5px; }
+    .kmsuppliers-markup-sort li:not(.sortable) { padding-left: 23px; }
+    .kmgtm-help { position: absolute;right: 20px;top: 20px;background: url('https://kmwa.ru/apptracker/kmsuppliers.png') no-repeat center; }
+</style>
+
+{if !$external}
+<div class="block">
+    <h1 class="kmhideonnew">Прайсы поставщиков</h1>
+    <div class="small kmgtm-help" >
+        <a href="https://kmwa.ru/support/" target="_blank">Тех поддержка</a><br>
+    </div>
+</div>
+<div class="fields form">
+{/if}
+
+{include file="./SettingsForm.html" external=$external kmsettings=$kmsettings}
+
+{if !$external}
+    {include file="./settings.stat.html" inline}
+{/if}
+
+    <div class="block hint float-right">
+        Версия: {$kmversion}<br>
+        Метаобновление: {$update_time}
+    </div>
+
+</div>
+
+<div class="clear-both"></div>
+
+<script type="text/javascript">
+    $("#plugins-settings-form").submit(function () {
+        var f = $(this);
+        $.post(f.attr('action'), f.serialize(), function (response) {
+            $("#plugins-settings-form-status").fadeIn('slow', function () {
+                $(this).fadeOut(1000);
+            });
+        }, "json");
+        return false;
+    });
+</script>

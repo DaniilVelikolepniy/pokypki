@@ -1,0 +1,62 @@
+# Secrets, keys, passwords, tokens
+web/wa-config/db.php
+web/wa-config/waid.php
+web/wa-config/auth.php
+web/wa-config/sms.php
+web/wa-config/mail.php
+web/wa-config/SystemConfig.class.php
+
+# System directories
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Archives and backups
+*.zip
+*.tar.gz
+*.tar
+*.bak
+*.backup
+*.sql
+dump.sql
+
+# Temp and temporary directories
+*~
+*.tmp
+temp/
+tmp/
+"filemgr.pd99JE.2026-04-03_17_27_06"
+"filemgr.pd99JE.2026-04-03_17_27_06.zip"
+
+# Webasyst cache and logs
+web/wa-cache/
+web/wa-log/
+web/wa-data/
+web/wa-content/uploads/
+web/wa-content/files/
+web/wa-content/images/
+
+# Uploads and media
+web/wa-data/files/
+web/wa-data/images/
+web/wa-content/uploads/
+
+# Databases
+db/
+
+# Environment files
+.env
+.env.*
+*.env
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

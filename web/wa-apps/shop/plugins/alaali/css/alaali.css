@@ -1,0 +1,162 @@
+.alaali-page:not(.s-product-form){
+    margin:0 30px;
+}
+.alaali-page{
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.alaali-page-info{
+    padding: 10px 30px;
+}
+.alaali-page.selectview a.active{
+    background-color: #fff9f9;
+    border-top: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    margin-bottom: -1px;
+}
+.alaali-page h3:not(.no_features){
+    cursor: pointer;
+    background-color: #f7f7f7;
+    padding: 3px;
+}
+.alaali-page h3.no_features{
+    color: #777;
+}
+.alaali-page div h3:hover:not(.no_features){
+    text-decoration: underline;
+}
+.alaali-page div h3 i.icon{
+    font-size: 0.9em;
+    font-style: normal;
+}
+.alaali-page .feature{
+    position: relative;
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background-color: #eee;
+    box-shadow: 0 0 3px 1px #ccc;    
+}
+.alaali-page .feature-visible-trigger{
+    display: inline-block;
+    border: 1px solid #ccc;
+    height: 15px;
+    width: 14px;
+    text-align: center;
+    position: absolute;
+    background-color: white;
+    top: -11px;
+    left: -9px;
+    cursor: pointer;
+}
+.alaali-page .feature-name-block{
+    width: 100%;
+    outline: none;
+    border: none;
+    font-size: 20px;
+    background-color: #eee;
+    padding: 5px;
+}
+.alaali-page .values{
+    border-top: 1px solid #aaa;
+}
+.alaali-page .values .item{
+    padding: 5px 0;
+}
+.alaali-page .values .icon16{
+    vertical-align: middle;
+    cursor: pointer;
+}
+.alaali-page .values .name{
+    padding: 5px 0;
+    display: inline-block;
+}
+.alaali-page .value{
+    padding: 5px;
+    position: relative;
+}
+.alaali-page .value:nth-child(even) { background: #f2f7ff; }
+.alaali-page .value:hover{
+    box-shadow: -2px 0 0px 0px #000;
+}
+.alaali-page .value.ready{
+    border-bottom: 1px solid #ccc;
+}
+.alaali-page .value form div{
+    display: inline-block;
+    vertical-align: middle;
+}
+.alaali-page .value-name{
+    font-size: 18px;
+    margin-right: 20px;
+    max-width: 60%;
+    word-break: break-all;
+    vertical-align: middle;
+}
+.alaali-page .dragupload{
+    cursor: pointer;
+    box-sizing:border-box;
+    vertical-align: middle;
+    width: 100%;
+}
+.alaali-page .dragupload:hover{
+    background-color: #ccc;
+}
+.alaali-page .value .hint{
+    float: right;
+}
+.alaali-page .feature-name-block .hint{
+    float: right;
+}
+.alaali-page .value div.value-image{
+    display: block;
+}
+.alaali-page .value-image a{
+    display: inline-block;
+    vertical-align: middle;
+}
+.alaali-page .value-image .image {
+    max-height: 20px;
+}
+.alaali-page .normal-upload{
+    border: 1px dashed grey;
+    padding: 3px 10px;    
+}
+.alaali-page .dragupload{
+    border: 1px dashed red;
+    padding: 3px 10px;
+    display: block;
+}
+.alaali-page .dragupload.hover {
+    background: #ddd;
+    border-color: #aaa;
+}
+.alaali-page .dragupload.error {
+    background: #faa;
+    border-color: #f00;
+}
+.alaali-page .dragupload.drop {
+    background: #afa;
+    border-color: #0f0;
+}
+.alaali-page .delete{
+    float: right;
+    position: absolute;
+    right: 10px;
+    top: 6px;
+}
+.alaali-page .delete input{
+    height: 20px;
+    line-height: normal;
+    font-size: 10px !important;
+    border: 2px solid #f60;
+}
+.alaali-info{
+    margin: 0 30px;
+    padding-top: 15px;
+}
+#alaali-filter{
+    width: 100%;
+    height: 24px;
+}

@@ -1,0 +1,20 @@
+<p>
+	Импорт/экспорт
+</p>
+<div id="seofilter-import-export-page"></div>
+<div class="clear"></div>
+<script>
+	window.assetsPath = {shopSeofilterProductfiltersHelper::getStaticUrl('assets/')|json_encode};
+
+	window.seofilter_importexport = {([
+	    'encoding' => $encoding,
+	    'delimiters' => $delimiters
+    ])|json_encode};
+
+	window.seofilter = {([
+		'ui_version' => $ui_version
+	])|json_encode}
+
+	$(document.head).append('<link rel="stylesheet" href="{shopSeofilterHelper::getStaticUrl('assets/importexport.css')}?v={$version}" />');
+</script>
+<script src="{shopSeofilterHelper::getStaticUrl('assets/importexport.js')}?v={$version}"></script>

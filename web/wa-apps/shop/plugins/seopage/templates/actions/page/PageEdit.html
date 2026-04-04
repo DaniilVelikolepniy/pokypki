@@ -1,0 +1,249 @@
+{if $form_action == 'new'}
+{$title = 'Новая страница'}
+{else}
+{$title = 'Редактирование страницы'}
+{/if}
+
+<link rel="stylesheet" type="text/css" href="{$wa_url}wa-content/css/wa/design.css"/>
+
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/selectize/selectize.default.css"/>
+<script type="text/javascript" src="{$plugin_url}js/selectize/selectize.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.css?31"/>
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.backend.page.edit.css?7"/>
+<div class="block double-padded">
+	<h1>
+		<a href="#/seopage/" class="back">← Назад</a> {$title}
+		{if $form_action == 'save'}
+		<a target="_blank" href="{shopSeopagePlugin::getFrontendPreviewUrl($page.url)}"><i class="icon16 new-window"></i></a>
+		{/if}
+	</h1>
+
+	<form data-form-action="{$form_action}" id="seopage-page-form" method="post" action="?plugin=seopage&module=page&action={$form_action}" class="fields form seopage" style="width: 100%;">
+		{$wa->csrf()}
+		{if $form_action == 'save' && $page.id}
+		<input type="hidden" name="id" value="{$page.id}"/>
+		{/if}
+		<div class="field-group">
+			<div class="field">
+				<div class="name bold">
+					Внутренее название страницы
+				</div>
+				<div class="value">
+					<input type="text" class="bold large" name="backend_name" value="{ifset($page.backend_name)|escape}"/>
+					<br/>
+					<span class="hint">Это название будет фигурировать только в бекенде и не будет показано пользователю</span>
+				</div>
+			</div>
+			<div class="field seopage-rules">
+				<div class="name bold">
+					Правила показа
+				</div>
+				<div class="value no-shift">
+					<input class="seopage-page-rule-input" name="rule_id" type="hidden" value="{ifset($page.rule_id)}"/>
+
+					<div class="seopage-page-rule-output">
+						{if isset($page.rule)}
+						{if $page.rule_not_found}
+						<div style="margin-bottom: 10px;">
+							{$page.rule}
+						</div>
+						{else}
+						{$page.rule}
+						{/if}
+						{/if}
+					</div>
+					<a class="seopage-rules-link inline-link" href="#"><i class="icon16 hierarchical"></i> <b><i class="label">Задать правила</i></b></a>
+					<i class="icon16 loading"></i>
+					<br/>
+					<span class="hint">Установите правила, при которых страница будет показана в качестве подстраницы товара</span>
+				</div>
+			</div>
+		</div>
+		<div class="field-group">
+			<div class="field">
+				<div class="name">
+					Название страницы
+				</div>
+				<div class="value">
+					<input type="text" class="bold large" name="name" value="{ifset($page.name)|escape}"/>
+				</div>
+			</div>
+			<div class="field">
+				<div class="name">
+					Использовать Smarty в названии страницы
+				</div>
+				<div class="value">
+					<input type="checkbox" value="1" name="use_smarty_in_name"{if !empty($page.use_smarty_in_name) || $form_action === 'new'} checked="checked"{/if}>
+				</div>
+			</div>
+			<div class="field">
+				<div class="name">
+					Проставлять тег Link Canonical с подстраницы на страницу товара
+				</div>
+				<div class="value">
+					<input type="checkbox" value="1" name="use_link_canonical"{if !empty($page.use_link_canonical) || $form_action === 'new'} checked="checked"{/if}>
+				</div>
+			</div>
+			<div class="field">
+				<div class="value s-ibutton-checkbox">
+					<ul class="menu-h">
+						<li><span id="seopage-v-open-label" class="s-page-gray">Черновик</span></li>
+						<li><input type="checkbox" id="seopage-v" name="status"{if isset($page.status)}{if $page.status} checked="checked"{/if}{else} checked="checked"{/if}"/></li>
+						<li><span id="seopage-v-private-label">Опубликовано</span></li>
+					</ul>
+				</div>
+			</div>
+			<div class="field">
+				<div class="name">
+					URL страницы
+				</div>
+				<div class="value">
+					<input style="width: 35%;" class="seopage-page-url-input bold" type="text" name="url" value="{ifset($page.url)|escape}"/>
+				</div>
+				<div class="value small seopage-page-url">
+					<span>{$url}/<span class="seopage-page-url-part">{if isset($page.url)}{$page.url}/{/if}</span></span>
+				</div>
+			</div>
+		</div>
+		<a style="display: block; margin-left: 180px; margin-bottom: 15px;" id="seopage-advanced-params-link" href="#" class="hint inline-link"><b><i>еще</i></b><i class="icon10 darr"></i></a>
+		<div id="seopage-advanced-params" style="display: none;">
+			<div class="field-group">
+				<div class="field">
+					<div class="name">Заголовок</div>
+					<div class="value"><input type="text" name="title" value="{ifset($page.title)|escape}" class="bold long"/></div>
+				</div>
+				<div class="field">
+					<div class="name">META Keywords</div>
+					<div class="value"><textarea name="keywords">{ifset($page.keywords)|escape:'html'}</textarea></div>
+				</div>
+				<div class="field">
+					<div class="name">META Description</div>
+					<div class="value"><textarea name="description">{ifset($page.description)|escape:'html'}</textarea></div>
+				</div>
+			</div>
+			<div class="field-group">
+				<div class="field">
+					<div class="name">Отключить в мобильной версии</div>
+					<div class="value"><input name="no_mobile" type="checkbox"{if !empty($page.no_mobile)} checked{/if}/></div>
+				</div>
+			</div>
+			<div class="field-group">
+				<div class="field">
+					<div class="name">Включать в Sitemap.xml</div>
+					<div class="value"><input class="seopage-sitemap-input" name="sitemap" type="checkbox"{if !empty($page.sitemap)} checked{/if}/></div>
+				</div>
+				<div class="seopage-sitemap-lastmod field"{if empty($page.sitemap)} style="display: none;"{/if}>
+					<div class="name">Последнее изменение страницы</div>
+					<div class="value">
+						<input class="seopage-page-lastmod" name="lastmod" type="text" value="{ifset($page.lastmod)|escape}"/>
+						<br/>
+						<span class="hint">Параметр Last Modified в формате YYYY-MM-DD HH:MM:SS.<br/>Если оставить пустым, то в качестве параметра Last Modified будет использоваться дата последнего редактирования страницы.</span>
+					</div>
+				</div>
+				<div class="seopage-sitemap-frequency field"{if empty($page.sitemap)} style="display: none;"{/if}>
+					{if isset($page.changefreq)}
+					{$selected_frequency = $page.changefreq}
+					{else}
+					{$selected_frequency = 'monthly'}
+					{/if}
+					<div class="name">Частота обновления</div>
+					<div class="value">
+						<select name="changefreq">
+							<option value="always"{if $selected_frequency == 'always'} selected{/if}>Постоянно</option>
+							<option value="hourly"{if $selected_frequency == 'hourly'} selected{/if}>Каждый час</option>
+							<option value="daily"{if $selected_frequency == 'daily'} selected{/if}>Каждый день</option>
+							<option value="weekly"{if $selected_frequency == 'weekly'} selected{/if}>Каждую неделю</option>
+							<option value="monthly"{if $selected_frequency == 'monthly'} selected{/if}>Каждый месяц</option>
+							<option value="yearly"{if $selected_frequency == 'yearly'} selected{/if}>Каждый год</option>
+							<option value="never"{if $selected_frequency == 'never'} selected{/if}>Не обновляется</option>
+						</select>
+						<br/>
+						<span class="hint">Укажите поисковикам как часто будет обновляться эта страница?</span>
+					</div>
+				</div>
+				<div class="seopage-sitemap-priority field"{if empty($page.sitemap)} style="display: none;"{/if}>
+					<div class="name">Приоритет</div>
+					<div class="value">
+						<input class="seopage-page-priority" name="priority" type="text" value="{ifset($page.priority)|escape}"/>
+						<br/>
+						<span class="hint">Приоритетность страницы относительно других. Отталкивайтесь от того, что приоритет страницы с товаром 80%.</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="wa-editor-core-wrapper s-editor-core-wrapper">
+			<ul class="wa-editor-wysiwyg-html-toggle s-wysiwyg-html-toggle">
+				<li class="selected"><a class="wysiwyg" href="#">Визуальный редактор</a></li>
+				<li><a class="html" href="#">HTML</a></li>
+			</ul>
+			<div>
+				<textarea style="display: none;" id="seopage-content" name="content">{ifset($page.content)|escape:'html'}</textarea>
+				<div class="wa-editor-upload-img hidden" title="Upload image">
+					<i class="icon16 image"></i>
+				</div>
+			</div>
+		</div>
+
+		<div id="s-product-edit-save-panel" style="display: block;">
+			<div class="block bordered-top">
+				<div class="wa-dropdown">
+					<div class="wa-drop-link">
+						<a class="inline-link" id="seopage-editor-help-link" href="#">
+							<i class="icon16 cheatsheet"></i><b><i>Шпаргалка</i></b>
+							<i class="icon10 uarr no-overhanging"></i>
+						</a>
+						<div id="wa-editor-help" class="wa-dropdown-block"></div>
+					</div>
+					<div id="seopage-editor-help" class="wa-dropdown-block" style="display: none;"></div>
+				</div>
+
+				<div style="padding-left: 220px;">
+					<input type="submit" class="button green" value="Сохранить" id="seopage-save-button">
+					<span id="seopage-save-message" class="s-product-save-message">
+						<span style="display: inline !important;"></span>
+					</span>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+<div class="dialog" id="seopage-upload-dialog">
+	<div class="dialog-background"> </div>
+	<div class="dialog-window" style="height: 225px; min-height: 225px; width: 450px; min-width: 450px">
+		<form id="s-upload-form" method="post" action="?module=pages&action=uploadimage&r=2" enctype="multipart/form-data">
+			{$wa->csrf()}
+			<div class="dialog-content">
+				<div class="dialog-content-indent">
+					<h2>Загрузить изображение</h2>
+					<div id="redactor-droparea" style="text-align: center;">
+						<input id="s-input-file" type="file" name="file" multiple>
+						<input type="hidden" name="path" id="s-upload-path" value="" />
+						<div class="loading" style="display:none; margin-top: 10px">
+							<i class="icon16 loading"></i> Загрузка...
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="dialog-buttons">
+				<div class="dialog-buttons-gradient">
+					<input type="submit" class="button green" value="Загрузить">
+					или <a href="#" class="cancel">отмена</a>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+{$title = $title|cat:" — ":{$wa->accountName(false)}}
+<script type="text/javascript">
+document.title = '{$title|escape:'javascript'}';
+var wa_url = '{$wa_url}';
+var wa_app = 'shop';
+if (!$.fn.fileupload)
+	$.getScript(wa_url + "wa-content/js/jquery-plugins/fileupload/jquery.fileupload.js?v" + "1.8.3");
+</script>
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-ui/jquery.ui.slider.min.js"></script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.js"></script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.page.edit.js?2"></script>

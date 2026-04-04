@@ -1,0 +1,173 @@
+<div class="block double-padded bordered-bottom">
+    <h1>Список всех импортов</h1>
+    <p class="hint">Полный список всех обновлений.</p>
+</div>
+<div class="block double-padded" id="kmsuppiers-import-list">
+        <table class="zebra double-padded">
+            <thead>
+            <tr class="header">
+                <th>#</th>
+                <th>Дата</th>
+                <th>Пользователь</th>
+                <th>Стасус</th>
+                <th>Список поставщиков</th>
+                <th>Количество артикулов</th>
+                <th class="kmsuppliers-hidden-column">Настройки</th>
+                <th><input type="checkbox" data-import-delete="selectall"/></th>
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $imports as $i}
+            <tr data-import-id="{$i.id}">
+                <td>{$i.id}</td>
+                <td>
+                    <a href="#/import/{$i.id}">{$i.create_datetime|wa_datetime:humandatetime}</a>
+                </td>
+                <td>
+                    {if $i.user.id}<a href="{$wa_backend_url}contacts/#/contact/{$i.user.id}" target="_blank">{/if}
+                        {$i.user.photo} {$i.user.name|escape}
+                    {if $i.user.id}</a>{/if}
+                </td>
+                <td>
+                    {if $i.status == shopKmsuppliersPluginImportModel::STATUS_IN_PROGRESS}
+                    <i class="icon16 edit" title="данные подготовлены"></i>
+                    {elseif $i.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}
+                    <i class="icon16 yes" title="применен"></i>
+                    {elseif $i.status == shopKmsuppliersPluginImportModel::STATUS_REVERTED}
+                    <i class="icon16 no" title="отменен"></i>
+                    {elseif $i.status == shopKmsuppliersPluginImportModel::STATUS_SAVE_PROCESSING}
+                    <i class="icon16 clock" title="применяется"></i>
+                    {elseif $i.status == shopKmsuppliersPluginImportModel::STATUS_REVERT_PROCESSING}
+                    <i class="icon16 clock" title="отменяется"></i>
+                    {else}
+                    <i class="icon16 exclamation" title="не завершен импорт данных из прайсов"></i>
+                    {/if}
+                </td>
+                <td>
+                    {foreach $i.suppliers as $s}
+                    {if $s === false}
+                    <div class="hint">поставщик не найден</div>
+                    {else}
+                    <a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$s.id}" target="_blank">{$s.name|escape} {if !$s.enable}<span class="hint">неактивен</span>{/if}</a>
+                    {/if}
+                    {/foreach}
+                </td>
+                <td>{$i.total_articles}</td>
+                <td class="hint kmsuppliers-hidden-column"><pre>{$i.settings}</pre></td>
+                <td><input type="checkbox" data-import="delete"/></td>
+            </tr>
+            {foreachelse}
+            {/foreach}
+            </tbody>
+        </table>
+        <div class="block" style="text-align: right">
+            <a href="#" data-import-action="delete" alt="Удалить"><i class="icon16 delete"></i> Удалить выбранные</a>
+        </div>
+        <div class="block paging">
+            <div class="c-page-list">
+                <span style="margin-right:20px;">Всего импортов: {$total_rows}</span>
+                {if count($pagination) > 1}
+                <span>
+                {foreach $pagination as $page => $offset}
+                {if $offset !== false}
+                    <a{if $current_page == $page} class="selected"{/if} href="#/import/list/{$offset}/{$records}/">{$page}</a>
+                    {else}
+                    ...
+                {/if}
+                {/foreach}
+                {if $current_page != 1}
+                    <a href="#/import/list/{$start-$records}/{$records}/" class="prevnext"><i class="icon10 larr"></i> пред</a>
+                {/if}
+                {if $current_page != $page}
+                    <a href="#/import/list/{$start+$records}/{$records}/" class="prevnext">след <i class="icon10 rarr"></i></a>
+                {/if}
+                </span>
+                {/if}
+            </div>
+            <div class="c-page-num">Показывать
+                {$records_on_page = [10, 30, 50, 100, 200, 500]}
+                <select id="records-per-page">
+                    {foreach $records_on_page as $onpage}
+                    <option value="{$onpage}"{if $records==$onpage} selected="selected"{/if}>{$onpage}</option>
+                    {/foreach}
+                </select> импортов
+            </div>
+            <div class="clear"></div>
+            <a href="#" data-kmsupplier-action="show-hidden-column" class="inline-link hint"><b>Показать настройки каждого импорта</b></a>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        var $skus_wrapper = $('[data-kmsupplier="skus"]'),
+            $sku_content = $skus_wrapper.find('[data-kmsupplier="skus-content"]');
+
+        $('[data-import-action="delete"]').on('click', function(e){
+            e.preventDefault();
+            var ids = [],
+                $loading = $('<i class="icon16 loading">');
+            if (!confirm('Точно хотите удалить данные выбранных импортов?')) {
+                return false;
+            }
+            $('[data-import="delete"]:checked').each(function (i) {
+                var $this = $(this);
+                ids.push($this.closest('[data-import-id]').data('import-id'));
+            });
+            $(this).find('.icon16').hide();
+            $(this).prepend($loading);
+            $.post(
+                    '?plugin=kmsuppliers&module=import&action=delete',
+                    { id : ids },
+                    function(r) {
+                        $loading.remove();
+                        $(this).find('.icon16').show();
+                        if (r.status === "ok") {
+                            $.each(r.data, function () {
+                                $('tr[data-import-id="'+this+'"').hide(200, function () {
+                                    $(this).remove();
+                                });
+                            });
+                            $.wa.shopKmSuppliers.reloadSidebar();
+                        } else {
+                            alert(r.errors);
+                        }
+                    },
+                    'json'
+            );
+            return false;
+        });
+
+        $('#records-per-page').on('change', function(e){
+            var records = $(this).val();
+            $.storage.set('shop/kmsuppliers/import_skus', records);
+            window.location.hash = '#/import/list/{$start}/' + records + '/';
+        });
+
+        $('[data-import-delete="selectall"]').on('change', function () {
+            $('[data-import="delete"]').prop('checked', $(this).is(':checked'));
+        });
+
+        $skus_wrapper.on('change', 'input[type="checkbox"]', function() {
+            var $this = $(this),
+                checked = $this.prop('checked'),
+                $loading = $.wa.shopKmSuppliers.showLoading($this, true),
+                $row = $this.closest('tr'),
+                id = $row.data('kmsupplier-skuid');
+
+            $.post('?plugin=kmsuppliers&module=sku&action=exclude', { exclude: checked ? 1 : 0, id: id }, function(r) {
+                if (r.status === 'ok') {
+                    $row.hide(400, function () {
+                        $(this).remove()
+                    });
+                }
+                $loading.remove();
+            }, 'json')
+        });
+
+        $('[data-kmsupplier-action="show-hidden-column"]').on('click', function (e) {
+            e.preventDefault();
+
+            $('#kmsuppiers-import-list .kmsuppliers-hidden-column').toggle();
+        })
+    }());
+</script>

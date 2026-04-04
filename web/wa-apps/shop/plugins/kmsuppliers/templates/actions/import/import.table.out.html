@@ -1,0 +1,84 @@
+<table class="zebra double-padded skus">
+    <thead>
+    <tr class="header">
+        <th>Товар</th>
+        <th>Артикул</th>
+        <th>Закупочная цена</th>
+        <th>Цена продажи</th>
+        <th class="nowrap">
+            Количество{if $settings_unactive->zero_count} <a href="#" class="inline" title="Показать артикулы только с количеством = 0" data-kmsupplier-action-filter="where:not_equal_count"><i class="icon16 funnel"></i></a>{/if}
+        </th>
+        <th>
+            Можно заказать <span class="nowrap">артикул{if $settings_unactive->unavailable} <a href="#" class="inline" title="Показать артикулы только с измененным статусом" data-kmsupplier-action-filter="where:not_zero_available"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        <th>
+            Видимость <span class="nowrap">товара{if $settings_unactive->hide_product} <a href="#" class="inline" title="Показать товары только с измененной видимостью в каталоге" data-kmsupplier-action-filter="where:not_zero_status"><i class="icon16 funnel"></i></a>{/if}</span>
+        </th>
+        <th>Связанный артикул поставщика</th>
+        <th style="width: 5%;"></th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $articles as $art_k => $art}
+    <tr data-kmsupplier-shopskuid="{$art.product_sku_id}" class="{if $art.justrelated}justrelated{/if} {if $art@iteration is odd by 1}odd{/if} product-sku">
+        <td><a href="{$wa_app_url}?action=products#/product/{$art.product_id}" target="_blank">{$art.product_name|escape}</a></td>
+        <td>{$art.product_sku_name|escape} {$art.product_sku_sku|escape}</td>
+        <td class="nowrap">
+            {$art.product_sku_current_purchase_price|wa_format}
+            {*if $settings_unactive->purchase_price_change} <i class="icon16 status-yellow"></i> 0{/if*}
+        </td>
+        <td class="nowrap">
+            {$art.product_sku_current_price}
+            {if !$art.ignore && $settings_unactive->zero_price && $art.product_sku_current_price != 0}
+            <i class="icon10
+                    {if $art.product_sku_current_price}status-red
+                    {else}status-yellow
+                    {/if}"></i> <span data-import-sel-sku="price"> 0</span>
+            {/if}
+        </td>
+        <td class="nowrap">
+            {foreach $art.product_sku_current_counts as $stock_id => $stock_info}
+            <div>
+                <i>{$stock_info.name}</i>:
+                {if $stock_info.count == null}∞{else}{$stock_info.count}{/if}
+
+                {if !$art.ignore && $settings_unactive->zero_count && ($stock_info.count != 0 || $stock_info.count == null)}
+                <i class="icon10
+                        {if $stock_info.count || $stock_info.count == null}status-red
+                        {else}status-yellow
+                        {/if}"></i> 0
+                {/if}
+            </div>
+            {/foreach}
+        </td>
+        <td class="nowrap">
+            {if $art.product_sku_available}да{else}нет{/if}
+            {if !$art.ignore && $settings_unactive->unavailable && $art.product_sku_available != 0} <i class="icon10
+                    {if $art.product_sku_available}status-red
+                    {else}status-yellow
+                    {/if}"></i> нет{/if}
+        </td>
+        <td class="nowrap">
+            {if $art.product_status}да{else}нет{/if}
+            {if !$art.ignore && $settings_unactive->hide_product && $art.product_status != 0} <i class="icon10
+                    {if $art.product_status}status-red
+                    {else}status-yellow
+                    {/if}"></i> нет{/if}
+        </td>
+        <td>
+            {if isset($art.supplier_skus)}
+            <ul class="relskus">
+                {foreach $art.supplier_skus as $supsku}
+                <li>
+                    {$supsku.supplier_sku_article|escape} <span class="hint">(Поставщик: <a href="{$wa_app_url}?plugin=kmsuppliers#/supplier/{$supsku.supplier_id}" class="inline" target="_blank">{$supsku.supplier_name|escape}</a>)</span>
+                </li>
+                {/foreach}
+            </ul>
+            {/if}
+        </td>
+        <td style="width: 5%;" data-import-action="ignore-article">
+            {if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED}<a href="#" class="inline" title="{if !$art.ignore}Кликните, чтобы отменить импорт этого артикула{else}Кликните, чтобы подтвердить импорт этого артикула{/if}" data-import-ignore-article="{if !$art.ignore}1{else}0{/if}">{/if}<i class="icon16 {if !$art.ignore}yes{else}no{/if}"></i>{if $import.status != shopKmsuppliersPluginImportModel::STATUS_SAVED}</a>{/if}
+        </td>
+        {/foreach}
+    </tbody>
+</table>

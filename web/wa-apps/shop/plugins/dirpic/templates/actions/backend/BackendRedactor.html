@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<!-- Force latest IE rendering engine or ChromeFrame if installed -->
+	<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><![endif]-->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Изображения для категорий 2.0(версия: {$version})</title>
+
+	<!-- dirpic js & css. -->
+	<link rel="stylesheet" href="{$wa_app_static_url}plugins/dirpic/css/dirpic.min.css?v{$version}">
+	<script type="text/javascript" src="{$wa_app_static_url}plugins/dirpic/js/dirpic.min.js?v{$version}"></script>
+</head>
+<body>
+	<!-- dirpic redactor loading. -->
+	<div id="dirpic-redactor-loading"><i class="dirpic-loading"></i></div>
+
+	<!-- Tree -->
+	<div id="dirpic-tree-container">
+		<table id="dirpic-tree-table">
+			<colgroup>
+				<col width="50%">
+				<col width="10%">
+				<col width="40%">
+			</colgroup>
+			<thead>
+			<tr>
+				<th>Категории</th>
+				<th></th>
+				<th>Изображение категории</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<!-- Dirpic tree controls. -->
+	<!-- Tree filter. -->
+	<div id="dirpic-tree-controls">
+		<div class="row">
+			<div class="col-xs-2">
+				<div class="input-group">
+					<input type="text" name="dirpic-search" placeholder="Фильтр категорий..." class="form-control input-sm">
+					<span class="input-group-btn">
+						<button id="dirpic-reset-search" class="btn btn-default btn-sm" type="button">
+							<i class="glyphicon glyphicon-remove"></i></button>
+					</span>
+				</div>
+				<!-- Dirpic tree filter matches -->
+				<p id="dirpic-tree-filter-matches"><span id="matches"></span></p>
+			</div>
+			<!-- Sort selected. -->
+			<div class="col-xs-5">
+				<!-- Scroll to selected -->
+				<button type="button" id="dirpic-scrollto" class="btn btn-default btn-sm btn-success">
+					<i class="glyphicon glyphicon-pushpin"></i>
+					К выделенному
+				</button>
+				<!-- Sort selected tree -->
+				<button id="dirpic-sort-selected" class="btn btn-default btn-sm btn-info">
+					<i class="glyphicon glyphicon-sort-by-alphabet"></i>&nbsp;Сортировать выделенное
+				</button>
+				<!-- Collapse all opened tree's -->
+				<button id="dirpic-collapse-all" class="btn btn-default btn-sm">
+					<i class="glyphicon glyphicon-expand"></i>&nbsp;Свернуть все
+				</button>
+				<!-- Dirpic tree selection -->
+				<p id="dirpic-tree-selection">выделено: <span></span></p>
+			</div>
+			<div class="col-xs-2">
+				<i class="dirpic-loading hide"></i>
+				<img id="dirpic-img-preview" class="hide" src="">
+			</div>
+			<div class="col-xs-3">
+				<!-- Dirpic redactor close button. -->
+				<button id="dirpic-redactor-close" type="button" class="btn btn-sm btn-danger pull-right">
+					Закрыть
+					<i class="glyphicon glyphicon-remove"></i>
+				</button>
+			</div>
+		</div>
+		<!-- dirpic version. -->
+		<p class="dirpic-version pull-right">версия: {$version}</p>
+	</div>
+
+	{$wa->csrf()}
+</body>
+</html>

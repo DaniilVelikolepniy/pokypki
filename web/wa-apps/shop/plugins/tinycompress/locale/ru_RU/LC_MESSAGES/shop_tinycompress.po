@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/tinycompress\n"
+"POT-Creation-Date: 2015-12-22 15:41+0400\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/tinycompress\n"
+"Language-Team: shop/plugins/tinycompress\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: ru_RU\n"
+"X-Generator: Poedit 2.0.5\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+msgid "Optimising of thumbnails"
+msgstr "Оптимизация миниатюр изображений"
+
+msgid "Scanning is running, please wait. Trying to count number of image thumbs."
+msgstr "Идет сканирование изображений и сбор данных, пожалуйста подождите. Определяем количество изображений."
+
+msgid "Please don't close your browser window until scanning is over."
+msgstr "Пожалуйста, не закрывайте окно браузера, пока не завершится сканирование."
+
+msgid "Please don't close your browser window until compression is over."
+msgstr "Пожалуйста, не закрывайте окно браузера, пока не завершится оптимизация."
+
+msgid "close"
+msgstr "закрыть"
+
+msgid "Filename"
+msgstr "Название файла"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Kb"
+msgstr "Кб"
+
+msgid "Optimized"
+msgstr "Оптимизированный"
+
+msgid "Economy"
+msgstr "Экономия"
+
+msgid "Start compressing"
+msgstr "Начать сжатие"
+
+msgid "or"
+msgstr "или"
+
+msgid "cancel"
+msgstr "отмена"
+
+msgid "Compress JPG and PNG"
+msgstr "Сжатие JPG и PNG файлов"
+
+msgid "The first 500 compressions each month are <b>free</b>!"
+msgstr "Первые 500 изображений каждый месяц <b>бесплатно</b>!"
+
+msgid "You only pay for what you use. You will <b>only be billed</b> if you compress more than 500 images."
+msgstr "Вы платите только за количество оптимизированных изображений. Вам необходимо будет заплатить <b>только, если</b> вы обработаете более 500 изображений."
+
+msgid "Be careful, number of thumbnails depends on your theme design. It can be about 7-12 thumbnails just for one product."
+msgstr "Будьте внимательны, количество миниатюр изображений зависит от Вашей темы дизайна. Их может быть от 5 до 12 только для одного товара."
+
+msgid "TinyPNG API key"
+msgstr "Ключ API TinyPNG"
+
+msgid "Protect compressed images from multi-compression"
+msgstr "Защитить оптимизированные изображения от двойной компрессии"
+
+msgid "Image will not be compressed more than 1 time"
+msgstr "Изображения будут оптимизированы лишь 1 раз"
+
+msgid "Enable progress logging"
+msgstr "Включить логгирование"
+
+msgid "Connection status"
+msgstr "Статус соединения"
+
+msgid "Connecting... Please, wait."
+msgstr "Идет соединение... Пожалуйста, подождите."
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Compress all images"
+msgstr "Оптимизировать все изображения"
+
+msgid "TinyPNG Developer page"
+msgstr "Страницу разработчика TinyPNG"
+
+msgid "Visit <a href=\"%s\" target=\"_blank\">%s</a> to get API key or upgrade your account"
+msgstr "Посетите <a href=\"%s\" target=\"_blank\">%s</a>, чтобы получить Ваш персональный API ключ или обновить Ваш аккаунт"
+
+msgid "Number of product images"
+msgstr "Количество изображений товара"
+
+msgid "Number of image thumbs (need to compress)"
+msgstr "Количество миниатюр товара (необходимо оптимизировать)"
+
+msgid "Optimize"
+msgstr "Оптимизировать"
+
+msgid "Disable optimization mode"
+msgstr "Отключить режим оптимизации"
+
+msgid "Enable optimization mode"
+msgstr "Включить режим оптимизации"
+
+msgid "Image has been optimized. Do you really want to optimize it one more time?"
+msgstr "Изображение уже оптимизировано. Вы действительно хотите оптимизировать его повторно?"
+
+msgid "Select at least one image"
+msgstr "Выберите хотя бы одно изображение"
+
+msgid "Skip scanning"
+msgstr "Пропустить сканирование"
+
+msgid "Server error"
+msgstr "Ошибка сервера"
+
+msgid "Re-optimize"
+msgstr "Оптимизировано"
+
+msgid "API status could not be checked, please, enable cURL"
+msgstr "Статус API не удается проверить. Пожалуйста, включите cURL"
+
+msgid "Found no images"
+msgstr "Изображения не найдены"
+
+msgid "Credentials are invalid"
+msgstr "Ключ неверный"
+
+msgid "API connection is failed"
+msgstr "Соединение API не установлено"
+
+msgid "Number of compressed images: %s"
+msgstr "Количество оптимизированных изображений: %s"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Nothing to compress!"
+msgstr "Оптимизировать нечего!"
+
+msgid "Now you can start image compressing!"
+msgstr "Теперь Вы можете приступить к оптимизации изображений!"
+
+msgid "API connection successful"
+msgstr "Соединение API установлено"
+
+msgid "Specify API key"
+msgstr "Укажите API ключ"
+
+msgid "TinyPNG API account"
+msgstr "Аккаунт TinyPNG API"
+
+msgid "You have reached your limit of %s free compressions this month"
+msgstr "Вы достигли предела бесплатных оптимизаций для Вашего аккаунта в размере %s шт"
+
+msgid "If you need to compress more images you can change your %s"
+msgstr "Если Вы хотите обрабатывать больше изображений, измените Ваш %s"
+
+msgid "You have made %s compressions this month"
+msgstr "Вы обработали %s изображений в этом месяце"
+
+msgid "No HTTP client is available (cURL or fopen)"
+msgstr "Ни один из HTTP-клиентов не доступен (cURL или fopen)"
+
+msgid "Could not find output url"
+msgstr "Оптимизированный файл не найден"
+
+msgid "Could not download output"
+msgstr "Не удается скачать оптимизированный файл"
+
+msgid "File does not exist"
+msgstr "Файл не найден"
+
+msgid "Not optimized"
+msgstr "Не оптимизирован"
+
+msgid "You have reached your limit of %s compressions this month"
+msgstr "Вы достигли предела оптимизаций для Вашего аккаунта в этом месяце в размере %s шт"
+
+msgid "Upgrade your %s if you like to compress more images"
+msgstr "Обновите свой %s, если хотите обрабатывать больше изоражений"
+
+msgid "Optimize JPG and PNG images with TinyPNG service"
+msgstr "Оптимизируйте JPG и PNG изображения при помощи сервиса TinyPNG"
+
+msgid "Optimization"
+msgstr "Оптимизация"
+
+msgid "Optimize images"
+msgstr "Оптимизировать изображения"
+
+msgid "Optimize thumbnails"
+msgstr "Оптимизировать миниатюры"
+
+msgid "Has compressed images"
+msgstr "Имеются оптимизированные изображения"
+
+msgid "Validation of API key failed."
+msgstr "Ключ API неверный"
+
+msgid "The error message is: %s"
+msgstr "Ошибка: %s"
+
+msgid "Check your source image and request options."
+msgstr "Проверьте исходный файл изображения"
+
+msgid "Temporary issue with the Tinify API."
+msgstr "Временные проблемы с ключом API."
+
+msgid "A network connection error occurred."
+msgstr "Ошибка при попытке соединения с сервисом."
+
+msgid "Unhandled error"
+msgstr "Неизвестная ошибка"

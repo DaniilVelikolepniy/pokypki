@@ -1,0 +1,34 @@
+<li class="setbc-group-rules{if $group.id!=0}" name="sorted" value="{$group.id}" {else}-null"{/if}>
+<i class="icon16 {if $group.id==0}lock-bw{else}view-table{/if}"></i>&nbsp;
+<a href="#" class="setbc-grouprules-a">
+    <i class="icon16 rarr"></i>
+    <i class="icon16 folder"></i>
+    <strong>{$group.name|escape}</strong>
+</a>
+<div class="setbc-group-rules hidden">
+    {$rules = ifset($grules, $group.id, array())}
+    {include './include.group.li.loft.html'}
+    {if $rules}
+        <ul class="menu-v with-icons ui-sortable setbc-ul-rules">
+            <div class="block small setbc-rule-checkbox">
+                <a href="#" status="off" class="inline-link setbc-rules-runner setbc-rule-a-select-all"><i class="icon10 in-use"></i> <b><i>[`Выделить
+                            все`]</i></b></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <span class="gray">[`С отмеченными: `]</span>&nbsp;&nbsp;&nbsp;&nbsp;
+
+                <i class="icon10 plus setbc-rule-i"> <a href="#" class="inline-link setbc-rules-runner setbc-group-selection-action" action="move"></i><b><i>[`Переместить в группу...`]</i></b></a>&nbsp;&nbsp;&nbsp;
+                    <i class="icon10 no setbc-rule-i"></i> <a href="#" class="inline-link setbc-rules-runner setbc-group-selection-action" action="delete"><b><i>[`Удалить`]</i></b></a>
+
+            </div>
+            {foreach $rules as $rule}
+                {include './include.rule.li.html'}
+            {/foreach}
+        </ul>
+    {else}
+        <div class="block double-padded gray">
+            <span>[`В выбранной группе пока нет правил`]</span>
+        </div>
+    {/if}
+    {include './include.group.li.footer.html'}
+    <div class="hr"></div>
+</div>
+</li>

@@ -1,0 +1,112 @@
+<div class="block double-padded bordered-bottom">
+    <h1>Новое обновление из прайсов поставщиков</h1>
+</div>
+
+<script id="template-kmsuppliers-import-list" type="text/html">
+    {literal}
+    {% for (var i = 0, n = o.supplier.length, supplier = o.supplier[0]; i < n; supplier = o.supplier[++i])  { %}
+    <li><label><input type="checkbox" name="supplier_ids[]" value="{%#supplier.supplier.id%}" checked="checked"/> {%#supplier.supplier.name%} <i class="small">({%#supplier.supplier.filename%}: <span></span>)</i></label></li>
+    {% } %}
+    {/literal}
+</script>
+
+<style>
+    .kmhideonnew {
+        display: none;
+    }
+</style>
+
+<div class="block double-padded">
+    {if $count_suppliers}
+    <form id="fileupload" action="?plugin=kmsuppliers&amp;module=import&amp;action=priceUpload" method="POST" enctype="multipart/form-data">
+        <div class="block double-padded s-image-upload-dropbox">
+            <a href="javascript:void(0);" id="s-upload-images-link" class="fileinput-button">
+                <i class="icon16 upload"></i>Выберите файлы<input type="file" name="files[]" multiple=""></a>
+            <span class="gray">или перетащите их сюда, чтобы начать загрузку.</span>
+        </div>
+
+        {$wa->csrf()}
+
+        {if $temp_table_not_empty}
+        <div class="block padded" style="border: 2px dashed #fd4002;" data-kmsupplier-wrapper="current-table-msg">
+            Временная таблица не пуста. Возможно предыдущий импорт завершился некорректно или кто-то в данный момент импортирует прайс-листы. Вы можете продолжать, но убедитесь, что больше никто сейчас не импортирует прайс-листы. Сейчас во временной таблице содержаться:
+            <br><br>
+
+            {include file='../../include/currentImportTable.html' supplier_stats=$current_table}
+
+            <a href="#/importCurrent/" target="_blank">Посмотреть что в таблице</a>
+            <div>
+                <br>Также вы можете использовать эти данные, чтобы не загружать лишний раз файлы прайсов:
+
+                <br>
+                <br>
+                <label>
+                    <input type="checkbox" name="use_current_import_table">
+                    Использовать уже загруженные данные, не загружать файлы снова
+                </label>
+            </div>
+        </div>
+        <div class="float-right">
+            <a href="#" class="small inline-link" data-kmsupplier-action="hide-current-table-msg"><b>скрыть</b></a>
+        </div>
+        {/if}
+
+        {include '../../include/priceUpload.html' inline}
+
+        <div class="block" data-import="kmsuppliers-list" style="{if empty($remote_suppliers)}display: none; {/if}padding-bottom: 20px;">
+            Будут обработаны прайсы следующих поставщиков:
+            <ul class="kmsuppliers-to-import">
+                <li class="hint"><label><input type="checkbox" data-kmsupplier-action="check-all-suppliers" checked> Выделить все</label></li>
+                {foreach $remote_suppliers as $remote_supplier}
+                <li><label><input type="checkbox" name="supplier_ids[]" value="{$remote_supplier.id}" checked="checked"/> {$remote_supplier.name} <i class="small">({$remote_supplier.settings.url})</i></label></li>
+                {/foreach}
+            </ul>
+
+
+            <br>
+            <label>
+                <input type="checkbox" name="skip_truncate_current_import_table">
+                Не удалять <a href="#/importCurrent/" target="_blank">уже загруженные данные</a>, просто добавить данные новых поставщиков
+            </label>
+        </div>
+
+        <div class="block">
+            <a href="#" data-import-action="start" class="button green large">Старт</a>
+        </div>
+
+    </form>
+
+    <div id="kmsuppliers-settings" style="{if empty($remote_suppliers)}display: none;{/if}">
+        <br>
+        <br>
+        <a class="button" href="#" data-action="show-import-settings">Изменить настройки текущего импорта</a>
+        <br>
+        <br>
+        <p class="hint">Эти настройки будут использованы <b>только для текущего импорта</b>.</p>
+
+        <div class="kmnewimportsettings block" style="border: 2px dashed #ddd; display: none; overflow: hidden;">
+            <div>
+                Профиль настроек:
+                <select name="import[profile]" id="kmsupplier-import-profiles">
+                    <option value="0">Настройки по-умолчанию</option>
+                    {foreach $settingsProfiles as $profileSetting}
+                    <option value="{$profileSetting.id}">{$profileSetting.name|escape} ({$profileSetting.description|escape})</option>
+                    {/foreach}
+                </select>
+                <p class="hint">выберите профиль и его настройки подгрузятся ниже</p>
+            </div>
+
+            <div data-kmsuppliers-import="settings">
+            {include file="./../settings/SettingsForm.html" external=1 kmsettings=$settings}
+            </div>
+        </div>
+    </div>
+    {else}
+    <div class="highlighted">В данный момент нет ни одного активного поставщика. Чтобы импортировать прайс-листы вам <a href="#/supplier/create/" title="Новый поставщик">необходимо добавить хотя бы одного активного поставщика</a>.</div>
+    {/if}
+</div>
+
+<div class="clear"></div>
+<script>
+    {include './importnew.js' inline}
+</script>

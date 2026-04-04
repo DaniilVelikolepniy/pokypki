@@ -1,0 +1,135 @@
+{strip}
+{if $wa->isMobile() && $theme_settings.switch_version && !$wa->cookie("is_hide_link_version_site")}
+    <div class="switch-version js-switch-version">
+        <a class="switch-version__link js-switch-version-link" href="#">
+            {if $wa->cookie("is_desktop_for_mobile") == 1}
+                [`Mobile version of the site`]
+            {else}
+                [`Full version of site`]
+            {/if}
+            <i class="fa fa-angle-right switch-version__icon" aria-hidden="true"></i>
+        </a>
+        <i class="fa fa-times switch-version__remove js-switch-version-remove" aria-hidden="true"></i>
+    </div>
+{/if}
+
+{include file="`$parent_theme_path`/info.message.html"}
+
+{include file="`$parent_theme_path`/header.top.html"}
+
+<header class="header">
+    <div class="l-wrapper header_inner">
+        <div class="header_left">
+            {$is_logo = $theme_settings.logo}
+            {$logo_image_type = $theme_settings.logo_image_type}
+            <a class="header_logo" href="{$wa_url}">
+                {if $logo_image_type == 'img' && !empty($theme_settings.logo)}
+                    <img{if $theme_settings.logo_2x} class="js-logo-retina" data-at2x="{$wa_theme_url}{$theme_settings.logo_2x}"{/if} src="{$wa_theme_url}{$theme_settings.logo}" alt="{$wa->accountName()}" id="logo" />
+                {else if $logo_image_type == 'svg' && !empty($theme_settings.logo_svg)}
+                    <img src="{$theme_settings.logo_svg}" alt="{$wa->accountName()}" />
+                {else}
+                    <span class="sd-color">{$wa->accountName()}</span>
+                {/if}
+                {if $theme_settings.logo_text}
+                    <span class="header_logo-text">{$theme_settings.logo_text}</span>
+                {/if}
+            </a>
+        </div>
+        <div class="header_right">
+
+            {* блок с адресом *}
+            {if $theme_settings.display_header_address == 'block'}
+                {$wa->block("header_address")}
+            {else}
+                {include file="`$parent_theme_path`/header.address.html"}
+            {/if}
+
+            {* блок с телефоном *}
+            {if $theme_settings.display_header_contacts == 'block'}
+                {$wa->block("header_contacts")}
+            {else}
+                {include file="`$parent_theme_path`/header.contacts.html"}
+            {/if}
+
+            {if $wa->isAuthEnabled()}
+                <div class="header_auth">
+                    {if $wa->user()->isAuth()}
+                        {if $wa->myUrl()}
+                            <div class="header_auth-icon">
+                                <i class="userpic" style="background-image: url('{$wa->user()->getPhoto2x(32)}');"></i>
+                            </div>
+                            <div class="header_auth-content">
+                                <div class="header_auth__profile">
+                                    <a href="{$wa->myUrl()}" {if $wa->globals('isMyAccount')}class="selected"{/if}>{$wa->user('firstname')|default:'[`My account`]'}</a>
+                                </div>
+                                <div class="header_auth-logout">
+                                    <i class="fa fa-sign-out icon" aria-hidden="true"></i>
+                                    <a href="?logout">[s`Log out`]</a>
+                                </div>
+                            </div>
+                        {else}
+                            <div class="header_auth-icon">
+                                <i class="fa fa-user icon bs-color"></i>
+                            </div>
+                            <div class="header_auth-content">
+                                {$wa->user('firstname')|default:'[`My account`]'}
+                                <div class="header_auth-logout">
+                                    <i class="fa fa-sign-out icon" aria-hidden="true"></i>
+                                    <a href="?logout">[s`Log out`]</a>
+                                </div>
+                            </div>
+                        {/if}
+                    {else}
+                        <div class="header_auth-icon">
+                            <i class="fa fa-user icon bs-color"></i>
+                        </div>
+                        <div class="header_auth-content">
+                            <div class="header_auth-sign">
+                                <i class="fa fa-sign-in icon" aria-hidden="true"></i>
+                                <a class="js-login{if $theme_settings.login_popup} js-form-popup{/if}" href="{$wa->loginUrl()}">[s`Log in`]</a>
+                            </div>
+                            <a href="{$wa->signupUrl()}">[s`Sign up`]</a>
+                        </div>
+                    {/if}
+                </div>
+            {/if}
+
+            {$cartPopupUrl = $wa->getUrl('shop/frontend/cart')}
+            {if $is_use_cartonestep_cart_and_order}
+                {$cartonestepUrl = $wa->getUrl('shop/frontend/checkoutone')}
+                {if !empty($cartonestepUrl) && $cartonestepUrl != '/my/'}
+                    {$cartUrl = $cartonestepUrl}
+                    {$cartPopupUrl = $cartonestepUrl}
+                {/if}
+            {/if}
+            <div class="header_cart js-preview-cart js-header-cart"  data-url="{$cartPopupUrl}">
+                <a href="{$cartUrl}">
+                    <div class="header_cart-icon">
+                        <i class="icon ion-android-cart sd-color"></i>
+                        <span class="js-cart-preview-count header_cart-count bg-bs-color">{$wa->shop->cart->count()}</span>
+                    </div>
+                    <div class="header_cart-content">
+                        <span class="link">[s`Cart`]</span>
+                        <div class="header_cart-total js-cart-preview-total">
+                            {wa_currency_html($wa->shop->cart->total(), $wa->shop->currency())}
+                        </div>
+                    </div>
+                </a>
+                <div class="action-msg-wrap action-msg-wrap--cart js-action-msg">
+                    <div class="action-msg br-top-sd-color shadow">
+                        [`Product added to cart!`]
+                    </div>
+                </div>
+                {if !$is_use_cartonestep_cart_and_order && (!isset($action) || (isset($action) && $action != 'cart' && $action != 'checkout' && $action != 'checkoutone'))}
+                    {if $theme_settings.popup_cart && !$wa->isMobile()}<div class="js-cart-popup cart-popup"></div>{/if}
+                {/if}
+            </div>
+        </div>
+
+        {if class_exists(shopPushHelper)}
+            {shopPushHelper::getButton()}
+        {/if}
+    </div>
+</header>
+{include file="`$parent_theme_path`/header.nav.html"}
+{/strip}

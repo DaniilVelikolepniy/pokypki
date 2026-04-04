@@ -1,0 +1,29 @@
+{strip}
+{function name=menu_tree pages=[] class="" }
+    {if count($pages)}
+        <ul {if $id}id="{$id}"{/if} {if $class}class="{$class}"{/if}>
+        {foreach $pages as $p}
+            {if !isset($p.sidebar_menu_hide)}
+                <li>
+                    <a{if strlen($p.url)>1 && $wa->currentUrl() == $p.url} class="selected"{/if} href="{$p.url}">{$p.name}</a>
+                    {if isset($p.childs) && $p.childs && count($p.childs)}
+                        {menu_tree pages=$p.childs}
+                    {/if}
+                </li>
+            {/if}
+        {/foreach}
+        </ul>
+    {/if}
+{/function}
+
+{$pages = $wa->shop->pages()}
+{if count($pages)}
+    <nav class="aside-wrap aside-wrap--pages">
+        <div class="aside-wrap_head bg-sd-color">
+            [`Information`]
+            <i data-id="sidebar-nav" class="js-nav-btn aside-wrap_btn icon-after"></i>
+        </div>
+        {menu_tree pages=$pages id="sidebar-nav" class="menu-v"}
+    </nav>
+{/if}
+{/strip}

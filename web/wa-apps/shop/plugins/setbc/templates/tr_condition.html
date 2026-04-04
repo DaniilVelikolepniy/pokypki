@@ -1,0 +1,27 @@
+{if !isset($ccount)}{$ccount=0}{/if}
+<div id="setbc-condition-{$ccount}" class="setbc-rule-condition setbc-rule-string" count={$ccount} mode="condition">
+	<div class="setbc-ac">
+		<a href="#/setbc/delstr/" class="js-action inline-link small"><i class="icon16 trash"></i></a>
+	</div>&nbsp;&nbsp;&nbsp;
+	<div id="setbc-condition-object-{$ccount}" class="setbc-ac">
+		<select class="setbc-rule-condition-property" name="rule[conditions][{$ccount}][property]" count="{$ccount}" style="display:inline-block;">
+			{foreach $select_conditions as $key => $options}
+				{if is_array($options)}
+					<optgroup label="{$key}">
+						{foreach $options as $option=>$name}
+							<option value="{$option}" {if isset($condition) && $condition.property=={$option}}selected="selected"{/if}>{$name}</option>
+						{/foreach}
+					</optgroup>
+				{else}
+					<option value="{$key}">{$options}</option>
+				{/if}
+			{/foreach}
+		</select>
+	</div>
+	<div id="td-setbc-rule-condition-cond-{$ccount}" class="setbc-ac">
+		{if isset($condition)}
+			{$condition.html}
+		{/if}
+	</div>
+
+</div>

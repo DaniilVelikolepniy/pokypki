@@ -1,0 +1,35 @@
+{$settings = shopRegionsViewHelper::getSettings()}
+
+<div class="shop-regions-btn-wrapper">
+    {$current_city = shopRegionsViewHelper::getCurrentCity()}
+
+    <span class="shop-regions-open-window-btn shop-regions-action-link">{$current_city.name|default:'Без названия'}</span>
+
+    {if !shopRegionsViewHelper::isConfirmedLocation()}
+        {$proposed_city = shopRegionsViewHelper::getProposedCity()}
+        {$ip_city = $proposed_city}
+
+        {if $proposed_city}
+            <div
+                    class="shop-regions-confirm-window"
+                    data-country-iso3="{$proposed_city.country_iso3}"
+                    data-region-code="{$proposed_city.region_code}"
+                    data-city="{$proposed_city.name}"
+                    data-same="{$current_city == $proposed_city}"
+            >
+                <div class="shop-regions-confirm-window__close-btn">✖</div>
+                <div class="shop-regions-confirm-window__text">
+                    {eval var=$settings.ip_city_confirm_window_header_template}
+                </div>
+                <div class="shop-regions-confirm-window__btns-wrapper">
+                    <div class="shop-regions-confirm-window__btn shop-regions-confirm-window__confirm-btn">
+                        Да
+                    </div>
+                    <div class="shop-regions-confirm-window__btn shop-regions-confirm-window__choose-another-btn">
+                        Выбрать другой город
+                    </div>
+                </div>
+            </div>
+        {/if}
+    {/if}
+</div>

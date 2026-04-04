@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/listpricecategory\n"
+"POT-Creation-Date: 2018-10-05 12:05+0300\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/listpricecategory\n"
+"Language-Team: shop/plugins/listpricecategory\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: ru_RU\n"
+"X-Generator: Poedit 2.0.7\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:7
+msgid "Установить зачеркнутую цену всем товарам в категории"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:7
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:136
+msgid "показать панель управления зачеркнутыми ценами"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:18
+msgid "Обнулить все <s>зачеркнутые цены</s>"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:22
+msgid "Установить <s>зачеркнутую цену</s> как если бы была применена скидка"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:29
+msgid "Установить фиксированную <s>зачеркнутую цену</s>"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:39
+msgid "Установить <span class=\"danger\">текущую цену</span> в <s>зачеркнутую цену</s> , а <span class=\"danger\">текущую</span> уменьшить на"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:51
+msgid "Установить <s>зачеркнутую цену</s> в <span class=\"danger\">текущую цену</span> , а <s>зачеркнутую</s> обнулить"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:68
+msgid "Установить зачеркнутую цену"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:136
+msgid "скрыть панель управления зачеркнутыми ценами"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:5
+msgid "До скольки знаков округлять рассчитанную от процента скидки"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:6
+msgid "При расчете зачеркнутой цены от процента скидки, результат будет округлен (Округление к ближайшему целому)"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:12
+msgid "Максимальное количество товаров в категории (По умолчанию 50)"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:13
+msgid "Если в Вашем магазине в каждой категории десятки тысяч товаров, установите в эту настройку соответсвующую цифру, соответствующую максимальному количеству товара в категории."
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/plugin.php:4
+msgid "Установка зачеркнутых цен всей категории"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/plugin.php:5
+msgid "Установка зачеркнутых цен категории в процентах"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:67
+msgid "Откорректировать цены"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:23
+msgid "Отображать пункт коректировка цены (в случае ошибок пересчета)"
+msgstr ""
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:23
+msgid "Если в процессе выставления зачеркнутых цен произошли ошибки - этот пункт позволит откорректировать их"
+msgstr ""

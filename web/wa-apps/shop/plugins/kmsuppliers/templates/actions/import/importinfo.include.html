@@ -1,0 +1,112 @@
+<ul class="menu-h dropdown" style="float:right;">
+    <li>
+        <a class="small hint" href="#">Подсказка по табам таблицы<i class="icon10 darr"></i></a>
+        <ul class="menu-v with-icons" style="left: -100%;width: 200%;">
+            <li class="small">
+                <b>Активные</b> - список артикулов, которые были найдены в прайс листах текущего импорта. К ним будут примененые настройки импорта.
+            </li>
+
+            <li class="small">
+                <b>Неактивные</b> - список артикулов, которые не были найдены в прайс листах текущего импорта - <span
+                        class="highlighted">{if empty($settings_unactive->type)}все артикула магазина, включая даже несвязанные с артикулами поставщиков{else}только связанные артикулы с артикулами поставщиков{/if}</span>. К ним будут примененые настройки импорта.
+            </li>
+
+            <li class="small">
+                <b>Не обновятся</b> - список артикулов, которые не изменились (не поменялась закупочная цена, цена продажи, наличие и тд). К ним НЕ будут примененые настройки импорта.
+            </li>
+
+            <li class="small">
+                <b>Новые</b> - список артикулов, которые были найдены в прайс листах и не имеют связей с артикулами магазина. К ним НЕ будут примененые настройки импорта.
+            </li>
+
+            <li class="small">
+                <b>Исключенные</b> - список артикулов, которые исключены из импорта. К ним НЕ будут примененые настройки импорта.
+            </li>
+        </ul>
+    </li>
+</ul>
+
+<ul class="menu-h dropdown" style="float:right;">
+    <li>
+        <a class="small hint" href="#">Показать настройки текущего импорта<i class="icon10 darr"></i></a>
+        <ul class="menu-v with-icons" style="left: -100%;width: 200%;">
+            <li>
+                <h5>Выбранный склад - {$stock_name}</h5>
+            </li>
+
+            <li>
+                <h5>Условие выбора при наличие нескольких поставщиков для одного артикула</h5>
+                <div class="small">{if empty($settings_active->supplier_choose)}Максимальная маржа (цена продажи &mdash; цена закупки){elseif $settings_active->supplier_choose == 1}Минимальная цена закупки{elseif $settings_active->supplier_choose == 2}Максимальная цена продажи{else}Минимальная цена продажи{/if}.{if !empty($settings_active->supplier_choose_zero_count)} Если в прайс-листе поставщика количество нулевое, то он не будет выбран.{/if}</div>
+            </li>
+
+            {*if $import.status == shopKmsuppliersPluginImportModel::STATUS_IN_PROGRESS || $import.status == shopKmsuppliersPluginImportModel::STATUS_REVERTED*}
+            <li>
+                <h5>Закупочная цена</h5>
+                <div class="small">Закупочная цена для активных артикулов <span
+                            class="highlighted">{if $settings_active->purchase_price_change}будет обновлена из прайсов с учетом рассчитанной скидки{else}
+                            <b><u>не</u></b>
+                             будет обновлена{/if}</span>.
+                </div>
+                <div class="small">Закупочная цена для неактивных артикулов <span class="highlighted"><b><u>не</u></b> будет обновлена</span>.
+                </div>
+            </li>
+
+            <li>
+                <h5>Цена продажи</h5>
+                <div class="small">Цена продажи для активных артикулов <span
+                            class="highlighted">{if $settings_active->price_change}будет обновлена новой ценой с учетом наценки{else}
+                            <b><u>не</u></b>
+                             будут обновлены{/if}</span>.
+                </div>
+                <div class="small">Цена продажи для неактивных артикулов <span
+                            class="highlighted">{if $settings_unactive->zero_price}будет обнулена{else}
+                            <b><u>не</u></b>
+                             будет обнулена{/if}</span>.
+                </div>
+            </li>
+
+            <li>
+                <h5>Склады</h5>
+                <div class="small">Количество на складе для активных артикулов <span
+                            class="highlighted">"{$stock_name}" {if $settings_active->stock_change}будет обновлено {if $settings_active->stock_usecount}с учетом количества из прайс-листах.{else}без учета количества в прайс-листах.{/if}{else}
+                            <b><u>не</u></b>
+                             будет обновлено{/if}</span>. {if $settings_active->stock_count_sum}Остатки из прайсов поставщиков будут проссумированны с учётом {if $settings_active->stock_count_sum_type == shopKmsuppliersPluginSettingsActive::STOCK_COUNT_SUM_AS_SELECTED_SUPPLIER_TYPE}настройки выбранного поставщика{elseif $settings_active->stock_count_sum_type == shopKmsuppliersPluginSettingsActive::STOCK_COUNT_SUM_RESPECT_SUPPLIER_STOCK_TYPE}настроек каждого поставщика{/if}{/if}.
+                </div>
+                <div class="small">Количество на складе для неактивных артикулов <span
+                            class="highlighted">{if $settings_unactive->zero_count}будет обнулено{else}
+                            <b><u>не</u></b>
+                             будет обнулено{/if}</span>.
+                </div>
+            </li>
+
+            <li>
+                <h5>Доступность для заказа</h5>
+                <div class="small">{if $settings_active->available}Активные артикулы <span
+                        class="highlighted">станут доступными для заказа</span>{else}Доступность для заказа активных артикулов
+                    <span class="highlighted"><b><u>не</u></b> будет обновлена</span>{/if}.
+                </div>
+                <div class="small">{if $settings_unactive->unavailable}Неактивные артикулы <span class="highlighted">станут <b><u>не</u></b>доступными для заказа</span>{else}Доступность для заказа неактивных артикулов
+                    <span class="highlighted"><b><u>не</u></b> будет обновлена</span>{/if}.
+                </div>
+            </li>
+
+            <li>
+                <h5>Видимость товара</h5>
+                <div class="small">{if $settings_active->show_product}Товары с активными артикулами <span
+                        class="highlighted">станут видны в каталоге</span>{else}Видимость товаров с активными артикулами
+                    <span class="highlighted"><b><u>не</u></b> будет обновлена</span>{/if}.
+                </div>
+                <div class="small">{if $settings_unactive->hide_product}Товары с неактивные артикулами <span
+                        class="highlighted">станут <b><u>не</u></b>видимыми в каталоге</span>{else}Видимость в каталоге товаров с неактивными артикулами
+                    <span class="highlighted"><b><u>не</u></b> будет обновлена</span>{/if}.
+                </div>
+            </li>
+            {if $import.status == shopKmsuppliersPluginImportModel::STATUS_SAVED}
+                <li>
+                    <span class="small highlighted">Все данные будут восстановлены до примененного импорта. Все сделанные изменения после этого импорта будут утеряны!</span>
+                </li>
+            {/if}
+            <!--<a href="#" target="_blank" data-kmsuppliers-action="hide-settings">Скрыть настройки импорта</a>-->
+        </ul>
+    </li>
+</ul>

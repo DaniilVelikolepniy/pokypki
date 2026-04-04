@@ -1,0 +1,186 @@
+<div data-kmsupplier-settings-tab="file" class="field-group">
+    <div class="block">
+        <div class="field">
+            <div class="name">Тип файла</div>
+            <div class="value">
+                <label><input type="radio" name="supplier[settings][filetype]" value="xls" checked/> Excel/CSV </label>
+                <label><input type="radio" name="supplier[settings][filetype]" value="xml" {if
+                              !empty($supplier.settings.filetype) && $supplier.settings.filetype=='xml'}checked{/if}/>
+                    XML </label>
+            </div>
+        </div>
+
+        <div class="field required">
+            <div class="name">Имя файла<sup>*</sup></div>
+            <div class="value">
+                <input type="text" name="supplier[filename]" value="{$supplier.filename|default:''|escape}"/>
+                <p class="highlighted small" style="display: none;">Тип файла автоматически не распознан. Пожалуйста,
+                    убедитесь в правильности выбора обработчика файла (сама последняя настройка). Если у вас возникли
+                    вопросы, напишите в тех поддержку <a href="https://kmwa.ru/support" target="_blank">https://kmwa.ru/support</a>,
+                    прикрепив файл и всю необходимую информацию.</p>
+
+                <p class="hint">Например, Поставщик.<span data-kmsupplier-scope="xls">xls</span><span
+                        data-kmsupplier-scope="xml">xml</span>. Должно быть уникально для активных поставщиков. <br>
+                    Можно использовать символ <b>*</b>, чтобы обрабатывать прайсы, в которых содержится дата, например:
+                    <i>прайс - 21.06.2016.<span data-kmsupplier-scope="xls">xls</span><span data-kmsupplier-scope="xml">xml</span></i>.
+                    Чтобы каждый раз не переименовывать можно задать маску: <i>прайс - *.<span
+                            data-kmsupplier-scope="xls">xls</span><span data-kmsupplier-scope="xml">xml</span></i>
+                    Используя маску будьте внимательнее, она должна быть уникальная и подходить только под этого
+                    поставщика.
+                    Например маска <i>прайс - *.<span data-kmsupplier-scope="xls">xls</span><span
+                            data-kmsupplier-scope="xml">xml</span></i> подойдет как для файла <i>прайс -
+                        21.06.2016.<span data-kmsupplier-scope="xls">xls</span><span
+                                data-kmsupplier-scope="xml">xml</span></i>,
+                    так и для <i>прайс - поставщик1.<span data-kmsupplier-scope="xls">xls</span><span
+                            data-kmsupplier-scope="xml">xml</span></i>, и для <i>прайс - 21.06.2016 москва - поставщик2.<span
+                            data-kmsupplier-scope="xls">xls</span><span data-kmsupplier-scope="xml">xml</span></i></p>
+
+                <p class="hint" data-kmsupplier-scope="xml">Например, Поставщик.yml. Должно быть уникально для активных
+                    поставщиков.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Загрузка ZIP архива</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$checked = !empty($supplier.settings.zip)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][zip]"
+                            value="0">
+                        <input
+                            type="checkbox"
+                            name="supplier[settings][zip]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $checked}checked{/if}
+                            {if empty($zip_exist)}disabled title="Ваш сервер не поддерживает ZIP"{/if}
+                        >
+                    </li>
+                    <li>
+                        <span class="status {if $checked} s-off{/if}">
+                            {if $checked}
+                            Да
+                            {else}
+                            Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint">
+                    Имя архива должно совпадать с именем файла.<br>
+                    Например, имя файла в настройках указано как Price.xlsx, то имя файла zip архива должно быть
+                    Price.xlsx.zip.<br>
+                    <i>При скачивание по ссылке это условие может не выполняться.</i>
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Загрузка нескольких файлов</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$checked = !empty($supplier.settings.filenames)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][filenames]"
+                            value="0">
+                        <input
+                            type="checkbox"
+                            name="supplier[settings][filenames]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $checked}checked{/if}
+                        >
+                    </li>
+                    <li>
+                        <span class="status {if $checked} s-off{/if}">
+                            {if $checked}
+                            Да
+                            {else}
+                            Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint">
+                    Если у вас большой прайс-лист и стандартных настроек не хватает для нормальной обработки одного
+                    файла - попробуйте разбить его на несколько.<br>
+                    В таком случае файлы должны именоваться следующим образом <i>[имя файла]_kms1.[расширение]</i>, где
+                    _kms1 меняется в зависимости сколько у вас файлов.<br>
+                    Например, есть прайс-лист <i>price_super_01.10.15.xlsx</i>, после разбиения такого файла нужно
+                    сделать такие имена получившимся файлам: <i>price_super_01.10.15_kms1.xlsx,
+                    price_super_01.10.15_kms2.xlsx, price_super_01.10.15_kms3.xlsx</i>. При этом менять имя файла в поле
+                    выше не надо.
+                </p>
+            </div>
+        </div>
+
+        <div class="field required" data-kmsupplier-scope="xls">
+            <div class="name">Имя листа<sup>*</sup></div>
+            <div class="value">
+                <input type="text" name="supplier[settings][sheet]" placeholder="TDSheet"
+                                      value="{$supplier.settings.sheet|default:''|escape}"/>
+                <p class="hint">Если имени нет, то попробуйте указать "TDSheet" или "Sheet1" или "Worksheet" (для CSV).
+                    Так же можно включить отображение списка листов, чтобы определить имя следую инструкциям в <a
+                            href="https://support.office.com/ru-ru/article/%D0%92%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0-%D0%B8-%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2-19d3d21e-a3b3-4e13-a422-d1f43f1faaf2"
+                            target="_blank">справке Microsoft Office</a>.<br>Если прайс-лист содержит несколько листов -
+                    укажите их через запятую "Sheet1,Sheet2,Sheet3". <b>Внимание</b>, плагин не удаляет лишние пробелы в
+                    начале и конце имени листа.<br>Настройки содержания листов одинаковые для всех.</p></div>
+        </div>
+
+        <div class="field">
+            <div class="name">Ссылка на скачивание</div>
+            <div class="value">
+                <input type="text" name="supplier[settings][url]" placeholder=""
+                                      value="{$supplier.settings.url|default:''|escape}"/>
+                <p class="hint">Здесь можете указать адрес для скачивания прайса поставщика, например,
+                    http://www.kmwa.ru/Поставщик.yml или ftp://www.kmwa.ru/Поставщик.xls (обязательно указывайте
+                    протокол http, https или ftp!).<br>Если для поставщика указана сслыка на скачивание прайс-листа, то
+                    будет использоваться именно этот файл, а не загруженный вручную.<br>
+                    Если в имени файла на скачивание будет указан символ <b>*</b>, как то будет произведен поиск файла по
+                    соответствующей маске (по аналигии с именем файла) - <b>только для FTP</b>.</p>
+            </div>
+            {if !$php_ftp}
+            <div class="highlighted value small">
+                На вашем сервере не включены функции для работы с FTP
+            </div>
+            {/if}
+            <div class="value">
+                <input type="text"
+                       autocomplete="new-password"
+                       name="supplier[settings][username]"
+                       placeholder=""
+                       value="{$supplier.settings.username|default:''|escape}"
+                       class="small"/>
+                <span style="margin-left: 10px;"
+                      class="hint">Если необходимо, укажите имя пользователя для входа на FTP</span>
+            </div>
+
+            <div class="value">
+                <input type="password"
+                       autocomplete="new-password"
+                       name="supplier[settings][password]"
+                       placeholder=""
+                       value="{$supplier.settings.password|default:''|escape}"
+                       class="small"/>
+                <span style="margin-left: 10px;" class="hint">Если необходимо, укажите пароль для входа на FTP</span>
+            </div>
+
+            <div class="value">
+                <label>
+                    <input type="checkbox"
+                           name="supplier[settings][ftp][passive]"
+                           placeholder=""
+                           value="1" {if !empty($supplier.settings.ftp.passive)}checked{/if}/>
+                    <span style="margin-left: 10px;"
+                          class="hint">Пассивный режим FTP</span>
+                </label>
+            </div>
+
+        </div>
+    </div>
+</div>

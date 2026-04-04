@@ -1,0 +1,319 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+
+body {
+	font: 16px 'Arial';
+	font-weight: 400;
+	color: #414052;
+	background: #f3f3f3;
+}
+.nav-logo {
+    margin-top: 17px;
+}
+
+header {
+	width: 880px;
+	height: 63px;
+	background: url('top1.png') no-repeat;
+	position: relative;
+	margin:auto;
+}
+
+.content {
+	width: 720px;
+	background: url('content.png') repeat-y;
+    padding: 43px 80px 0 80px;
+	position: relative;
+	margin:auto;
+}
+
+.content .logo {
+	width: 175px;
+	height: 50px;
+	background: url('logo.svg') no-repeat;
+	position: absolute;
+	top: -9px;
+	left: 80px;
+	cursor: pointer;
+}
+
+
+.content .cardlogos {
+	width: 365px;
+	height: 120px;
+	margin: 0 auto;
+	position: relative;
+    top: 47px;
+    text-align: center;
+}
+
+.mirl {
+    position: relative;
+    top: -10px;
+    right: 2px;
+}
+
+footer {
+	width: 880px;
+	height: 117px;
+	background: url('bottom.png') no-repeat;
+	position: relative;
+	margin:auto;
+}
+
+.content .payment {
+	height: 130px;
+	position: relative;
+}
+
+.content .payment .logo-shop {
+	width: 170px;
+	height: 44px;
+	position: absolute;
+	top: 30px;
+	right: 0;
+	cursor: pointer;
+}
+
+.success {
+	width: 100%;
+	text-align: center;
+	padding: 180px 0 70px 0;
+	background: url('success.png') #d9edf7 no-repeat top center;
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-o-border-radius: 10px;
+	color: #31708f;
+	margin: 20px 0 30px 0;
+	font-weight: 500;
+	font-size: 20px;
+}
+
+.fail {
+    text-align: center;
+    width: 100%;
+    padding: 180px 0 70px 0;
+    background: url(fail.png) #f2dede no-repeat top 13px center;
+    background-size: 12%;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -o-border-radius: 10px;
+    color: #a94442;
+    margin: 20px 0 7px 0;
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.fail a {
+     background: linear-gradient(to top, #659d11, rgba(101, 157, 17, 0.47));
+    border-radius: 11px;
+    -webkit-border-radius: 11px;
+    -moz-border-radius: 11px;
+    -o-border-radius: 11px;
+    font-size: 17px;
+    border: 0;
+    font-size: 19px;
+    border-bottom: 2px solid #79aa3b;
+    color: #ffffff;
+    /* font-weight: 600; */
+    cursor: pointer;
+    /* text-shadow: 0 1px 0 #d4f5ad; */
+    box-shadow: 0 5px 27px rgba(128, 127, 144, 0.2);
+    outline: none;
+    padding: 16px 31px 16px 65px;
+    text-decoration: none;
+    position: relative;
+}
+
+.fail a:before {
+   content: "";
+    position: absolute;
+    background: url(again.png) no-repeat left 3px top -4px;
+    width: 30px;
+    height: 30px;
+    z-index: 100000000000;
+    background-size: 100%;
+    left: 1em;
+    top: 15px;
+}
+
+.fail a:hover {
+	background: linear-gradient(to top, #9acd58, #d5faa1);
+}
+.bottom-text {
+	text-align: center;
+	padding-top: 15px;
+}
+
+.fail p {
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.arrow-border {
+       width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 11px solid #BBBBBB;
+    position: absolute;
+    top: 171px;
+    z-index: 1000;
+}
+
+.arrow {
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 11px solid #FFF;
+    position: absolute;
+    top: 170px;
+    z-index: 1001;
+}
+
+
+
+.cardfront input:focus {
+    background: #fff;
+}
+
+.back-market {
+    background: linear-gradient(to top, #659d11, rgba(101, 157, 17, 0.47));
+    padding: 17px 23px 17px 55px;
+	border: 0;
+    border-radius: 16px;
+    color: #fff;
+	text-decoration: none;
+	padding-left: 20px;
+	font-size: 100%;
+	cursor: pointer;
+	width: 30%;
+}
+.back-market:hover {
+	background: linear-gradient(to top, #9acd58, #d5faa1);
+}
+.success p {
+    margin-bottom: 30px;
+}
+
+.success p {
+    margin-bottom: 30px;
+}
+
+
+input:focus {
+    border: 1px solid #e40e22 !important;
+}
+
+.content.successs ul.navigation li>a:hover:nth-child(1):hover{
+	background: none;
+	padding-top: 10px;
+}
+  
+.failed {
+    text-align: center;
+    width: 100%;
+    padding: 120px 0 10px 0;
+    background: url(fail.png) #f2dede no-repeat top -20px center;
+    background-size: 12%;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -o-border-radius: 10px;
+    color: #a94442;
+    margin: 20px 0 7px 0;
+    font-weight: 500;
+    font-size: 20px;
+}
+
+*, *:before, *:after {
+	-webkit-box-sizing: content-box; 
+	-moz-box-sizing: content-box;
+	box-sizing: content-box; 
+}
+
+@media screen and (max-width: 680px) {
+	header {
+		width: 480px;
+		height: 63px;
+		background: url('top1_m.png') no-repeat;
+	}
+	.content {
+		width: 340px;
+		background: url(content_m.png) repeat-y left center;
+		padding: 40px 60px 0 80px;
+		position: relative;
+	}
+	footer {
+		width: 480px;
+		height: 117px;
+		background: url('bottom_m.png') no-repeat left top;
+	}
+	.success p {
+		word-wrap: normal;
+		width: 250px;
+		margin: 10px auto;
+	}
+	.success {
+		width: 100%;
+		text-align: center;
+		padding: 100px 0 48px 0;
+		background: url(success_m.png) #d9edf7 no-repeat top -32px center;
+		-webkit-border-radius: 10px;
+		-moz-border-radius: 10px;
+		-o-border-radius: 10px;
+		color: #31708f;
+		margin-top: 20px;
+		margin-bottom: 20px;
+	}
+	.failed {
+		width: 100%;
+		text-align: center;
+		background: url(fail_m.png) #f2dede no-repeat top -39px center;
+		border-radius: 10px;
+		-webkit-border-radius: 10px;
+		-moz-border-radius: 10px;
+		-o-border-radius: 10px;
+		color: #a94442;
+		margin-top: 20px;
+	}
+	.back-market:before {
+		
+	}
+}

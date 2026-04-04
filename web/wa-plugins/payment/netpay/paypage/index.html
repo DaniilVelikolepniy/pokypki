@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Net Pay</title>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+    <link rel="stylesheet" media="all" href="./assets/style.css">
+    <script src="./assets/jquery-3.3.1.min.js"></script>
+    <script src="./assets/netpay.js"></script>
+</head>
+<body>
+<header>
+</header>
+<div class="content nologo successs">
+    <div class="logo" onclick="location.href='https://net2pay.ru/';"></div>
+
+    <div class="success">
+        <p>Для оплаты заказа нажмите кнопку "Оплатить"<br> и Вы будете перенаправлены <br>на защищённую страницу
+            компании Net Pay.</p>
+
+        <form id="paymentParams" action="https://my.net2pay.ru/billingService/paypage/" method="POST">
+            <input type="hidden" id="data" name="data" value=""/>
+            <input type="hidden" id="auth" name="auth" value=""/>
+            <input type="hidden" id="expire" name="expire" value=""/>
+            <button id="b_s" type="submit" class="back-market">Оплатить</button>
+        </form>
+    </div>
+    <div class="failed" style="display:none;">
+        <p>Некорректные параметры запроса!</p>
+        <br>
+    </div>
+
+    <p class="bottom-text">В случае возникновения вопросов, Вы можете обратиться в службу поддержки<br> по телефону +7
+        800 200 63 62 или по электронной почте support@net2pay.ru</p>
+    <div class="cardlogos">
+        <img src="assets/cardlogo-visa.svg" width="100" height="70">
+        <img src="assets/cardlogo-miraccept.svg" class="mirl">
+        <img src="assets/cardlogo-mc.svg" width="100" height="70">
+    </div>
+</div>
+<footer></footer>
+</body>
+</html>

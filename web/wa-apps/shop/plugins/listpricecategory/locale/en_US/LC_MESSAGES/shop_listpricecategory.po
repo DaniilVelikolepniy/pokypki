@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/listpricecategory\n"
+"POT-Creation-Date: 2018-10-05 12:05+0300\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/listpricecategory\n"
+"Language-Team: shop/plugins/listpricecategory\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: en_US\n"
+"X-Generator: Poedit 2.0.7\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:7
+msgid "Установить зачеркнутую цену всем товарам в категории"
+msgstr "Set \"Compare at price\" to all products in this category"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:7
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:136
+msgid "показать панель управления зачеркнутыми ценами"
+msgstr "show &quot;Compare at price&quot; control panel"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:18
+msgid "Обнулить все <s>зачеркнутые цены</s>"
+msgstr "Reset all <s>Compare at price</s>"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:22
+msgid "Установить <s>зачеркнутую цену</s> как если бы была применена скидка"
+msgstr "Set <s>Compare at price</s> as if a discount had been applied"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:29
+msgid "Установить фиксированную <s>зачеркнутую цену</s>"
+msgstr "Set a fixed <s>Compare at price</s>"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:39
+msgid "Установить <span class=\"danger\">текущую цену</span> в <s>зачеркнутую цену</s> , а <span class=\"danger\">текущую</span> уменьшить на"
+msgstr "Set <span class=\"danger\">the current price</span> in <s>Compare at price</s> and reduce <span class=\"danger\">the current</span>"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:51
+msgid "Установить <s>зачеркнутую цену</s> в <span class=\"danger\">текущую цену</span> , а <s>зачеркнутую</s> обнулить"
+msgstr "Set <s>Compare at price</s> in <span class=\"danger\">the current price</span> and reset <s>Compare at price</s>"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:68
+msgid "Установить зачеркнутую цену"
+msgstr "Set Compare at price"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:136
+msgid "скрыть панель управления зачеркнутыми ценами"
+msgstr "hide &quot;Compare at price&quot; control panel"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:5
+msgid "До скольки знаков округлять рассчитанную от процента скидки"
+msgstr "Up to how many marks round the calculated percentage discounts"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:6
+msgid "При расчете зачеркнутой цены от процента скидки, результат будет округлен (Округление к ближайшему целому)"
+msgstr "When calculating a \"Compare at price\" from discount percentage, the result will be rounded (round to nearest integer)"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:12
+msgid "Максимальное количество товаров в категории (По умолчанию 50)"
+msgstr "The maximum number of products in the category (default 50)"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:13
+msgid "Если в Вашем магазине в каждой категории десятки тысяч товаров, установите в эту настройку соответсвующую цифру, соответствующую максимальному количеству товара в категории."
+msgstr "If your shop in each category of tens of thousands of products, set this setting appropriate numeral corresponding to the maximum number of goods in the category."
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/plugin.php:4
+msgid "Установка зачеркнутых цен всей категории"
+msgstr "Installation of the \"Compare at price\" of the whole category"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/plugin.php:5
+msgid "Установка зачеркнутых цен категории в процентах"
+msgstr "Set the \"Compare at price\" in percent of the whole category for sales and promotions"
+
+#: /wa-apps/shop/plugins/listpricecategory/templates/CategoryListPriceSetDialog.html:67
+msgid "Откорректировать цены"
+msgstr "Correct prices"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:23
+msgid "Отображать пункт коректировка цены (в случае ошибок пересчета)"
+msgstr "Display item price adjustment (in case of calculation errors)"
+
+#: /wa-apps/shop/plugins/listpricecategory/lib/config/settings.php:23
+msgid "Если в процессе выставления зачеркнутых цен произошли ошибки - этот пункт позволит откорректировать их"
+msgstr "If there were errors in the process of setting \"Compare at price\" - this item will allow you to adjust them"

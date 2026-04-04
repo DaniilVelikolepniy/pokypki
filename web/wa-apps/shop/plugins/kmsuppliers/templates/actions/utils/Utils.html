@@ -1,0 +1,91 @@
+<div class="block double-padded bordered-bottom">
+    <h1>Вспомогательные фуцнкции</h1>
+</div>
+<div class="block double-padded">
+    <div class="block fields" data-kmsupplier-actions="wrapper" style="position: relative;">
+
+        <div class="field-group">
+            <div class="field">
+                <div class="name">
+                    Поставщик
+                </div>
+                <div class="value">
+                    <select name="supplier" data-kmsupplier-supplier>
+                        {foreach $suppliers as $supplier}
+                            <option value="{$supplier.id}">{$supplier.name|escape}</option>
+                        {/foreach}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <div class="field">
+                <div class="value">
+                    <a href="#" class="inline-link" data-kmsupplier-action="addPostAndPreFix">
+                        <b>Проверить все артикулы на наличие постфикса и префикса и добавить при отсутсвие</b>
+                    </a>
+                    <div class="hint">
+                        Для всех артикулов, у которых не будет найдено префикса или постфикса из текущих настройке поставщика - они будут добавлены. <b>Внимание! Если у вас уже был префикс/постфикс, но в настройках вы их изменили, то старые не удалятся, а новые добавятся к старым.</b>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="value">
+                    <a href="#" class="inline-link" data-kmsupplier-action="deletePostAndPreFix">
+                        <b>Удалить у всех артикулов постфикс и префикс при наличие</b>
+                    </a>
+                    <div class="hint">
+                        Для всех артикулов, у которых будет найден префикс или постфикс из текущих настройке поставщика - они будут удалены.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <div class="field">
+                <div class="value errormsg" data-kmsupplier-status="error"></div>
+                <div class="value" data-kmsupplier-status="ok"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="clear"></div>
+<script>
+    'use strict';
+    (function () {
+        $('[data-kmsupplier-action]').on('click', function (e) {
+            e.preventDefault();
+
+            if (!confirm('Применить?')) {
+                return false;
+            }
+
+            var $this = $(this),
+                action = $this.data('kmsupplier-action'),
+                supplier_id = $('[data-kmsupplier-supplier]').val(),
+                $loading = $.wa.shopKmSuppliers.showLoading($('[data-kmsupplier-actions="wrapper"]'), true);
+
+            try {
+                $('[data-kmsupplier-status]').html('');
+
+                $.post('?plugin=kmsuppliers&module=utils&action=' + action, {
+                    id: supplier_id
+                }, function (r) {
+                    $loading.remove();
+
+                    if (r.status === 'ok') {
+                        $('[data-kmsupplier-status="ok"]').html('<i class="icon16 yes"></i> ok');
+                    } else {
+                        $('[data-kmsupplier-status="error"]').html(e.error.join('<br>'));
+                    }
+                }, 'json')
+
+            } catch (e) {
+                $loading.remove();
+                $('[data-kmsupplier-status="error"]').html(e.toString());
+            }
+        })
+    }())
+</script>

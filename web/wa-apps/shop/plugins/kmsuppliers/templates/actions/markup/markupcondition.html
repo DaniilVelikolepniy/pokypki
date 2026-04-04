@@ -1,0 +1,16 @@
+{if !empty($m.condition.enable)}
+
+    {if !empty($m.condition.param) && !empty($m.condition.operation) && !empty($m.condition.value)}
+"{shopKmsuppliersPluginHelper::getMarkupConditionParams($m.condition.param)}" {shopKmsuppliersPluginHelper::getMarkupConditionOperations($m.condition.operation)} {$m.condition.value|wa_format|escape}
+        {if !empty($m.condition.operation2) && !empty($m.condition.value2)}
+<br><b>И</b> "{shopKmsuppliersPluginHelper::getMarkupConditionParams($m.condition.param)}" {shopKmsuppliersPluginHelper::getMarkupConditionOperations($m.condition.operation2)} {$m.condition.value2|wa_format|escape}
+        {/if}
+    {/if}
+
+    {if !empty($m.condition.supplier)}
+{if !empty($m.condition.param) && !empty($m.condition.operation) && !empty($m.condition.value)}<br><b>И</b> {/if}"Поставщик" = {$suppliers[$m.condition.supplier].name}
+    {/if}
+
+{else}
+все артикулы
+{/if}

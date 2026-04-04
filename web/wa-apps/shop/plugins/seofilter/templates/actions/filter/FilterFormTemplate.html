@@ -1,0 +1,79 @@
+<link type="text/css" rel="stylesheet" href="{$wa_url}wa-content/js/redactor/redactor.css" />
+<script type="text/javascript" src="{$wa_url}wa-content/js/redactor/redactor.min.js"></script>
+<script type="text/javascript" src="{$wa_url}wa-content/js/redactor/ru.js"></script>
+<link rel="stylesheet" href="{$wa_static_url}wa-content/js/codemirror/lib/codemirror.css?v={$wa_plugin_version}"/>
+<script src="{$wa_static_url}wa-content/js/codemirror/lib/codemirror.js?v={$wa_plugin_version}"></script>
+<script src="{$wa_static_url}wa-content/js/codemirror/mode/xml/xml.js?v={$wa_plugin_version}"></script>
+<script src="{$wa_static_url}wa-content/js/codemirror/mode/css/css.js?v={$wa_plugin_version}"></script>
+<script src="{$wa_static_url}wa-content/js/codemirror/mode/javascript/javascript.js?v={$wa_plugin_version}"></script>
+<script src="{$wa_static_url}wa-content/js/codemirror/mode/htmlmixed/htmlmixed.js?v={$wa_plugin_version}"></script>
+<script src="{$wa_static_url}wa-content/js/codemirror/mode/smarty/smarty.js?v={$wa_plugin_version}"></script>
+<script type="text/javascript" src="{$plugin_url}js/smartymixed.js"></script>
+
+<script>
+	window.seofilter = { };
+
+	window.seofilter.left_sidebar = {json_encode($left_sidebar)};
+
+	window.seofilter.seo_filter = {json_encode($filter)};
+
+	window.seofilter.all_categories = {json_encode($all_categories)};
+	window.seofilter.category_names = {json_encode($category_names)};
+	window.seofilter.all_storefronts = {json_encode($all_storefronts)};
+	window.seofilter.storefront_categories = {json_encode($storefront_categories)};
+
+	window.seofilter.feature_values = {json_encode($filter_feature_values)};
+	window.seofilter.units = {json_encode($units)};
+	window.seofilter.features_without_values = {json_encode($features_without_values)};
+
+	window.seofilter.save_action = {json_encode($save_action)};
+	window.seofilter.storefront_fields = {json_encode($storefront_fields)};
+
+	window.seofilter.personal_rules = {json_encode($filter_personal_rules)};
+	window.seofilter.use_mode_options = {json_encode($use_mode_options)};
+	window.seofilter.additional_description_is_enabled = {json_encode($additional_description_is_enabled)};
+
+	window.seofilter.custom_template_meta = {json_encode($custom_template_meta)};
+
+	window.seofilter.filter_fields = {json_encode($filter_fields)};
+	window.seofilter.filter_fields_values = {json_encode($filter_fields_values)};
+
+	window.seofilter.linkcanonical_is_enabled = {json_encode($linkcanonical_is_enabled)};
+	window.seofilter.filter_personal_canonicals = {json_encode($filter_personal_canonicals)};
+
+	window.seofilter.cron_is_installed = {json_encode($cron_is_installed)};
+
+	window.seofilter.csrf = {json_encode($wa->cookie('_csrf'))};
+
+    window.seofilter.ui_version = {$wa->whichUI()|json_encode};
+
+	window.assetsPath = {shopSeofilterProductfiltersHelper::getStaticUrl('assets/')|json_encode};
+</script>
+<link rel="stylesheet" href="{shopSeofilterHelper::getStaticUrl('assets/filter_form.css')}?v={$wa_plugin_version}"/>
+<script type="text/javascript" src="{shopSeofilterHelper::getStaticUrl('assets/filter_form.js')}?v={$wa_plugin_version}"></script>
+{if ($wa->whichUI() == '2.0')}
+	<div class="not-blank">
+		<div class="flexbox space-12 wrap-mobile">
+			<div id="seofilter_left_sidebar" class="sidebar width-15rem"></div>
+			<div id="s-content" class="content flexbox">
+				<div id="mass_actions_sidebar" class="sidebar blank width-auto right"></div>
+				<div class="seofilter__content content blank custom-p-16 custom-m-16">
+					<h1>{block name='header'}{/block}</h1>
+					<div id="seofilter_filter_edit"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+{else}
+	<div id="seofilter_left_sidebar" class="sidebar left200px"></div>
+
+	<div id="s-content" class="content left200px block double-padded">
+		<div id="mass_actions_sidebar" class="float-right"></div>
+
+		<div class="content">
+			<h1>{block name='header'}{/block}</h1>
+
+			<div id="seofilter_filter_edit"></div>
+		</div>
+	</div>
+{/if}

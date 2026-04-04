@@ -1,0 +1,55 @@
+<p>Более гибкие настройки наценок можно найти на странице <a href="#/markup/sku" title="Управление наценками" class="">Наценок</a>.</p>
+
+<div class="field-group">
+    <div class="field">
+        <div class="name ">Наценки по умолчанию</div>
+        <div class="value"></div>
+    </div>
+
+    <div class="field">
+        <div class="name">Минимальная наценка на артикул, %</div>
+        <div class="value">
+            <input type="text" name="shop_kmsuppliers[min_markup_percent]"
+                   value="{$kmsettings->min_markup_percent|default:0|escape}"/>
+            <p class="hint">
+                По-умолчанию применяется ко всем артикулам, на которые нет собвственной наценки.
+                Может быть переопределена для товара, категории, бренда.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Минимальная наценка на артикул, руб.</div>
+        <div class="value">
+            <input type="text" name="shop_kmsuppliers[min_markup_rub]"
+                   value="{$kmsettings->min_markup_rub|default:0|escape}"/>
+            <p class="hint">
+                Если после вычисления процентной наценки результат будет меньше, чем указано выше - будет
+                применена минимальная наценка на товар в рублях. По-умолчанию применяется ко всем артикулам,
+                на которые нет собственной наценки. Может быть переопределена для товара, категории, бренда.
+            </p>
+        </div>
+    </div>
+
+    <div class="field kmhideonnew">
+        <div class="name">Порядок применения правил наценки</div>
+        <div class="value">
+            <ol id="kmsuppliers-markup-sort" class="kmsuppliers-markup-sort">
+                <li>Наценка на артикул</li>
+                {foreach $kmsettings->markup_sort|default:array('category','set','brand', 'all') as $v}
+                    <li class="sortable"><i
+                                class="icon16 sort"></i> Наценка на {if $v == 'category'}категорию{elseif $v == 'set'}список{elseif $v == 'brand'}бренд{else}все артикулы{/if}
+                        <input type="hidden" name="shop_kmsuppliers[markup_sort][]" value="{$v}"/></li>
+                {/foreach}
+                <li>Наценка на тип</li>
+                <li>Наценка на все артикулы</li>
+                <li>Наценка из настроек поставщика</li>
+                <li>Наценка по умолчанию (из настроек импорта)</li>
+            </ol>
+            <p class="hint">
+                Если на какой-то конкретный товар выставлена своя наценка, то будет применяться только она.
+                Причем если на товар было выставлено несколько наценок, то будет применена только последняя.
+            </p>
+        </div>
+    </div>
+</div>

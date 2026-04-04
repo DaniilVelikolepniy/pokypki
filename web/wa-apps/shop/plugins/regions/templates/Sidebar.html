@@ -1,0 +1,76 @@
+{if ($wa->whichUI() == '2.0')}
+	<div class="sidebar flexbox blank width-auto wide-mobile s-scroll-y">
+		<ul class="menu large custom-mt-0">
+			<li class="{if $action == 'create'} selected{/if}">
+				<a class="bold" href="?plugin=regions&action=create">
+					<span class="icon"><i class="fas fa-plus-circle"></i></span>
+					<span>Добавить регион</span>
+				</a>
+			</li>
+			<li class="hr"></li>
+			<li {if $action == 'default'} class="selected"{/if}>
+				<a href="?plugin=regions">
+					<span class="count">{$count_cities}</span>
+					<span class="icon"><i class="fas fa-folder"></i></span>
+					<span>Все регионы</span>
+				</a>
+			</li>
+			<li {if $action == 'robots'} class="selected"{/if}>
+				<a href="?plugin=regions&action=robots">
+					<span class="icon"><i class="fas fa-file-code"></i></span>
+					<span>Генерация robots.txt</span>
+				</a>
+			</li>
+			<li>
+				<a href="?action=importexport#/regions/" target="_blank">
+					<span class="icon"><i class="fas fa-sync"></i></span>
+					<span>Импорт/экспорт</span>
+				</a>
+			</li>
+			{if $settings_are_available}
+				<li>
+					<a href="?action=plugins#/regions/" target="_blank">
+						<span class="icon"><i class="fas fa-cog"></i></span>
+						<span>Настройки плагина</span>
+					</a>
+				</li>
+			{/if}
+		</ul>
+	</div>
+{else}
+	<div class="sidebar left200px">
+		<div class="block">
+			<ul class="menu-v with-icons">
+				<li class="bottom-padded{if $action == 'create'} selected{/if}">
+					<a class="bold" href="?plugin=regions&action=create">
+						<i class="icon16 add"></i>Добавить регион
+					</a>
+				</li>
+				<li {if $action == 'default'} class="selected"{/if}>
+					<a href="?plugin=regions">
+						<span class="count">{$count_cities}</span>
+						<i class="icon16 folders"></i>Все регионы
+					</a>
+				</li>
+				<li>
+					<a href="?plugin=regions&action=robots">
+						<i class="icon16 script"></i>Генерация robots.txt
+					</a>
+				</li>
+				<li>
+					<a href="?action=importexport#/regions/" target="_blank">
+						<i class="icon16 sync"></i>Импорт/экспорт
+					</a>
+				</li>
+				{if $settings_are_available}
+					<li>
+						<a href="?action=plugins#/regions/" target="_blank">
+							<i class="icon16 settings"></i>Настройки плагина
+						</a>
+					</li>
+				{/if}
+			</ul>
+		</div>
+	</div>
+{/if}
+

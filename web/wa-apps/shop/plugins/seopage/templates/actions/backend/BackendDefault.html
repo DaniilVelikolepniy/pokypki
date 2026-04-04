@@ -1,0 +1,120 @@
+<link rel="stylesheet" type="text/css" href="{$plugin_url}css/seopage.css?30"/>
+
+<div class="block double-padded">
+	<h1>
+		{if !empty($rule_id)}
+		<a href="#/seopage/" class="back">← Назад</a> 
+		Страницы с выбранным правилом
+		{else}
+		SEO-страницы
+		{/if}
+	</h1>
+
+	<ul class="tabs" style="margin-top: 20px;">
+		<li class="s-menu-item{if $status == -1 && empty($rule_id)} selected{/if}">
+			<a class="s-menu-item-link" data-tab="que" href="#/seopage/">Все страницы</a>
+		</li>
+		<li class="s-menu-item{if $status == 1 && empty($rule_id)} selected{/if}">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/published/">Опубликованные</a>
+		</li>
+		<li class="s-menu-item{if $status == 0 && empty($rule_id)} selected{/if}">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/drafts/">Черновики</a>
+		</li>
+		<li class="s-menu-item no-tab">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/new/"><i class="icon16 add"></i> Новая страница</a>
+		</li>
+		<li class="s-menu-item no-tab">
+			<a class="s-menu-item-link" data-tab="all" href="#/seopage/collections/">Списки товаров</a>
+		</li>
+	</ul>
+	
+	<div class="tab-content" style="padding-top: 20px;">
+		<div style="{if count($pages)}border-bottom: 1px solid #ddd; {/if}padding-bottom: 20px;">
+			{if count($pages)}
+				{$titles[0] = 'страница'}{$titles[1] = 'страницы'}{$titles[2] = 'страниц'}
+				Всего найдено: <b>{count($pages)} {decl_of_num n=count($pages) t=$titles}</b>
+			{else}
+			{if $status == -1}
+			Начните с <a class="inline-link" href="#/seopage/new/"><b><i>создания новой страницы</i></b></a>.
+			{else}
+			Не найдено ни
+			{if $status == 0}
+			одного черновика.
+			{else}
+			одной опубликованной страницы.
+			{/if}
+			{/if}
+			{/if}
+			{if count($pages)}
+			<a href="#" class="seopage-sort-pages-link inline-link"><i class="icon16 sort"></i> <b><i>Сортировать страницы</i></b></a>
+			{/if}
+		</div>
+		
+		{if count($pages)}
+		<table class="seopage-pages-table s-big-table" width="100%">
+			<thead>
+				<tr class="white">
+					<th class="min-width"></th>
+					<th class="grey" style="padding: 20px 15px 15px;" align="left">Страница</th>
+					<th class="grey" style="padding: 20px 15px 15px;" align="left">Правило показа</th>
+					<th class="grey" style="padding: 20px 15px 15px;" align="left" width="170">Действия</th>
+				</tr>
+			</thead>
+			<tbody>
+			{foreach $pages as $page}
+			<tr id="seopage-page-{$page.id}" class="page{if !($page.status == 1 && isset($page.rule) && !$page.rule_not_found)} hide{/if}" data-id="{$page.id}">
+				<td class="min-width">
+					<div class="s-ibutton-checkbox">
+						<ul class="menu-h">
+							<li><input type="checkbox" class="i-button-mini{if isset($page.rule) && $page.rule_not_found} disabled" disabled="disabled{/if}"{if $page.status == 1 && isset($page.rule) && !$page.rule_not_found} checked{/if}></li>
+						</ul>
+					</div>
+				</td>
+				<td>
+					<h3 style="margin-bottom: 10px;">{$page.backend_name|escape:'html'}</h3>
+					<div style="margin-bottom: 5px;">
+						<i class="icon16 notebook"></i> {$page.name|escape}
+					</div>
+					<span class="hint">/{$page.url|escape:'html'}/</span>
+				</td>
+				<td class="seopage">
+					{ifset($page.rule)}
+					
+					{if isset($page.rule) && !$page.rule_not_found}
+					<div style="margin-top: 15px;">
+						{if !empty($rule_id)}
+						<i style="background-image: url('{$plugin_url}img/seopage.png'); background-size: 16px 16px;" class="icon16"></i> Все страницы с этим же правилом
+						{else}
+						<a class="inline-link" href="#/seopage/rule_id={$page.rule_id}"><i style="background-image: url('{$plugin_url}img/seopage.png'); background-size: 16px 16px;" class="icon16"></i> <b><i>Все страницы с этим же правилом</i></b></a>
+						{/if}
+					</div>
+					<div style="margin-top: 15px;">
+						<a class="inline-link" href="#/products/hash=seopage/{$page.rule_id}"><i class="icon16 search"></i> <b><i>Найти товары по этому правилу</i></b></a>
+					</div>
+					{/if}
+				</td>
+				<td>
+					<div style="margin-top: 15px;">
+						<a class="inline-link" href="#/seopage/edit/{$page.id}"><i class="icon16 edit"></i> <b><i>Редактировать</i></b></a>
+					</div>
+					<div style="margin-top: 15px;">
+						<a class="inline-link" href="{shopSeopagePlugin::getFrontendPreviewUrl($page.url)}" target="_blank"><i class="icon16 new-window"></i> <b><i>Просмотр страницы</i></b></a>
+					</div>
+					<div style="margin-top: 15px;">
+						<a data-id="{$page.id}" class="seopage-page-delete-link inline-link" href="#"><i class="icon16 delete"></i> <b><i>Удалить</i></b></a>
+					</div>
+				</td>
+			</tr>
+			{/foreach}
+			</tbody>
+		</table>
+		{else}
+
+		{/if}
+	</div>
+</div>
+{$title = 'SEO-страницы'|cat:" — ":{$wa->accountName(false)}}
+<script type="text/javascript">
+document.title = '{$title|escape:'javascript'}';
+</script>
+<script type="text/javascript" src="{$plugin_url}js/seopage.backend.pages.js"></script>

@@ -1,0 +1,11 @@
+.timeline > li > a{
+    background: #ff7420;
+}
+
+.timeline ul li:before{
+    border-left: 1px solid #ff7420;
+}
+
+.timeline ul li:after{
+    border-top: 1px solid #ff7420;
+}

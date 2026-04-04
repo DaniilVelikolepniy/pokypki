@@ -1,0 +1,327 @@
+<div class="block double-padded bordered-bottom">
+    <div class="float-right block padded">
+        <ul class="menu-h dropdown">
+            <li>
+                <a href="javascript:void(0)"><i class="icon16 add"></i>Добавить наценку<i class="icon10 darr"></i></a>
+                <ul class="menu-v with-icons">
+                    <li><a href="#" class="inline-link" data-markup-action-add="all"><b><i>На все артикулы</i></b></a>
+                    </li>
+                    <li><a href="#" class="inline-link" data-markup-action-add="sku"><b><i>На артикул</i></b></a></li>
+                    <li><a href="#" class="inline-link" data-markup-action-add="category"><b><i>На категорию</i></b></a>
+                    </li>
+                    <li><a href="#" class="inline-link" data-markup-action-add="set"><b><i>На список</i></b></a></li>
+                    <li><a href="#" class="inline-link" data-markup-action-add="type"><b><i>На тип</i></b></a></li>
+                    <li>{if $brand_feature}
+                            <a href="#" class="inline-link" data-markup-action-add="brand"><b><i>На
+                                        бренд</i></b></a>
+                        {else}<a href="{$wa_app_url}?action=plugins#/kmsuppliers/" class="inline-link"><b><i>Выбрать
+                                        характеристику "Бренд" в настройках</i></b></a>{/if}
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <h1>Управление наценками</h1>
+    <div class="hint">
+        В данном разделе вы можете добавлять и редактировать правила наценки на закупочную цену. Наценки по умолчанию можно изменить в <a href="{$wa_app_url}?action=plugins#/kmsuppliers/">Настройках плагина</a>
+    </div>
+</div>
+<div class="block double-padded" data-markup="markups">
+    <ul class="tabs" data-markup="markup-types">
+        <li class="{if $markup_type == 'all'}selected{/if}"><a href="#/markup/all" data-markup-type="all">На все
+                артикулы {if isset($types['all'])}({$types['all'].count}){/if}</a></li>
+        <li class="{if $markup_type == 'sku'}selected{/if}"><a href="#/markup/sku" data-markup-type="sku">На артикул {if
+                isset($types['sku'])}({$types['sku'].count}){/if}</a></li>
+        <li class="{if $markup_type == 'category'}selected{/if}"><a href="#/markup/category"
+                                                                    data-markup-type="category">На категорию {if
+                isset($types['category'])}({$types['category'].count}){/if}</a></li>
+        <li class="{if $markup_type == 'set'}selected{/if}"><a href="#/markup/set" data-markup-type="set">На список {if
+                isset($types['set'])}({$types['set'].count}){/if}</a></li>
+        <li class="{if $markup_type == 'type'}selected{/if}"><a href="#/markup/type" data-markup-type="type">На тип {if
+                isset($types['type'])}({$types['type'].count}){/if}</a></li>
+        {if $brand_feature}
+            <li class="{if $markup_type == 'brand'}selected{/if}"><a href="#/markup/brand"
+                                                                     data-markup-type="brand">На бренд
+                    {if isset($types['brand'])}({$types['brand'].count}){/if}</a></li>
+        {/if}
+    </ul>
+    <div class="tab-content" data-kmsupplier="skus-content">
+        <table class="zebra double-padded">
+            <thead>
+            <tr class="header small">
+                <th>id</th>
+                <th>Название</th>
+                <th style="width: 90px;">Используется</th>
+                <th style="width: 200px;">Условие отбора</th>
+                <th>Наценка</th>
+                <th style="width: 90px;">Дата редактирования</th>
+                <th style="min-width: 50px;"></th>
+            </tr>
+            </thead>
+            <tbody>
+            {foreach $markups as $markup}
+                <tr data-markup-id="{$markup.id}" {if empty($markup.enabled)}class="gray"{/if} data-markup-status="{if $markup.enabled}1{else}0{/if}">
+                    <td class="small">{$markup.id}</td>
+                    <td>{$markup.name|default:''|escape}</td>
+                    <td>{$markup.total|default:0}</td>
+                    <td class="small">
+                        {include './markupcondition.html' inline m=$markup}
+                    </td>
+                    <td class="small">
+                        {include './markupinfo.html' inline m=$markup}
+                    </td>
+                    <td class="small">{$markup.modification_datetime|wa_datetime:humandatetime}</td>
+                    <td>
+                        <a href="#" data-markup-action="status" class="inline" title="{if $markup.enabled}Выключить{else}Включить{/if}"><i class="icon16 {if $markup.enabled}yes{else}no{/if}"></i></a>
+                        <a href="#" data-markup-action="edit" class="inline" title="Редактировать"><i class="icon16 edit"></i></a>
+                        <a href="#" data-markup-action="copy" class="inline" title="Копировать"><i class="icon16 stack"></i></a>
+                        <a href="#" data-markup-action="delete" class="inline" title="Удалить"><i class="icon16 delete"></i></a>
+                    </td>
+                </tr>
+            {/foreach}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="clear"></div>
+<script>
+    'use strict';
+    (function () {
+        var onLoad = function () {
+            var $d = $(this),
+                $product_wrapper = $d.find('[data-kmsupplier="product-search-result"]'),
+                $search = $d.find('[data-kmsupplier-action="product-search"]');
+
+            $d.on('keyup', '[data-kmsuppliers-markup-action="filter"]', function (e) {
+                var $this = $(this),
+                    $items = $this.closest('.value').find('[data-kmsuppliers-markup-filter="target"] li'),
+                    text = $this.val();
+
+                if (text) {
+                    $items.hide().filter(function () {
+                        var reg = new RegExp(text, "i");
+                        return reg.test($(this).text());
+                    }).show();
+                } else {
+                    $items.show();
+                }
+            });
+
+            $search.autocomplete({
+                source: '?action=autocomplete',
+                minLength: 3,
+                delay: 300,
+                select: function (event, ui) {
+                    var $loading = $.wa.shopKmSuppliers.showLoading($product_wrapper, true);
+                    $.post('?plugin=kmsuppliers&module=sku&action=select', {
+                        id: ui.item.id
+                    }, function (r) {
+                        $loading.remove();
+                        if (r.status === 'ok') {
+                            var $skus = '<ul class="articles">';
+                            $product_wrapper.html($('<a href="{$wa_app_url}?action=products#/product/' + r.data.product_id + '/" target="_blank">Товар: ' + r.data.product + '</a><br><div>Выберите артикулы:</div>'));
+                            $.each(r.data.skus, function (i, el) {
+                                var sku_name = (el.name ? el.name + ' (' + el.sku + ')' : el.sku) || r.data.product,
+                                    selected = r.data.count == 1 ? ' checked="checked"' : "";
+                                $skus += '<li><label><input type="checkbox" name="rel_id[]" value="' + el.id + '"' + selected + '> ' + sku_name + '</label></li>';
+                            });
+                            $skus += '</ul>';
+                            if (r.data.count > 4) {
+                                $skus += '<label style="margin-left: 10px;font-size: 12px;"><input type="checkbox" data-markup-action="select-all"> Выбрать все</label>';
+                            }
+                            $product_wrapper.append($($skus));
+                        }
+                    }, 'json');
+                    return false;
+                },
+                close: function (event, ui) {
+                }
+            });
+
+            $d.on('change', '#markuprules input:radio', function (e) {
+                var $this = $(this),
+                    $wrapper = $this.closest('#markuprules'),
+                    $value = $wrapper.find('input[type="text"]');
+
+                if ($this.val() == 'percent_markup') {
+                    $('#minmaxmarkup').show();
+                } else {
+                    $('#minmaxmarkup').hide();
+                }
+                $value.val($value.data($this.val()));
+            });
+
+            $d.on('blur', '#markuprules input[type="text"]', function () {
+                var $this = $(this);
+
+                $this.data($this.closest('#markuprules').find('input:radio:checked').val(), $this.val());
+            });
+
+            $d.on('change', '#markupround input:radio', function () {
+                if ($(this).val() == 0) {
+                    $('#roundto').hide();
+                } else {
+                    $('#roundto').show();
+                }
+            });
+
+            $d.on('change', '[data-markup="articles-list"] [data-markup-action="select-all"]', function () {
+                $(this).closest('[data-markup="articles-list"]').find('.articles input:checkbox:visible').prop('checked', $(this).prop('checked'))
+            });
+            $d.on('change', '[data-markup="articles-list"] .articles input:checkbox', function () {
+                var $inputs = $(this).closest('[data-markup="articles-list"]').find('.articles input:checkbox'),
+                    all = true;
+                for (var i = 0; i < $inputs.length - 1; i++) {
+                    if ($inputs[i].checked !== true) {
+                        all = false;
+                        break;
+                    }
+                }
+                $(this).closest('[data-markup="articles-list"]').find('[data-markup-action="select-all"]').prop('checked', all);
+            });
+
+            $d.on('change', '#condition', function () {
+                $d.find('[data-markup="condition"]').slideToggle();
+            });
+
+            $d.on('change', '#condition_param', function () {
+                if ($(this).val() === '') {
+                    $d.find('[data-markup="condition_input"]').val('').hide().prop('disabled', true);
+                } else {
+                    $d.find('[data-markup="condition_input"]').show().prop('disabled', false);
+                }
+            });
+        };
+        var onClose = function () {
+            $('#markup-add-dialog').remove();
+        };
+        var onSubmit = function (dialog) {
+            var $form = $(this),
+                $loading_icon = $.wa.shopKmSuppliers.showLoading($form);
+
+            $.post("?plugin=kmsuppliers&module=markup&action=save", $form.serialize(), "json")
+                .done(function (r) {
+                    if (r.status == 'ok') {
+                        dialog.trigger('close');
+                        var type = dialog.find('input[name="type"]').val();
+                        $.wa.shopKmSuppliers.dispatch('#/markup/' + type, true);
+                    }
+                    $loading_icon.remove();
+                })
+                .fail(function (r) {
+                    console.log(r);
+                });
+        };
+
+        $('a[data-markup-action-add]').on('click', function (e) {
+            e.preventDefault();
+            var $this = $(this),
+                type = $this.data('markup-action-add');
+            $('<div id="markup-add-dialog">').waDialog({
+                url: '?plugin=kmsuppliers&module=markup&action=dialog&type=' + type,
+                height: 450,
+                width: 450,
+                disableButtonsOnSubmit: true,
+                onLoad: function () {
+                    onLoad.call(this);
+                },
+                onSubmit: function (dialog) {
+                    onSubmit.call(this, dialog);
+                    return false;
+                },
+                onClose: function () {
+                    onClose.call(this)
+                }
+            });
+        });
+
+        $('a[data-markup-action]').on('click', function (e) {
+            e.preventDefault();
+            var $this = $(this),
+                action = $this.data('markup-action'),
+                $wrapper = $this.closest('[data-markup-id]'),
+                markup_id = $wrapper.data('markup-id'),
+                $i = $(this).find('i'),
+                i_class = $i.attr('class');
+
+            $i.removeClass().addClass('icon16 loading');
+            if (action == 'edit') {
+                $('<div id="markup-add-dialog">').waDialog({
+                    url: '?plugin=kmsuppliers&module=markup&action=dialog&markup_id=' + markup_id + '&type={$markup_type}',
+                    height: 450,
+                    width: 700,
+                    disableButtonsOnSubmit: true,
+                    onLoad: function () {
+                        $i.removeClass().addClass(i_class);
+                        onLoad.call(this);
+                    },
+                    onSubmit: function (dialog) {
+                        $i.removeClass().addClass(i_class);
+                        onSubmit.call(this, dialog);
+                        return false;
+                    },
+                    onClose: function () {
+                        $i.removeClass().addClass(i_class);
+                        onClose.call(this)
+                    }
+                });
+            } else if (action == 'delete') {
+                if (confirm("Вы уверены? Это необратимое действие!")) {
+                    $.post(
+                        '?plugin=kmsuppliers&module=markup&action=delete',
+                        {
+                            markup_id: markup_id
+                        },
+                        function (r) {
+                            $i.removeClass().addClass(i_class);
+                            if (r.status === 'ok') {
+                                $.wa.shopKmSuppliers.redispatch();
+                            } else {
+                                alert(r.errors);
+                            }
+                        },
+                        'json'
+                    );
+                }
+            } else if (action == 'copy') {
+                $.post(
+                    '?plugin=kmsuppliers&module=markup&action=copy',
+                    {
+                        markup_id: markup_id
+                    },
+                    function (r) {
+                        $i.removeClass().addClass(i_class);
+                        if (r.status === 'ok') {
+                            $.wa.shopKmSuppliers.redispatch();
+                        } else {
+                            alert(r.errors);
+                        }
+                    },
+                    'json'
+                );
+            } else if (action == 'status') {
+                var status = $wrapper.data('markup-status');
+                $.post(
+                    '?plugin=kmsuppliers&module=markup&action=status',
+                    {
+                        markup_id: markup_id,
+                        status: status == 1 ? 0 : 1
+                    },
+                    function (r) {
+                        if (r.status === 'ok') {
+                            $wrapper.data('markup-status', r.data.status);
+                            $i
+                                .removeClass()
+                                .addClass('icon16 ' + (r.data.status ? 'yes' : 'no'));
+
+                            $wrapper.toggleClass('gray');
+                        } else {
+                            alert(r.errors);
+                        }
+                    },
+                    'json'
+                );
+            }
+        });
+    }())
+</script>

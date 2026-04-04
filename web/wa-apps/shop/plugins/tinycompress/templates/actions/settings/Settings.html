@@ -1,0 +1,125 @@
+{*
+* @author Gaponov Igor <gapon2401@gmail.com>
+    *}
+
+    <link rel="stylesheet" href="{$plugin_url}css/tinycompress.css" />
+    <script type="text/javascript" src="{$plugin_url}js/tinycompress.js"></script>
+
+    <h1>[`Compress JPG and PNG`] <span style='font-size: 14px'>(<a href='https://api.tinify.com/' target='_blank'>TinyPNG API</a>)</span></h1>
+    <div class="info-text">
+        <p>[`The first 500 compressions each month are <b>free</b>!`]</p>
+        <p>[`You only pay for what you use. You will <b>only be billed</b> if you compress more than 500 images.`]</p>
+        <p><i class="icon16 exclamation"></i> [`Be careful, number of thumbnails depends on your theme design. It can be about 7-12 thumbnails just for one product.`]</p>
+    </div>
+    <form action="" id="tinycompress-form">
+        <div class="fields form">
+            {$wa->csrf()}
+            <div class="field">
+                <div class="name">[`TinyPNG API key`]:</div>
+                <div class="value">
+                    <input type="text" class="large long block" name="api_key" value="{if !empty($settings.api_key)}{$settings.api_key|escape}{/if}" />
+                    <div class="small">{sprintf(_wp('Visit <a href="%s" target="_blank">%s</a> to get API key or upgrade your account'), "https://tinypng.com/developers", _wp("TinyPNG Developer page"))}</div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="name">[`Protect compressed images from multi-compression`]:</div>
+                <div class="value">
+                    <input name="protect" type='checkbox' value="1" id="protect-compressed-images"{if !isset($settings.protect) || (isset($settings.protect) && $settings.protect)} checked{/if}>
+                    <div class="small">[`Image will not be compressed more than 1 time`]</div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="name">[`Enable progress logging`]:</div>
+                <div class="value">
+                    <input name="logging" type='checkbox' value="1" id="tinycompress-logging"{if !isset($settings.logging) || (isset($settings.logging) && $settings.logging)} checked{/if}>
+                </div>
+            </div>
+            <div class="field">
+                <div class="name">[`Connection status`]:</div>
+                <div class="value status-value">
+                    <i class='icon16 loading'></i> [`Connecting... Please, wait.`]
+                </div>
+            </div>
+            <div class="field"><em class="errormsg"></em></div>
+            <div class="field"><input type="submit" class="button green" value="[`Save`]" /></div>
+        </div>
+    </form>
+
+    <div class="dialog large" id="s-compress-images-dialog">
+        <div class="dialog-background"></div>
+        <form method="post" action="?plugin=tinycompress&action=compress">
+        <div class="dialog-window">
+            <div class="dialog-content">
+                <div class="dialog-content-indent">
+                    <h1>[`Compress all images`]</h1>
+
+                    <div id="s-scanning-progressbar" style=" margin-top: 20px;">
+                        <p class="is-scanning">[`Scanning is running, please wait. Trying to count number of image thumbs.`] <i class="icon16 loading"></i></p>
+                        <div class="progressbar blue float-left" style="width: 70%;">
+                            <div class="progressbar-outer">
+                                <div class="progressbar-inner" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <img style="float:left; margin-top:8px;" src="{$wa_url}wa-content/img/loading32.gif" />
+                        <div class="clear"></div>
+                        <span class="progressbar-description">0.000%</span>
+                        <em class="hint">[`Please don't close your browser window until scanning is over.`]</em>
+                        <br clear="left" />
+                        <em class="errormsg"></em>
+                    </div>
+                    <div id="s-scanning-report" class="info-text" style="display: none; margin-top: 20px;"></div>
+
+                    <div id="s-compress-progressbar" style="display:none; margin-top: 20px;">
+                        <div class="progressbar blue float-left" style="display: none; width: 70%;">
+                            <div class="progressbar-outer">
+                                <div class="progressbar-inner" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <img style="float:left; margin-top:8px;" src="{$wa_url}wa-content/img/loading32.gif" />
+                        <div class="clear"></div>
+                        <span class="progressbar-description">0.000%</span>
+                        <em class="hint">[`Please don't close your browser window until compression is over.`]</em>
+                        <br clear="left" />
+                        <em class="errormsg" style="display: none;">
+                            <span></span>
+                            <a class="cancel" href="javascript:void(0);" onclick="$('#s-compress-images-dialog').trigger('close')">[`close`]</a>
+                        </em>
+                    </div>
+                    <div id="s-compress-report" style="display: none; margin-top: 20px;">
+                        <table class="zebra">
+                            <thead>
+                                <tr>
+                                    <th>[`Filename`]</th>
+                                    <th>[`Size`], [`Kb`]</th>
+                                    <th>[`Optimized`], [`Kb`]</th>
+                                    <th>[`Economy`], %</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+            <div class="dialog-buttons">
+                <div class="dialog-buttons-gradient">
+                    {$wa->csrf()}
+                    <input class="button green" disabled type="submit" value="[`Start compressing`]">
+                    [`or`] <a class="cancel" href="javascript:void(0);">[`cancel`]</a>
+                </div>
+            </div>
+        </div>
+        </form>
+    </div>
+
+    <script type="text/javascript">
+        $(function() {
+            $.tinycompress.init();
+            $.wa.locale = $.extend(true, $.wa.locale, {
+                "Number of product images": "[`Number of product images`]",
+                "Skip scanning": "[`Skip scanning`]",
+                "Server error": "[`Server error`]",
+                "Number of image thumbs (need to compress)": "[`Number of image thumbs (need to compress)`]"
+            });
+        });
+    </script>

@@ -1,0 +1,29 @@
+<style>
+.b-post-credentials a.underline {
+    display: none;
+}
+</style>
+<script>
+$(function () {
+    cleanLinks();
+    setInterval(cleanLinks, 500);
+
+    function cleanLinks() {
+        $('.b-post-credentials').each(function () {
+            let $links = $(this).find('a.underline');
+            let $minLink = null;
+
+            $links.each(function () {
+                let $link = $(this);
+
+                if ($minLink === null || $link.prop('href').length < $minLink.prop('href').length) {
+                    $minLink = $link;
+                }
+            });
+
+            $links.not($minLink).remove();
+            $minLink.show();
+        });
+    }
+})
+</script>

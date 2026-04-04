@@ -1,0 +1,133 @@
+<?php
+
+return array(
+    'test_mode' => array(
+        'value' => true,
+        'title' => 'Тестовый режим',
+        'description' => 'Выберите, для работы в тестовом режиме.',
+        'control_type' => waHtmlControl::CHECKBOX,
+    ),
+    'auth_sign' => array(
+        'value' => '',
+        'title' => 'Auth Signature',
+        'description' => 'Обязателен в рабочем режиме',
+        'control_type' => waHtmlControl::INPUT,
+    ),
+    'api_key' => array(
+        'value' => '',
+        'title' => 'Api_key',
+        'description' => 'Обязателен в рабочем режиме',
+        'control_type' => waHtmlControl::INPUT,
+    ),
+    'state_for_pay' => array(
+        'value' => array('new', 'processing'),
+        'title' => 'Статусы заказа, при котороых разрешен переход к оплате',
+        'control_type' => waHtmlControl::GROUPBOX,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsState'),
+    ),
+    'sendto' => array(
+        'value' => '',
+        'title' => 'Email(s) для ссылки оплаты',
+        'description' => 'На указанный адрес(а) всегда и безусловно отправляется ссылка для оплаты заказа',
+        'control_type' => waHtmlControl::INPUT,
+    ),
+    'text_instead_button' => array(
+//        'value' => 'После уточнения деталей заказа будет доступна кнопка для онлайн-оплаты',
+        'value' => '',
+        'title' => 'Текст вместо кнопки оплаты',
+        'description' => 'Текст отображается для заказов со статусами, для которых не разрешён переход к оплате.',
+        'control_type' => waHtmlControl::INPUT,
+    ),
+    'action_sale' => array(
+        'value' => 'pay',
+        'title' => 'Действие при оплате заказа',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsActions'),
+    ),
+    'action_cancel' => array(
+        'value' => 'refund',
+        'title' => 'Действие при полном возврате оплаченной суммы',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsActions'),
+    ),
+    'action_refund' => array(
+        'value' => 'refund',
+        'title' => 'Действие при частичном возврате оплаченной суммы',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsActions'),
+    ),
+    'inn' => array(
+        'value' => '',
+        'title' => 'ИНН',
+        'description' => 'Введите ИНН Вашего юр. лица. (только при интеграции с онлайн-кассой)',
+        'control_type' => waHtmlControl::INPUT,
+    ),
+    'payment_method' => array(
+        'value' => 'full_payment',
+        'title' => 'Товар: Признак способа расчёта',
+        'description' => 'Признак способа расчёта (только при интеграции с онлайн-кассой)',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsCashRegisterPaymentMethods'),
+    ),
+    'payment_object' => array(
+        'value' => 'commodity',
+        'title' => 'Товар: Тип предмета расчёта',
+        'description' => 'Тип предмета расчёта (только при интеграции с онлайн-кассой)',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsCashRegisterPaymentObjects'),
+    ),
+    'payment_method_shipping' => array(
+        'value' => 'full_payment',
+        'title' => 'Доставка: Признак способа расчёта',
+        'description' => 'Признак способа расчёта (только при интеграции с онлайн-кассой)',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsCashRegisterPaymentMethods'),
+    ),
+    'payment_object_shipping' => array(
+        'value' => 'service',
+        'title' => 'Доставка: Тип предмета расчёта',
+        'description' => 'Тип предмета расчёта (только при интеграции с онлайн-кассой)',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsCashRegisterPaymentObjects'),
+    ),
+    'use_hold' => array(
+        'value' => false,
+        'title' => 'Режим холдирования',
+        'description' => 'Осторожно! Включать после согласования и настройки специалистами Net Pay.',
+        'control_type' => waHtmlControl::CHECKBOX,
+    ),
+    'action_authorize' => array(
+        'value' => 'process',
+        'title' => 'Действие при заморозке суммы',
+        'description' => 'Только для режима Холдирования',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsActions'),
+    ),
+    'tax_product_mode' => array(
+        'value' => false,
+        'title' => '** НДС для товаров',
+        'description' => 'Включите, если необходимо принудительно передавать НДС для товаров.',
+        'control_type' => waHtmlControl::CHECKBOX,
+    ),
+    'tax_product' => array(
+        'value' => 'none',
+        'title' => '** Значение НДС для товаров',
+        'description' => 'Выберите нужное значение НДС',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsTaxShipping'),
+    ),
+    'tax_shipping_mode' => array(
+        'value' => false,
+        'title' => '*** НДС для доставки',
+        'description' => 'Включите, если необходимо принудительно передавать НДС для доставки.',
+        'control_type' => waHtmlControl::CHECKBOX,
+    ),
+    'tax_shipping' => array(
+        'value' => 'none',
+        'title' => '*** Значение НДС для доставки',
+        'description' => 'Выберите нужное значение НДС',
+        'control_type' => waHtmlControl::SELECT,
+        'options_callback' => array('netpayPayment', 'getSettingOptionsTaxShipping'),
+    ),
+
+);

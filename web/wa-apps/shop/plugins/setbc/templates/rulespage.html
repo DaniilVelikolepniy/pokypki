@@ -1,0 +1,78 @@
+<link type="text/css" rel="stylesheet" href="{$wa_url}wa-apps/shop/plugins/setbc/js/vendors/select2/select2.min.css">
+<script type="text/javascript" src="{$wa_url}wa-apps/shop/plugins/setbc/js/vendors/select2/select2.min.js"></script>
+<div class="blank block double-padded s-settings-form">
+    <div id="setbc-main-div" class="block double-padded">
+        <h1 style="margin-bottom: 0.75em;">[`Управление товарами`]</h1>
+        <span class="alert">
+            Переходите на <a href="https://www.webasyst.ru/store/plugin/shop/setbf/" target="_blank">новое поколение плагина!</a> В нем доступна работа с конкретными артикулами, новые действия и условия!<br>
+            При покупке лицензии вам будет предоставлена скидка в размере суммы уплаченной за лицензию на данный плагин.<br>
+            Подробнее об отличиях см. <a href="https://www.webasyst.ru/store/plugin/shop/setbf/prevgeneration
+" target="_blank">на информационной странице</a>
+        </span>
+        <div id="div-setbc-new-rule" class="block" style="display:none;">
+
+        </div>
+        {if count($groups)>10}
+            <div class="block">
+                {include './include.rulespage.main-actions.html'}
+            </div>
+        {/if}
+        <div id="setbc-div-list-rules" class="block">
+            {if !$grules && count($groups)==1}
+                <div class="block double-padded align-center gray">
+                    <strong>[`Пока не создано ни одного правила`]</strong>
+                    <br><br>
+                </div>
+            {elseif $grules}
+                {if $total_rules>10}
+                    <div class="double-padded">
+                        <select id="setbc-fast-edit">
+                            <option></option>
+                            {foreach $grules as $group_id => $rules}
+                            <optgroup label="{$groups[$group_id]['name']|escape}">
+                                {foreach $rules as $rule}
+                                    <option value="{$rule.id}">{$rule.name|escape}</option>
+                                {/foreach}
+                                {/foreach}
+                        </select>
+                    </div>
+                {/if}
+                <div id="setbc-rules" class="block" style="min-height:200px;overflow: auto;">
+                    <ul class="menu-v with-icons ui-sortable setbc-groups-rules">
+                        {foreach $groups as $group}
+                            {include './include.group.li.html'}
+                        {/foreach}
+                    </ul>
+                </div>
+            {else}
+                <div id="setbc-rules" class="block" style="min-height:200px;overflow: auto;">
+                    <ul class="menu-v with-icons ui-sortable setbc-groups-rules">
+                        {foreach $groups as $group}
+                            {include './include.group.li.html'}
+                        {/foreach}
+                    </ul>
+                </div>
+            {/if}
+            <div class="hr"></div>
+            <div class="block">
+                {include './include.rulespage.main-actions.html'}
+                <br><br>
+                <div class="hr"></div>
+                {if $total_rules}
+                    <div>
+                        <div>
+                            <a href="#/setbc/runrule/" rule_id="group" group_id="all"
+                               class="js-action inline-link setbc-rules-runner"><i
+                                        class="icon16 loading setbc-rules-loading-img" style="display:none;"></i>
+                                <i class="icon16 play setbc-rules-i-play"></i>[`Выполнить все правила`]</a>
+                            {include './include.progressbar.html'}
+                        </div>
+                        <br><br>
+                    </div>
+                    <hr>
+                {/if}
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{$wa_app_static_url}plugins/setbc/js/setbc.rulespage.js?v={$version}" type="text/javascript"></script>

@@ -1,0 +1,29 @@
+.delskus.modal-window {display: block;top: 0;left: 0;right: 0;bottom: 0;margin: auto;margin-top: 5%;z-index: 1052;background: #fff;opacity: 1;border: 5px solid #f3f3f3;background: #fff;overflow: auto;box-shadow: 0px 0px 70px #bbb;padding: 0 0 5px;border-radius: 4px;width: auto;min-width: 400px;max-width: 90%;max-height: 60%;}
+.delskus .overlay-background {display: block;position: fixed;z-index: 141;top: 0;left: 0;width: 100%;height: 100%;background-color: #ccc;background-color: rgba(255, 255, 255, 0.8);line-height: normal;}
+.delskus.overlay-background.hidden{display: none;}
+.delskus.modal-window .modal-content{opacity: 1;z-index: 1052;}
+.delskus.modal-window .skus-list{padding: 0 30px 30px 30px;}
+.delskus.modal-window .skus-list table{width: 100%;}
+.delskus.modal-window .skus-list table .header{font-weight: bold;background-color: #f0f0f0;height: 30px;vertical-align: middle;}
+.delskus.modal-window .notice{text-align: center;padding: 10px;}
+.delskus.modal-window .control{text-align: center;padding: 10px;}
+.delskus.modal-window .control input{padding-left: 15px;width: 40%;}
+.delskus.modal-window span.virtual{color: #777;}
+.delskus.modal-window .skus-list .grip{width: 0;height: 0;border-style: solid;border-width: 10px 8px 0 8px;border-color: #616161 transparent transparent transparent;margin-left: -3px;z-index: 1052;}
+.delskus.modal-window .skus-list tr>td.delskus-checkbox{text-align: center;width: 60px!important;}
+.delskus.modal-window .skus-list tr>td{overflow: hidden;text-overflow: ellipsis;white-space: nowrap;border-right: 1px solid #616161;}
+.delskus.modal-window .skus-list tr>td:first-child{border-right: 1px solid #f0f0f0;}
+.delskus.modal-window .skus-list tr>td:last-child{border-right: none;}
+.delskus.modal-window .skus-list tr>td.delskus-sku {text-align: left;width: 20%;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;        }
+.delskus.modal-window .skus-list tr>td.delskus-sku>span{padding-left: 20px;margin-right: 10px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;    }
+.delskus.modal-window .skus-list tr>td.delskus-name {text-align: left;padding-left: 10px;width: 50%;overflow: hidden;text-overflow: ellipsis;}
+.delskus.modal-window .skus-list tr>td.delskus-name>span{padding-left: 10px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+.delskus.modal-window .skus-list tr>td.delskus-price span,
+.delskus.modal-window .skus-list tr>td.delskus-count span{padding-right: 20px;}
+.delskus.modal-window .skus-list tr>td input{margin-top: 3px};
+.delskus.modal-window .ajaxwork{position: absolute;top: 0;left: 0;width: 100%;height: 140%;opacity: 0.8;background-color: white;text-align: center;padding-top: 50%;}
+.delskus.modal-window .warning-window {position: fixed;top: 0;left: 0;height: 100%;opacity: 0.8;color: white;background-color: black;text-align: center;padding: 10% 10px 0 10px;text-align: justify;}
+.delskus.modal-window .warning-window input.delete-last{width: 250px;margin-bottom: 10px;}
+.delskus.modal-window .warning-window input.cancel-wrn{width: 250px;}
+.delskus.modal-window .warning-window p{padding: 0 15% 0 15%;}
+@media (max-width: 768px){.delskus.modal-window{max-height: 80%;} .delskus.modal-window tr>td{height: 30px;}}

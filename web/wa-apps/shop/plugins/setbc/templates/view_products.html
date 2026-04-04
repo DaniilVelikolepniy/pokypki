@@ -1,0 +1,84 @@
+<div id="wadlg_setbc_conditions_res" style="display: block;">
+	<div class="dialog-content" id="rs-dialog">
+		<h4 style="display:inline;">Всего соответствует: <span id="count_collection">{$count_collection}</span></h4>&nbsp;&nbsp;<div class="float-right"><span class="small gray">Цены указаны в основной валюте магазина</span></div>
+		<input id="exclude_set" type="hidden" value="{$exclude_set|escape}">
+		<br><br>
+		<div class="block" style="max-height: 420px;overflow: auto;">
+			<table id='table_result' class="zebra">
+				<tr id="tr_next_part" style="display:none;">
+					<td colspan="3">
+					</td>
+				</tr>
+			</table>
+			<table>
+				<tr>
+					<td align="center" style="width: 425px;">
+						<br><br>
+						<a id="setbc_a_next_part" href="#" offset="0" class="inline-link">Показать еще</a><i id="i_loading" class="icon16 loading" style="display:none;"></i>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="dialog-buttons">
+		<img id="loading" style="float:left; margin-top:8px;display:none;" src="{$wa_url}wa-content/img/loading32.gif">
+		<input type="button" value="Закрыть" class="cancel button blue">
+	</div>
+</div>
+<script>
+$(document).ready(function(){
+	var storage = "{$storage}";
+	{literal}
+	var loadPart = function(offset){
+		$('#a_next_part').hide();
+		$('#i_loading').show();
+		$.post('?plugin=setbc&action=partlistproducts', {'storage': storage, 'offset':offset, 'exclude_set':$('#exclude_set').val()}, function callback(r){
+			if(r.status == 'ok'){
+				$('#setbc_a_next_part').attr('offset', r.data.offset);
+				$('#tr_next_part').before(r.data.html);
+				if(r.data.offset >= r.data.count_prod){
+					$('#setbc_a_next_part').hide();
+				}else{
+					$('#setbc_a_next_part').attr('offset', r.offset);
+				}
+				$('.part_prds').show();
+			}
+		}, 'json');
+		$('#i_loading').hide();
+		$('#setbc_a_next_part').show();
+
+	};
+	loadPart(0);
+
+	$('#table_result').on('click', '.a_prd', function(){
+	    var url = '?action=products#/product/'+$(this).attr('pid')+'/';
+    	window.open(url);
+	});
+
+	$('#table_result').on('click', '.setbc-exclude-rule-product', function(){
+   		var pid = $(this).attr('pid');
+   		var p_tr = $(this).closest('.part_prds'); 
+   		if($(this).attr('all-rules')==1){
+			var rule_id='all';
+	    }else{
+			var rule_id = $('#setbc-edit-rule').find('[name="rule[data][id]"]').val();
+	   	}
+    	$.post('?plugin=setbc&action=excludefromrule',{'rule_id':rule_id,'pid':pid}, function(r){
+			if(r.status == 'ok'){
+		    	$(p_tr).remove();
+			    $('#count_collection').text(+$('#count_collection').text()-1);
+			}else{
+			    $.settings.setbc.setError(r.errors);
+			}
+    	});
+    	return false;
+	});
+
+
+	$('#setbc_a_next_part').click(function(){
+		loadPart($(this).attr('offset'));
+		return false;
+	});
+	{/literal}
+});
+</script>

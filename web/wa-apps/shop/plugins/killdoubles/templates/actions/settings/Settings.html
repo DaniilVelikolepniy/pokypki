@@ -1,0 +1,206 @@
+<h2>Удалить дубли артикулов</h2>
+
+    <form action="?plugin=killdoubles&action=save" method="post" id="plugins-settings-form">
+        <div class="field">
+            <select name="shop_killdoubles[rule]">
+                <option value="0" {if isset($settings.rule) AND $settings.rule == 0} selected="selected"{/if}>У 1 товара должен быть 1 артикул</option>
+                <option value="1" {if isset($settings.rule) AND $settings.rule == 1} selected="selected"{/if}>В 1 товаре должны быть артикулы с разными именами</option>
+                <option value="2" {if isset($settings.rule) AND $settings.rule == 2} selected="selected"{/if}>В 1 товаре должны быть артикулы с разными Артикулами</option>
+                <option value="3" {if isset($settings.rule) AND $settings.rule == 3} selected="selected"{/if}>В 1 товаре должны быть артикулы с разными Артикулами, не пустыми</option>
+                <option value="4" {if isset($settings.rule) AND $settings.rule == 4} selected="selected"{/if}>Во всех товарах должны быть разные артикулы, не пустые</option>
+                <option value="5" {if isset($settings.rule) AND $settings.rule == 5} selected="selected"{/if}>Все товары должны быть с разными наименованиями</option>
+            </select>
+        </div>
+        <br />
+        <div class="field">
+            <input type="submit" class="button green" value="Сохранить">
+            <span id="plugins-settings-form-status" id="change_status" style="display:none">
+                <i style="vertical-align:middle" class="icon16 yes"></i> [`Saved`]
+            </span>
+        </div>
+        <br /><br />
+    </form>
+
+    <table class='zebra'>
+        <tr><th></th><th>id товара</th><th>Наименование товара</th><th>Дубль</th><th>id артикула</th><th>Наименование артикула</th><th>Артикул</th><th>Цена</th></tr>
+    {if isset($settings.rule) AND $settings.rule == 5}
+        {$name = ''}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $name != $arr.name}
+                {$first_name = array()}
+                {$name = $arr.name}
+                {$first_name[] = $arr.name}
+                {$double = ''}
+                {$checked = ''}
+            {else}
+                {if !empty($arr.name) AND in_array($arr.name, $first_name)}
+                    {$double = 'да'}
+                    {$checked = 'checked'}
+                {else}
+                    {$first_name[] = $arr.name}
+                    {$double = ''}
+                    {$checked = ''}
+                {/if}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.id}" {$checked} /></td><td>{$arr.id}</td><td>{$arr.name}</td><td>{$double}</td><td>{$arr.sku_id}</td><td></td><td></td><td>{$arr.price}</td></tr>
+        {/foreach}
+    {/if}    
+    {if isset($settings.rule) AND $settings.rule == 4}
+        {$sku = ''}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $sku != $arr.sku}
+                {$first_name = array()}
+                {$sku = $arr.sku}
+                {$first_name[] = $arr.sku}
+                {$double = ''}
+                {$checked = ''}
+            {else}
+                {if !empty($arr.sku) AND in_array($arr.sku, $first_name)}
+                    {$double = 'да'}
+                    {$checked = 'checked'}
+                {else}
+                    {$first_name[] = $arr.sku}
+                    {$double = ''}
+                    {$checked = ''}
+                {/if}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.sku_id}" {$checked} /></td><td>{$arr.product_id}</td><td>{$arr.name_product}</td><td>{$double}</td><td>{$arr.sku_id}</td><td>{$arr.name_sku}</td><td>{$arr.sku}</td><td>{$arr.primary_price}</td></tr>
+        {/foreach}
+    {/if}
+    {if isset($settings.rule) AND $settings.rule == 3}
+        {$p = 0}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $p != $arr.product_id}
+                {$first_name = array()}
+                {$p = $arr.product_id}
+                {$first_name[] = $arr.sku}
+                {$double = ''}
+                {$checked = ''}
+            {else}
+                {if !empty($arr.sku) AND in_array($arr.sku, $first_name)}
+                    {$double = 'да'}
+                    {$checked = 'checked'}
+                {else}
+                    {$first_name[] = $arr.sku}
+                    {$double = ''}
+                    {$checked = ''}
+                {/if}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.sku_id}" {$checked} /></td><td>{$arr.product_id}</td><td>{$arr.name_product}</td><td>{$double}</td><td>{$arr.sku_id}</td><td>{$arr.name_sku}</td><td>{$arr.sku}</td><td>{$arr.primary_price}</td></tr>
+        {/foreach}
+    {/if}
+    {if isset($settings.rule) AND $settings.rule == 2}
+        {$p = 0}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $p != $arr.product_id}
+                {$first_name = array()}
+                {$p = $arr.product_id}
+                {$first_name[] = $arr.sku}
+                {$double = ''}
+                {$checked = ''}
+            {else}
+                {if in_array($arr.sku, $first_name)}
+                    {$double = 'да'}
+                    {$checked = 'checked'}
+                {else}
+                    {$first_name[] = $arr.sku}
+                    {$double = ''}
+                    {$checked = ''}
+                {/if}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.sku_id}" {$checked} /></td><td>{$arr.product_id}</td><td>{$arr.name_product}</td><td>{$double}</td><td>{$arr.sku_id}</td><td>{$arr.name_sku}</td><td>{$arr.sku}</td><td>{$arr.primary_price}</td></tr>
+        {/foreach}
+    {/if}
+    {if isset($settings.rule) AND $settings.rule == 1}
+        {$p = 0}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $p != $arr.product_id}
+                {$first_name = array()}
+                {$p = $arr.product_id}
+                {$first_name[] = $arr.name_sku}
+                {$checked = ''}
+                {$double = ''}
+            {else}
+                {if in_array($arr.name_sku, $first_name)}
+                    {$double = 'да'}
+                    {$checked = 'checked'}
+                {else}
+                    {$first_name[] = $arr.name_sku}
+                    {$double = ''}
+                    {$checked = ''}
+                {/if}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.sku_id}" {$checked} /></td><td>{$arr.product_id}</td><td>{$arr.name_product}</td><td>{$double}</td><td>{$arr.sku_id}</td><td>{$arr.name_sku}</td><td>{$arr.sku}</td><td>{$arr.primary_price}</td></tr>
+        {/foreach}
+    {/if}
+    {if isset($settings.rule) AND $settings.rule == 0}
+        {$i = 0}
+        {foreach from=$doubles.arr key=key item=arr}
+            {if $i != $arr.product_id}
+                {$i = $arr.product_id}
+                {$double = ''}
+                {$checked = ''}
+            {else}
+                {$double = 'да'}
+                {$checked = 'checked'}
+            {/if}
+            <tr><td><input type="checkbox" name="products[]" value="{$arr.sku_id}" {$checked} /></td><td>{$arr.product_id}</td><td>{$arr.name_product}</td><td>{$double}</td><td>{$arr.sku_id}</td><td>{$arr.name_sku}</td><td>{$arr.sku}</td><td>{$arr.primary_price}</td></tr>
+        {/foreach}
+    {/if}
+    </table>
+    <p><a data-from="{$doubles.from_minus}" href="#" class="next_products"><< Предыдущие товары</a> || <a data-from="{$doubles.from_plus}" href="#" class="next_products">Следующие товары >></a></p>
+    <p>
+        <input class="button delete_sku_selected" data-from="{$doubles.from_cur}" type="button" name="delete" value="Удалить выбранные дубли" />
+        <input class="button delete_sku" type="button" name="delete" value="Удалить все дубли" />
+    </p>
+    <span id="result_sku"></span>
+
+{literal}
+<style>
+a.disabled {
+   pointer-events: none;
+   cursor: default;
+}
+</style>
+<script type="text/javascript">
+$(".delete_sku").click(function(){
+    $.post('?plugin=killdoubles&action=delete', { }, function(response) {               
+        if(response.data.message){
+            $("#result_sku").html('Дубли удалены. Перезагрузка страницы через 3 сек...');
+            window.setTimeout('location.reload()', 3000);
+        }else{
+            $("#result_sku").html('Ошибка! Обратитесь к разработчику плагина.');
+        }
+        
+    }, "json");
+    
+    return false;
+});
+$(".delete_sku_selected").click(function(){
+    var from = $(this).data('from');
+    $.post('?plugin=killdoubles&action=deleteselected', $( "input[name='products[]']:checked" ).serialize(), function(response) {
+        if(response.data.message){
+            $.post('?plugin=killdoubles&module=settings&from='+from, { }, function(response) {               
+                $("#wa-plugins-content").html(response);
+            }, "html");
+        }else{
+            $("#result_sku").html('Ошибка! Обратитесь к разработчику плагина.');
+        }
+        
+    }, "json");
+    
+    return false;
+});
+$(".next_products").click(function(){
+    $(this).addClass('disabled');
+    $.post('?plugin=killdoubles&module=settings&from='+$(this).data('from'), { }, function(response) {               
+        $("#wa-plugins-content").html(response);
+    }, "html");
+    
+    return false;
+});
+$('body').on('click', 'input[type=submit]', function() {
+    window.setTimeout('location.reload()', 2000);
+})
+</script>
+{/literal}

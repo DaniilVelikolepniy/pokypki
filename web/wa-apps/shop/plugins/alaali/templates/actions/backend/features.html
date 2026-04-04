@@ -1,0 +1,70 @@
+{if $alaalipage == 'main'}
+<div class="alaali-info">
+    Картинки для характеристик товаров. Будут применены ко всем товарам.<br>
+    Индивидуальные картинки для особых товаров можно назначить в настройках этого товара.
+</div>
+{/if}
+
+<div class="alaali-page">
+<link type="text/css" href="{$plugin_url}css/alaali.css" rel="stylesheet" />
+<script type='text/javascript' src='{$plugin_url}js/alaali.js'></script>
+<script>
+    var alaali_ajax = {if empty($alaali_ajax)}0{else}1{/if};
+</script>
+{if !empty($features)}
+    <div class='filter'>
+        <input type='text' placeholder="Фильтрация по коду/названию характеристик(более двух знаков)" id='alaali-filter'>
+    </div>
+    {foreach  $features as $feature}
+        <div class="feature" data-code="{$feature.code}" data-id="{$feature.id}" {if $alaalipage == 'product'}data-productid='{$product_id}'{/if}>
+            <div class="feature-visible-trigger{if !empty($show[$feature.code])} show{/if}">{if empty($show[$feature.code])}+{else}-{/if}</div>
+            <div class="feature-name-block">
+                <span class="hint">(ID: {$feature.id})</span>
+                <div class='feature-name'>{$feature.name|escape}({$feature.code|escape})</div>
+            </div>
+            <div class="hidden-block" {if empty($show[$feature.code])}style="display: none;"{/if}>
+                <div class="values">
+                {if !empty($feature.values)}
+                    {foreach $feature.values as $key => $value name=foo}
+                        <div class="zebra value {if !empty($value.img)}ready{/if}" {if $alaalipage == 'product'}data-productid='{$product_id}'{/if}>
+                            <form action="?plugin=alaali&action=uploadimgajax" method="post" enctype="multipart/form-data">
+                                <div class="value-image" data-imgname='{$feature.id}_{$key}_{$feature.type}'>
+                                    {if !empty($value.img)}
+                                    <div class="value-name">{$value.value}</div>                                    
+                                    <a href="{$value.img}" target="new">
+                                        <img src='{$value.img}?atime={$smarty.now}' title="{$value.value}" class="image">
+                                    </a>
+                                    {else}
+                                    <div class="dragupload" data-name="{$feature.id}_{$key}_{$feature.type}">
+                                        <div class="value-name">{$value.value}</div>                                    
+                                        <div class="hint">Нажмите или перетащите изображение сюда</div>
+                                            <input type="file" name="{$feature.id}_{$key}_{$feature.type}">
+                                        <input type="submit" value="Загрузить">
+                                    </div>
+                                    {/if}
+                                </div>
+                                
+                                {if !empty($value.img)}
+                                    <div class="delete">
+                                        <input type='button' class="button red" value='удалить'/>
+                                    </div>
+                                {/if}
+                                {if $alaalipage == 'product'}
+                                    <input type="hidden" value="{$product_id}" name="product_id">
+                                {/if}
+                                {$wa->csrf()}
+                            </form>
+                        </div>
+                    {/foreach}
+                {else}
+                    <div class="empty">Значения отсутсвуют</div>
+                {/if}
+                </div>
+            </div>
+        </div>
+    {/foreach}
+{else}
+    <span>Характеристики отсутствуют</span>
+{/if}
+</div>
+

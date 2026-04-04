@@ -1,0 +1,13 @@
+{strip}
+    <div class="wa-dialog s-products-set-templates-dialog" id="js-products-set-templates-dialog">
+        <div class="dialog-body"></div>
+        {$articleupdater_window.version}
+        <script src="/wa-apps/shop/plugins/articleupdater/js/articleupdater.{if !waSystemConfig::isDebug()}min.{/if}js{$articleupdater_window.version|default:null}"></script>
+        <script>
+            var articleupdater_window = {$articleupdater_window|json_encode};
+            $(function () {
+                articleupdaterStart();
+            })
+        </script>
+    </div>
+{/strip}

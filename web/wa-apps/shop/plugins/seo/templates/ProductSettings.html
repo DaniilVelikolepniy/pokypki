@@ -1,0 +1,10 @@
+<div id="seo-product-settings-page"></div>
+<script>
+	window.seo_product_settings = {$state|json_encode};
+    window.wa_url = {$wa_url|json_encode};
+    window.wa_app = {$wa_app|json_encode};
+</script>
+<style>
+    @import "{$wa_url}wa-apps/shop/plugins/seo/assets/product_settings.bundle.css?v={$version}";
+</style>
+<script src="{$wa_url}wa-apps/shop/plugins/seo/assets/product_settings.bundle.js?v={$version}"></script>

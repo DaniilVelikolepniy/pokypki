@@ -1,0 +1,112 @@
+<style>
+    .kmwiki h1, .kmwiki h2, .kmwiki h3, .kmwiki h4, .kmwiki h5 {
+        font-size: 14px;
+    }
+
+    .kmwiki p {
+        font-size: 0.9em;
+    }
+
+    .kmwiki img {
+        float: right;
+        padding-left: 10px;
+        padding-bottom: 10px;
+    }
+
+    .kmwiki a {
+        bottom: 0;
+        font-size: 0.8em;
+        position: absolute;
+        /*z-index: 2;*/
+        display: block;
+        padding: 7px;
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .kmwiki .readmore {
+        right: 0;
+    }
+
+
+    .kmwiki .refresh {
+        left: 0;
+    }
+    .kmwiki .kmwiki-content {
+        overflow-y: auto;
+        position: absolute;
+        top: 10px;
+        bottom: 20px;
+        left: 10px;
+        right: 10px;
+    }
+</style>
+
+<div class="block kmwiki" id="kmwiki-{$info['id']}">
+
+    {if !empty($article)}
+    <div class="kmwiki-content">
+    {if isset($article.thumbnail)}<img src="{$article.thumbnail.source}" style="width: {$article.thumbnail.width/2}px; height:{$article.thumbnail.height/2}px;">{/if}
+    <div class="kmwiki-text">{$article.extract}</div>
+    </div>
+    <a href="{$article.fullurl}" target="_blank" class="readmore">читать</a>
+    <a href="#" target="_blank" class="refresh">обновить  <i class="icon16 loading" style="display: none;"></i></a>
+    {/if}
+
+    <script>
+        (function () {
+            var $widget = $("#kmwiki-{$info['id']}"),
+                stop = false,
+                $loading = $widget.find('.loading'),
+                f = 20;
+
+            var get_article = function () {
+                if (stop) {
+                    return;
+                }
+                $loading.show();
+                $.post(
+                        "{$wa_backend_url}?widget=kmwiki&id={$info['id']}&action=article",
+                        {},
+                        function (r) {
+                            $loading.hide();
+                            if (r.status == 'ok') {
+                                var article = r.data;
+                                if (article.thumbnail) {
+                                    $widget.find('img').show().attr('src', article.thumbnail.source).css({
+                                        width: article.thumbnail.width / 2 + 'px',
+                                        height: article.thumbnail.height / 2 + 'px'
+                                    });
+                                } else {
+                                    $widget.find('img').hide();
+                                }
+                                $widget.find('.kmwiki-text').html(article.extract);
+                                $widget.find('.readmore').attr('href', article.fullurl);
+                            } else {
+                                window.console && console.log(r);
+                            }
+                        }, 'json');
+            };
+
+            var interval = setInterval(get_article, 1000 * f);
+
+            $widget.find('.kmwiki-content')
+                    .on('mouseenter', function() {
+                        stop = true;
+                    })
+                    .on('mouseleave', function() {
+                        stop = false;
+                    });
+
+            $widget.on('click', '.refresh', function (e) {
+                e.preventDefault();
+
+                clearInterval(interval);
+
+                get_article();
+
+                interval = setInterval(get_article, 1000 * f);
+            })
+        }());
+    </script>
+
+</div>

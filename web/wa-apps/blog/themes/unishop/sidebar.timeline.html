@@ -1,0 +1,58 @@
+{strip}
+<div class="aside-wrap sidebar-timeline">
+    <div class="aside-wrap_head">
+        <span class="sd-color">[s`Blog`]</span>
+
+        {$rss = $wa->blog->rssUrl()}
+        {if $rss}
+            <a class="news-rss bs-color" href="{$rss}" title="[s`RSS`]"><i class="fa fa-rss news-rss-icon" aria-hidden="true"></i></a>
+        {/if}
+
+        <i class="aside-wrap_btn icon-after sd-color js-nav-btn" data-id="blog-timeline"></i>
+    </div>
+    <div class="aside-wrap_body" id="blog-timeline">
+        {$timeline = $wa->blog->timeline()}
+        {if $timeline}
+            <div class="aside-wrap_content">
+                <!-- TIMELINE navigation -->
+
+                {if !empty($timeline)}
+                <ul class="timeline">
+                    {$year=null}
+                    {foreach $timeline as $year_month => $item}
+                    {if $year neq $item.year}
+                    {if !$item@first}
+                </ul>
+                </li>
+                {/if}
+                <li{if $item.year_selected} class="selected"{/if}>
+                {$year=$item.year}
+                <a href="{$item.year_link}">{$item.year|default:'NULL'}</a>
+                <ul>
+                    {/if}
+                    <li {if $item.selected}class="selected"{/if}>
+                    <a href="{$item.link}" title="{_w("%d post","%d posts",$item.count)}">{_ws(date("F",gmmktime(0,0,0,$item.month,1)))}</a>
+                    </li>
+                    {if $item@last}
+                </ul>
+                </li>
+                {/if}
+                {/foreach}
+                </ul>
+                {/if}
+            </div>
+        {/if}
+
+
+        {foreach $wa->blog->blogs() as $blog}
+            <div class="aside-wrap_bottom">
+                <a{if $wa->globals('blog_id') eq $blog.id && empty($is_search)} class="selected"{/if} href="{$blog.link}">{$blog.name}</a>
+            </div>
+        {foreachelse}
+            <div class="aside-wrap_bottom">
+                <a href="{$wa->blog->url()}">[`All posts`]</a>
+            </div>
+        {/foreach}
+    </div>
+</div>
+{strip}

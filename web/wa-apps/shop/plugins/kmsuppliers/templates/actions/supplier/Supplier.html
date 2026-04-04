@@ -1,0 +1,204 @@
+{if isset($errors)}
+<div class="block double-padded errormsg">{$errors}</div>
+{else}
+{if isset($deleted)}
+<div class="block double-padded">
+    <!--<div class="float-right">-->
+        <!--<ul class="menu-h with-icons">-->
+            <!--<li><a href="#/supplier/delete/{$supplier.id}" data-kmsupplier-action="restore" data-kmsupplier-id="{$supplier.id}"><i class="icon16 delete"></i>Восстановать</a></li>-->
+        <!--</ul>-->
+    <!--</div>-->
+    <h1>"{$supplier.name|escape}" УДАЛЕН</h1>
+    <div class="block">
+        <ul class="menu-v with-icons">
+            <li>
+                <a href="#/supplier/restore/{$supplier.id}" data-kmsupplier-action="restore" data-kmsupplier-id="{$supplier.id}"><i class="icon16 restore"></i>Восстановить</a>
+            </li>
+            <li>
+                <a href="#/supplier/purge/{$supplier.id}" data-kmsupplier-action="purge" data-kmsupplier-id="{$supplier.id}"><i class="icon16 delete"></i>Удалить безвозвратно</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    (function(){
+        $('[data-kmsupplier-action]').on('click', function(e){
+            e.preventDefault();
+            var id = $(this).data('kmsupplier-id'),
+                action = $(this).data('kmsupplier-action');
+
+            if (action === 'purge' && !confirm('Удалить полностью всю информацию о поставщике, включая артикулы, связи с артикулами магизина, артикулы из импортов?')) {
+                return false;
+            }
+
+            $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content', true));
+            $.post(
+                '?plugin=kmsuppliers&module=supplier&action=' + action,
+                { id : id },
+                function(r) {
+                    if (r.status === 'ok') {
+                        window.location.hash = (action === 'restore' ? '#/supplier/{$supplier.id}' : '#/supplier/list');
+                        $.wa.shopKmSuppliers.reloadSidebar();
+                        $.wa.shopKmSuppliers.redispatch();
+                    } else {
+                        //todo: show errors
+                    }
+                },
+                'json'
+            );
+            return false;
+        });
+    }());
+</script>
+{else}
+
+    <div class="block double-padded bordered-bottom">
+    <div class="float-right">
+        <ul class="menu-h with-icons">
+            <li><a href="#/supplier/edit/{$supplier.id}"><i class="icon16 edit"></i>Редактировать настройки</a></li>
+            <li><a href="#/supplier/delete/{$supplier.id}" data-kmsupplier-action="delete" data-kmsupplier-id="{$supplier.id}"><i class="icon16 delete"></i>Удалить</a></li>
+        </ul>
+    </div>
+    <h1>{$supplier.name|escape}</h1>
+    <p>{$supplier.description|escape|nl2br}</p>
+</div>
+<div class="block double-padded">
+    {if $skus=='unrelated' && $total_rows > 1}
+    <div class="float-right">
+        <ul class="menu-h with-icons">
+            <li><a href="#/supplier/autobind/{$supplier.id}"><i class="icon16 sync"></i>Связать новые артикулы</a></li>
+        </ul>
+    </div>
+    {/if}
+    <h2>Номенклатура</h2>
+    <div class="block highlighted small upload-price" data-kmsupplier-upload-price="true">
+        <span data-kmsupplier-upload-price="progress" style="display:none;float:right;" class="upload-progress">обработка <i class="icon16 loading"></i><span data-kmsupplier-upload-price="percent"></span></span>
+        <span class="errormsg" data-kmsupplier-upload-price="error" style="display:none;float:right;"><i class="icon10 no"></i> <span></span></span>
+
+        <div style="text-decoration: underline;padding-bottom: 5px;">Чтобы связать с артикулами магазина</div>
+        <div>
+            <form action="?plugin=kmsuppliers&module=supplier&action=priceUpload" method="post" enctype="multipart/form-data" target="kmsuppliers-upload-price" id="kmsuppliers-upload-price-form">
+            Загрузите файл прайс-листа <span class="small">({$supplier.filename})</span> <input type="file" name="supplier-price" data-kmsupplier-upload-price="file"/>
+                <input type="hidden" name="supplier_id" value="{$supplier.id}"/>
+                {$wa->csrf()}
+                <button type="submit" data-kmsupplier-action="upload-price">загрузить файл</button>
+            </form>
+            {if !empty($supplier.settings.url)}
+            <br>или загрузите по ссылке <span class="small">({$supplier.settings.url})</span> <button data-kmsupplier-action="upload-price-url">загрузить по ссылке</button>
+            {/if}
+        </div>
+
+        <iframe style="display: none;" frameborder="0" name="kmsuppliers-upload-price" id="kmsuppliers-upload-price-iframe"></iframe>
+    </div>
+
+    <div class="block" data-kmsupplier="skus">
+        <ul class="tabs" data-kmsupplier="skus-tabs">
+            <li class="{if $skus=='unrelated'}selected{/if}"><a href="#/supplier/{$supplier.id}/unrelated" data-kmsupplier-skus="unrelated">Новые артикулы</a>
+            {if $skus=='unrelated'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Поиск по всем полям" value="{$search|escape}"></span>
+                {if $articles}<span><a href="?plugin=kmsuppliers&module=supplier&action=export&id={$supplier.id}&type=unrelated" title="Выгрузить в CSV"><i class="icon16 ss excel"></i></a></span>{/if}
+            {/if}
+            </li>
+            <li class="{if $skus=='related'}selected{/if}"><a href="#/supplier/{$supplier.id}/related" data-kmsupplier-skus="related">Связанные артикулы</a>
+            {if $skus=='related'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Поиск по всем полям" value="{$search|escape}"></span>
+                {if $articles}<span><a href="?plugin=kmsuppliers&module=supplier&action=export&id={$supplier.id}&type=related" title="Выгрузить в CSV"><i class="icon16 ss excel"></i></a></span>{/if}
+            {/if}
+            </li>
+            <li class="{if $skus=='excluded'}selected{/if}"><a href="#/supplier/{$supplier.id}/excluded" data-kmsupplier-skus="excluded">Исключенные артикулы</a>
+            {if $skus=='excluded'}
+            <span class="search-in-tab"><i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Поиск по всем полям" value="{$search|escape}"></span>
+            {if $articles}<span><a href="?plugin=kmsuppliers&module=supplier&action=export&id={$supplier.id}&type=excluded" title="Выгрузить в CSV"><i class="icon16 ss excel"></i></a></span>{/if}
+            {/if}
+            </li>
+        </ul>
+        <div class="tab-content" data-kmsupplier="skus-content">
+            {include '../../include/skuTable.html' inline}
+        </div>
+        <div data-kmsupplier="skus-operations" class="align-right block small">
+            <div class="block half-padded" style="display: none;">
+                <span class="highlighted">Операции над выделенными артикулами<span data-kmsupplier-skus-checked-count></span></span>:
+            </div>
+            <div class="block half-padded">
+                <select data-kmsupplier-sku-actions-selector>
+                    {if $skus=='unrelated'}
+                    <option value="add">Объединить в новый товар</option>
+                    <option value="addasone">Добавить каждый артикул как отдельный товар</option>
+                    {/if}
+                    {if $skus=='excluded'}
+                    <option value="include">Убрать из исключений</option>
+                    {else}
+                    <option value="exclude">Исключить</option>
+                    {/if}
+                    <option value="delete">Удалить</option>
+                </select>
+            </div>
+            <div class="block half-padded">
+                <button data-kmsupplier-sku-actions-apply>Применить</button>
+            </div>
+        </div>
+
+        <div class="block paging">
+            <div class="c-page-list">
+                <span style="margin-right:20px;">Всего артикулов: {$total_rows}</span>
+                {if count($pagination) > 1}
+                <span>
+                {foreach $pagination as $page => $offset}
+                {if $offset !== false}
+                    <a{if $current_page == $page} class="selected"{/if} href="#/supplier/{$supplier.id}/{$skus}/{$offset}/{$records}/{$search_url_append|urlencode}">{$page}</a>
+                    {else}
+                    ...
+                {/if}
+                {/foreach}
+                {if $current_page != 1}
+                    <a href="#/supplier/{$supplier.id}/{$skus}/{$start-$records}/{$records}/{$search_url_append|urlencode}" class="prevnext"><i class="icon10 larr"></i> пред</a>
+                {/if}
+                {if $current_page != $page}
+                    <a href="#/supplier/{$supplier.id}/{$skus}/{$start+$records}/{$records}/{$search_url_append|urlencode}" class="prevnext">след <i class="icon10 rarr"></i></a>
+                {/if}
+                </span>
+                {/if}
+            </div>
+            <div class="c-page-num" style="float: left">Показывать
+                {$records_on_page = [10, 30, 50, 100, 200, 500]}
+                <select id="records-per-page">
+                    {foreach $records_on_page as $onpage}
+                    <option value="{$onpage}"{if $records==$onpage} selected="selected"{/if}>{$onpage}</option>
+                    {/foreach}
+                </select> артикулов
+            </div>
+            <div class="align-right block">
+                <button data-kmsupplier-action="clear-all-skus" class="small" style="opacity: 0.4">Удалить вообще ВСЕ артикулы поставщика</button>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>
+<div id="supplier-sku-stat" style="display: none;">
+    <div class="dialog-content">
+        <div class="dialog-content-indent">
+            <div id="supplier-sku-stat-graph"></div>
+        </div>
+    </div>
+    <div class="dialog-buttons">
+        <div class="dialog-buttons-gradient">
+            <button>Закрыть</button>
+        </div>
+    </div>
+</div>
+<!--<link href="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/jquery.jqplot.min.css" rel="stylesheet" type="text/css" />-->
+<!--<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/jquery.jqplot.min.js"></script>-->
+<!--[if lt IE 9]><script language="javascript" type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/excanvas.min.js"></script><![endif]-->
+<!--<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/plugins/jqplot.highlighter.min.js"></script>-->
+<!--<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/plugins/jqplot.cursor.min.js"></script>-->
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/plugins/jqplot.canvasTextRenderer.min.js"></script>
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/plugins/jqplot.canvasAxisLabelRenderer.min.js"></script>
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-plugins/jquery-plot/plugins/jqplot.canvasAxisTickRenderer.min.js"></script>
+
+<script>
+    {include './../../../js/supplier.js' inline supplier=$supplier}
+</script>
+{/if}
+{/if}
+<div class="clear"></div>

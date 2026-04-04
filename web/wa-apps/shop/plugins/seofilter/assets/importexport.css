@@ -1,0 +1,52 @@
+.fas-icon--0cf7b32f {
+  margin-right: 4px;
+}
+.fields {
+  max-width: 100%;
+}
+.is-wa2 #seofilter-import-export-page .fields .field-group {
+  margin-top: 2rem;
+}
+.is-wa2 #seofilter-import-export-page .form.fields > .field {
+  margin-top: 1rem;
+}
+.select--ea9735a7 {
+  padding: 3px 2px 4px;
+  max-width: 100%;
+}
+.option--marked--1f2ce4fe {
+  color: red;
+}
+.label--506958d9 {
+  display: inline-block;
+  vertical-align: text-bottom;
+}
+.control-container--866fac3e {
+  float: left;
+}
+.content-container--3ea7009d {
+  display: block;
+  margin-left: 20px;
+}
+.is-wa2 #seofilter-import-export-page .control-container--866fac3e {
+  margin: 0.2em 0 0 0;
+}
+.list--02221455 {
+  margin-left: -10px;
+  overflow: hidden;
+}
+.list--02221455::before {
+  content: '';
+  display: table;
+  margin-bottom: -10px;
+}
+.list--02221455::after {
+  content: '';
+  display: table;
+}
+.item--86786569 {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 10px;
+  margin-top: 10px;
+}

@@ -1,0 +1,2 @@
+{"timestamp":"","service":{"inn":"123456","payment_address":"sc7.wt","callback_url":""},"receipt":{"items":[{"sum":3000,"tax":"none","name":"\u0422\u0412 \u0441\u0430\u043c\u0441\u0443\u043d\u0433 1","price":3000,"quantity":"1"}],"total":3000,"payments":[{"sum":3000,"type":1}],"attributes":{"email":"km@net2pay.ru","phone":""}}}
+

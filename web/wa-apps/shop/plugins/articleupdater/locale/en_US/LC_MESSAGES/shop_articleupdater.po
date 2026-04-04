@@ -1,0 +1,244 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/articleupdater\n"
+"POT-Creation-Date: 2022-10-12 15:04+0300\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/articleupdater\n"
+"Language-Team: shop/plugins/articleupdater\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Language: en_US\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: utf-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+msgid "product"
+msgid_plural "products"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "products"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Product ID"
+msgstr ""
+
+msgid "Article ID"
+msgstr ""
+
+msgid "Category ID"
+msgstr ""
+
+msgid "Category name"
+msgstr ""
+
+msgid "Serial number of the article"
+msgstr ""
+
+msgid "Automatically generate blank SKUs when saving"
+msgstr ""
+
+msgid "Update articles"
+msgstr ""
+
+msgid "The plugin is enabled"
+msgstr ""
+
+msgid "Articles"
+msgstr ""
+
+msgid "Adding and updating product articles"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "To perform"
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "in Latin"
+msgstr ""
+
+msgid "Register"
+msgstr ""
+
+msgid "lower"
+msgstr ""
+
+msgid "UPPER"
+msgstr ""
+
+msgid "Shorten to (sim.)"
+msgstr ""
+
+msgid "missing characters"
+msgstr ""
+
+msgid "Min. number of characters"
+msgstr ""
+
+msgid "Product category name"
+msgstr ""
+
+msgid "Postfix"
+msgstr ""
+
+msgid "Separator"
+msgstr ""
+
+msgid "Prefix"
+msgstr ""
+
+msgid "Autogeneration %d"
+msgstr ""
+
+msgid "Update codes articles %d"
+msgstr ""
+
+msgid "The name of the current category will be used"
+msgstr ""
+
+msgid "The name of the root category of the product will be used"
+msgstr ""
+
+msgid "Delete article codes of selected products"
+msgstr ""
+
+msgid "Add/Update the article codes of the selected products"
+msgstr ""
+
+msgid "Update/Add a SKU for %d!<br>You sure?"
+msgstr ""
+
+msgid "The SKU codes are %d products will be removed!<br>You sure?"
+msgstr ""
+
+msgid "The SKU codes are %d will be removed!<br>You sure?"
+msgstr ""
+
+msgid "products`"
+msgstr ""
+
+msgid "prod."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Upper register"
+msgstr ""
+
+msgid "Up.Reg"
+msgstr ""
+
+msgid "Short."
+msgstr ""
+
+msgid "Translat."
+msgstr ""
+
+msgid "Reduce to N characters"
+msgstr ""
+
+msgid "Add data to generate"
+msgstr ""
+
+msgid "Please select at least one product"
+msgstr ""
+
+msgid "The name of the current category"
+msgstr ""
+
+msgid "The name of the root product category"
+msgstr ""
+
+msgid "Auto generation when saving if empty"
+msgstr ""
+
+msgid "To use the desired category, go to it and perform the update!"
+msgstr ""
+
+msgid "Select text or separator"
+msgstr ""
+
+msgid "Text or separator"
+msgstr ""
+
+msgid "<b>Cron</b> job is set up properly."
+msgstr ""
+
+msgid "<div>You do not have cron jobs configured, which are necessary for automatic mail collection and automatic actions!"
+msgstr ""
+
+msgid "Set up the cron task (<a href=\"https://developers.webasyst.com/docs/tips/cron/\" target=\"_blank\">setup instructions</a>) with the following command in the control panel of your hosting."
+msgstr ""
+
+msgid "You do not have cron jobs configured, which are necessary for automatic automatic actions!"
+msgstr ""
+
+msgid "You do not have cron jobs configured, which are necessary for automatic actions!"
+msgstr ""
+
+msgid "Last execution time: "
+msgstr ""
+
+msgid "Premium version"
+msgstr ""
+
+msgid "More features"
+msgstr ""
+
+msgid "auto"
+msgstr ""
+
+msgid "Not specified"
+msgstr ""
+
+msgid "List of codes"
+msgstr ""
+
+msgid "Show the list of items in the product table"
+msgstr ""
+
+msgid "Field"
+msgstr ""
+
+msgid "Products list"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Only UI mode >= 2"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "The text has been copied to the clipboard"
+msgstr ""

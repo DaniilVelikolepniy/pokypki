@@ -1,0 +1,112 @@
+{strip}
+
+{if class_exists('blogSkimagePlugin')}
+    {$sk_image = blogSkimageHelper::getImages($post.id, 'page')}
+    {if $sk_image}
+        {$post.image = $sk_image}
+    {/if}
+{/if}
+
+
+
+<div itemscope itemtype="http://schema.org/BlogPosting">
+
+    <article class="post post-detail" role="main" id="post-{$post.id}">
+
+        <h1>
+            <span itemprop="headline">{$post.title}</span>
+            {if !empty($post.plugins.post_title)}
+                {foreach $post.plugins.post_title as $plugin => $output}{$output}{/foreach}
+            {/if}
+        </h1>
+
+        <div class="credentials">
+            <span class="hint date bg-sd-color" title="{$post.datetime|wa_datetime}">{$post.datetime|wa_datetime:"humandate"}</span>
+            <meta itemprop="datePublished" content="{$post.datetime|date_format:'Y-m-d\TH:i'}">
+            <span class="post-detail_author" itemscope itemtype="http://schema.org/Person" itemprop="author">
+                {if $post.contact_id}
+                    <a href="{$post.user.posts_link}">
+                        <img src="{$post.user.photo_url_20}" class="userpic" alt="{$post.user.name}">
+                    </a>
+                    <a href="{$post.user.posts_link}" class="username" itemprop="name">{$post.user.name}</a>
+                {else}
+                    <img src="{$post.user.photo_url_20}" class="userpic" alt="{$post.user.name}">
+                    <span class="username" itemprop="name">{$post.user.name}</span>
+                {/if}
+            </span>
+
+            {if $theme_settings.blog_post_share_code}
+                <div class="post-detail__share">{$theme_settings.blog_post_share_code}</div>
+            {/if}
+
+
+            {*
+                <a href="ADD_YOUR_GOOGLE_PLUS_PROFILE_URL_HERE" rel="author"><i class="icon16 google"></i></a>
+            *}
+
+
+        </div>
+
+        {* @event prepare_posts_frontend.%plugin_id%.before *}
+        {if !empty($post.plugins.before)}
+            <div class="text_before">
+                {foreach $post.plugins.before as $plugin => $output}{$output}{/foreach}
+            </div>
+        {/if}
+
+        <div class="text " itemprop="articleBody">
+
+            {if isset($post.image) && !empty($post.image)}
+                <img itemprop="image" class="post_image" src="{$post.image}" alt="{$post.title}">
+            {/if}
+
+            {$post.text}
+        </div>
+
+        {if $post.album_id && $post.album.id && $post.album.photos}
+            {include 'post.album.html' album=$post.album inline}
+        {/if}
+
+        {* @event prepare_posts_frontend.%plugin_id%.after *}
+        {if !empty($post.plugins.after)}
+            <div class="text_after">
+                {foreach $post.plugins.after as $plugin => $output}{$output}{/foreach}
+            </div>
+        {/if}
+
+        {*
+        <div class="share">
+            COULD BE A GOOD PLACE FOR SHARE BUTTONS
+        </div>
+        *}
+
+    </article>
+
+    {if !empty($post.products_list)}
+        <section class="post-products">
+            {if $theme_settings.blog_post_products_list}
+                <div class="post-products__title">
+                    <h3>{$theme_settings.blog_post_products_list}</h3>
+                </div>
+            {/if}
+            {$themePath = $wa->shop->themePath('unishop')}
+            {include file="`$themePath`products.set.html" list_id=$post.products_list}
+        </section>
+    {/if}
+
+    {* @event frontend_post.%plugin_id%.footer *}
+    {foreach $frontend_post as $plugin => $output}
+        {if !empty($output.footer)}{$output.footer}{/if}
+    {/foreach}
+
+
+    {if $show_comments && $post.comments_allowed}
+        {if $post.status eq blogPostModel::STATUS_PUBLISHED}
+            {include 'comments.html' inline}
+        {else}
+            <h4>[`Comments for non published posts are disabled`]</h4>
+        {/if}
+    {/if}
+
+</div>
+{/strip}

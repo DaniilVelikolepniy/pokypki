@@ -1,0 +1,119 @@
+{strip}
+{* post stream (list): default view mode *}
+{if class_exists('blogSkimagePlugin')}
+    {$sk_images = blogSkimageHelper::getImages()}
+{/if}
+
+{foreach $posts as $post}
+    <section class="post stream-post" id="post-{$post.id}">
+        <div class="stream-post_head">
+            <h3>
+                <span class="date bg-sd-color">{$post.datetime|wa_datetime:"humandate"}</span>
+                <a href="{$post.link}">{$post.title}</a>
+                {* @event prepare_posts_frontend.%plugin_id%.post_title *}
+                {if !empty($post.plugins.post_title)}
+                    {foreach $post.plugins.post_title as $plugin => $output}{$output}{/foreach}
+                {/if}
+            </h3>
+        </div>
+
+        <div class="credentials">
+
+            {if isset($post.user.photo_url_20)}
+                {if $post.user.posts_link}
+                    <a href="{$post.user.posts_link}">
+                        <img src="{$post.user.photo_url_20}" class="userpic" alt="{$post.user.name}">
+                    </a>
+                {else}
+                    <img src="{$post.user.photo_url_20}" class="userpic" alt="{$post.user.name}">
+                {/if}
+            {/if}
+
+            {if $post.user.posts_link}
+                <a href="{$post.user.posts_link}" class="username">{$post.user.name}</a>
+            {else }
+                <span class="username">{$post.user.name}</span>
+            {/if}
+
+            {if $show_comments && $post.comments_allowed}
+                <div class="credentials_comments">
+                    {if !empty($post.comment_count)}
+                        <i class="fa fa-comment bs-color icon" aria-hidden="true"></i>
+                        <a href="{$post.link}#comments" class="small">
+                            {_w('%d comment','%d comments',$post.comment_count)}
+                        </a>
+                    {else}
+                        <i class="fa fa-comment-o bs-color icon" aria-hidden="true"></i>
+                        <a href="{$post.link}#comments" class="hint">
+                            [`no comments`]
+                        </a>
+
+                    {/if}
+                </div>
+            {/if}
+
+        </div>
+
+        {* @event prepare_posts_frontend.%plugin_id%.before *}
+        {if !empty($post.plugins.before)}
+            <div class="text_before">
+                {foreach $post.plugins.before as $plugin => $output}{$output}{/foreach}
+            </div>
+        {/if}
+
+        <div class="text">
+
+            {$image = ""}
+            {if isset($sk_images[$post.id]['preview']) && !empty($sk_images[$post.id]['preview'])}
+                {$image = $sk_images[$post.id]['preview']}
+            {/if}
+            {if empty($image) &&  isset($post.image_small) && !empty($post.image_small)}
+                {$image = $post.image_small}
+            {/if}
+            {if empty($image) && isset($post.image) && !empty($post.image)}
+                {$image = $post.image}
+            {/if}
+            {if !empty($image)}
+                <a href="{$post.link}" class="stream-post_img">
+                    <img src="{$image}" alt="{$post.title}">
+                </a>
+            {/if}
+            {$post.text}
+            {if $post.cutted}
+                <a class="stream-post_next link-btn" href="{$post.link}">{$post.cut_link_label|default:'[`Continue reading →`]'}</a>
+            {/if}
+        </div>
+
+        {* attached album photo thumbs *}
+        {if $post.album_id && $post.album.id && $post.album.photos}
+            {$photos_loaded = 1} {* required for proper photo thumbs retinification *}
+            <div class="photo-album-attachment">
+                <ul class="thumbs">
+                    {foreach $post.album.photos as $p}
+                        <li><a href="{$post.link}#photo{$p.id}"><img src="{$p.thumb_crop.url}" class="retinify" width="96" height="96" alt="{$p.name|escape}"></a></li>
+                    {/foreach}
+                </ul>
+            </div>
+        {/if}
+
+        {* @event prepare_posts_frontend.%plugin_id%.after *}
+        {if !empty($post.plugins.after)}
+            <div class="text_after">
+                {foreach $post.plugins.after as $plugin => $output}{$output}{/foreach}
+            </div>
+        {/if}
+
+    </section>
+{foreachelse}
+    {if $page lt 2}
+        <div class="content-block">{_w('%d post','%d posts',0)}</div>
+    {/if}
+{/foreach}
+
+{if !empty($photos_loaded) && blogPhotosBridge::is2xEnabled()}
+    <script src="{$wa_static_url}wa-content/js/jquery-plugins/jquery.retina.min.js"></script>
+    <script>$(function() { "use strict";
+        $.Retina && $('img.retinify').retina();
+    });</script>
+{/if}
+{/strip}

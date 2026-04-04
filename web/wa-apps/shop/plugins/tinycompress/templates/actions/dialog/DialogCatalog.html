@@ -1,0 +1,68 @@
+<link rel="stylesheet" href="{$plugin_url}css/tinycompress.css" />
+<div class="dialog large" id="s-tinycompress-catalog">
+    <div class="dialog-background"></div>
+    <form method="post" action="?plugin=tinycompress&action=compress">
+        <div class="dialog-window">
+            <div class="dialog-content">
+                <div class="dialog-content-indent">
+                    <h1>[`Optimising of thumbnails`]</h1>
+
+                    <div id="s-scanning-progressbar" style=" margin-top: 20px;">
+                        <p class="is-scanning">[`Scanning is running, please wait. Trying to count number of image thumbs.`] <i class="icon16 loading"></i></p>
+                        <div class="progressbar blue float-left" style="width: 70%;">
+                            <div class="progressbar-outer">
+                                <div class="progressbar-inner" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <img style="float:left; margin-top:8px;" src="{$wa_url}wa-content/img/loading32.gif" />
+                        <div class="clear"></div>
+                        <span class="progressbar-description">0.000%</span>
+                        <em class="hint">[`Please don't close your browser window until scanning is over.`]</em>
+                        <br clear="left" />
+                        <em class="errormsg"></em>
+                    </div>
+                    <div id="s-scanning-report" class="info-text" style="display: none; margin-top: 20px;"></div>
+
+                    <div id="s-compress-progressbar" style="display:none; margin-top: 20px;">
+                        <div class="progressbar blue float-left" style="display: none; width: 70%;">
+                            <div class="progressbar-outer">
+                                <div class="progressbar-inner" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <img style="float:left; margin-top:8px;" src="{$wa_url}wa-content/img/loading32.gif" />
+                        <div class="clear"></div>
+                        <span class="progressbar-description">0.000%</span>
+                        <em class="hint">[`Please don't close your browser window until compression is over.`]</em>
+                        <br clear="left" />
+                        <em class="errormsg" style="display: none;">
+                            <span></span>
+                            <a class="cancel" href="javascript:void(0);" onclick="$('#s-tinycompress-catalog').trigger('close')">[`close`]</a>
+                        </em>
+                    </div>
+                    <div id="s-compress-report" style="display: none; margin-top: 20px;">
+                        <table class="zebra">
+                            <thead>
+                                <tr>
+                                    <th>[`Filename`]</th>
+                                    <th>[`Size`], [`Kb`]</th>
+                                    <th>[`Optimized`], [`Kb`]</th>
+                                    <th>[`Economy`], %</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+            <div class="dialog-buttons">
+                <div class="dialog-buttons-gradient">
+                    {$wa->csrf()}
+                    <input class="button green" disabled type="submit" value="[`Start compressing`]">
+                    [`or`] <a class="cancel" href="javascript:void(0);">[`cancel`]</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

@@ -1,0 +1,16 @@
+{strip}
+<!-- photos app css -->
+{if $theme_settings.generation_style_off}
+    <link href="{$wa_active_theme_url}unishop.photos.css?v{$wa_theme_version}" rel="stylesheet">
+{else}
+    <link href="{$wa_active_theme_url}unishop.photos.min.css?v{$wa_theme_version}" rel="stylesheet">
+{/if}
+
+{if $nofollow}
+    <!-- "nofollow" for duplicate photo pages (context dependent) -->
+    <meta name="robots" content="nofollow" />
+{/if}
+
+{* @event frontend_assets.%plugin_id% *}
+{foreach $frontend_assets as $item}{if !empty($item)}{$item}{/if}{/foreach}
+{/strip}

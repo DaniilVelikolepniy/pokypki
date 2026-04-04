@@ -1,0 +1,256 @@
+<div data-kmsupplier-settings-tab="content" class="field-group">
+    <div class="block">
+        <div class="field">
+            <div class="value small" data-kmsupplier-scope="xml">
+                <a href="#" class="inline-link" data-kmsupplier-action="autofill-yml"><b>предзаполить для формата
+                    YML</b></a>
+            </div>
+        </div>
+
+        <div class="field required" data-kmsupplier-scope="xls">
+            <div class="name">Номер строки начала прайса<sup>*</sup></div>
+            <div class="value"><input type="text" placeholder="1" name="supplier[settings][row_start]"
+                                      value="{$supplier.settings.row_start|default:''|escape}"/></div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">Номер строки конца прайса</div>
+            <div class="value"><input type="text" placeholder="1000" name="supplier[settings][row_end]"
+                                      value="{$supplier.settings.row_end|default:''|escape}"/>
+                <p class="hint">Необязательно. Если вы не укажите номер строки конца прайса, то плагин будет работать
+                    пока не обнаружит {$supplier.settings.advanced.empty_rows|default:50|escape} подряд пустых
+                    строк.</p></div>
+        </div>
+
+        <div class="field required" data-kmsupplier-scope="xml">
+            <div class="name">Тег артикула<sup>*</sup></div>
+            <div class="value">
+                <input type="text" placeholder="offer" name="supplier[settings][tag_article]"
+                       value="{$supplier.settings.tag_article|default:''|escape}"/>
+                <p class="hint">Обязательно. Укажите имя тега из XML, в котором содержится вся информация об артикуле.
+                    Например для формата YML - это offer.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                для группировки скидок
+            </div>
+            <div class="value">
+                <input type="text" placeholder="F" name="supplier[settings][column_discount]"
+                       value="{$supplier.settings.column_discount|default:''|escape}" data-kmtype="letter"/>
+                <p class="hint">
+                    <span data-kmsupplier-scope="xls">В каждой строке с артикулом</span><span
+                        data-kmsupplier-scope="xml">В этом теге для каждого артикула</span> должен присутствовать
+                    бренд/категория/другой признак группировки артикулов.</span>
+                    <span data-kmsupplier-scope="xml"><br>Если необходимая информация находится теге, который идентифицируется только его атрибутом, например <code>&lt;param name="Год производства"&gt;2017&lt;/param&gt;</code>, то это можно указать, задав значение <b>param:name=Год производства</b>.</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="field required" style="margin-bottom: 20px">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                с артикулом<sup>*</sup>
+            </div>
+            <div class="value"><input type="text" placeholder="A" name="supplier[settings][column_article]"
+                                      value="{$supplier.settings.column_article|default:''|escape}"
+                                      {if !empty($has_articles)}readonly{/if}
+                                      data-kmtype="letter"/>
+                <p class="hint highlighted">
+                    Это важное поле и дальнейшее его редактирование будет крайне затруднительно. Подумайте надо ли использовать составной артикул и есть ли необходимость в префиксах/постфиксах
+                </p>
+                <p class="hint">
+                    В качестве артикула надо использовать <span
+                        data-kmsupplier-scope="xls">колонку, ячейки которой</span><span data-kmsupplier-scope="xml">тег, значения которого</span>
+                    однозначно определяют артикул поставщика. Они должны быть уникальны в рамках одного поставщика и не
+                    изменяться со временем. Обычно это численно-буквенные значения, но можно также использовать название
+                    артикула, если вы уверены, что оно уникально и не изменится в будущем.<br>
+                    Через запятую можно указать несколько
+                    <span data-kmsupplier-scope="xls">букв</span>
+                    <span data-kmsupplier-scope="xml">тегов</span>.
+                    Тогда артикул будет составным.
+                    <br>
+                    <span data-kmsupplier-scope="xml">Если необходимая информация находится в атрибуте тега, например в атрибуте id - <code>&lt;offer id="12341" type="vendor.model" available="true" bid="80"&gt;</code>, то это можно указать, задав значение <b>offer:id</b>.</span>
+                </p>
+
+                <p class="hint">
+                    Лишние символы, которые надо вырезать из артикула (с новой строки, пробелы не удаляются):<br>
+                    <textarea name="supplier[settings][advanced][article_cut_symbols]" id="" cols="30" rows="5">{$supplier.settings.advanced.article_cut_symbols|default:''}</textarea>
+                </p>
+
+                <p class="hint">
+                    Префикс артикула: <input type="text" name="supplier[settings][advanced][article_prefix]"
+                                             value="{$supplier.settings.advanced.article_prefix|default:''|escape}"
+                                             {if !empty($has_articles)}readonly{/if}/>
+                    <br>Текст из этого поля добавится перед артикулом из выбранного столбца.
+                    <br><br>
+                    Постфикс артикула: <input type="text" name="supplier[settings][advanced][article_postfix]"
+                                              value="{$supplier.settings.advanced.article_postfix|default:''|escape}"
+                                              {if !empty($has_articles)}readonly{/if}/>
+                    <br>Текст из этого поля добавится после артикула из выбранного столбца.
+                </p>
+                <p class="hint">
+                    <label>
+                        <input type="hidden" name="supplier[settings][advanced][article_trim]" value="0">
+                        <input type="checkbox"
+                               name="supplier[settings][advanced][article_trim]"
+                               value="1"
+                               {if !empty($supplier.settings.advanced.article_trim)}checked{/if}
+                               {if !empty($has_articles)}disabled{/if}
+                        /> Обрезать пробелы и символы табуляции в начале и конце артикула.
+                    </label>
+
+                </p>
+                {if !empty($has_articles)}
+                <p class="hint highlighted">
+                    <b>Внимание!</b> У вас уже есть загруженные артикулы! После добавления/изменения этих настроек связь потеряется и в новых импортах старые артикулы (до изменения/добавления) станут неактивные. Вам потребуется удалить все артикулы поставщика и заного их добавить. <a href="#" data-kmsupplier-action="change-article-setting" class="inline-link"><b>Я знаю что делаю, дайте мне изменить эти настройки.</b></a>
+                    <br>Так же вы можете <b>перед изменением</b> постфикса/префикса удалить существующие, а <b>после изменения</b> добавить новые через
+                    <a href="#/utils/" target="_blank">Вспомогательные функции</a>.
+                    <br>
+                </p>
+                {/if}
+            </div>
+        </div>
+
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                с ценой закупки
+            </div>
+            <div class="value">
+                <input type="text" placeholder="B" name="supplier[settings][column_price]"
+                       value="{$supplier.settings.column_price|default:''|escape}" data-kmtype="letter"/>
+                <p class="hint">
+                    Позволяет обновить закупучную цену у артикула и вычислить цену продажи, используя наценки.
+                    {*<br><label><input type="checkbox" name="supplier[settings][advanced][column_price_zero]" value="0"
+                                        {if !empty($supplier.settings.advanced.column_price_zero)}checked{/if}/> Не
+                    обновлять, если в строке пусто (именно пусто, а не "0", прочерк или другие обозначения).</label>*}
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                с ценой продажи (РРЦ, например)
+            </div>
+            <div class="value">
+                <input type="text" placeholder="K" name="supplier[settings][column_primary_price]"
+                       value="{$supplier.settings.column_primary_price|default:''|escape}" data-kmtype="letter"/>
+                <div class="block hint highlighted half-padded">
+                    <label>
+                        <b>Внимание! Если вы хотите использовать эту цену вместо
+                            рассчитанной цены продажи - укажие <span data-kmsupplier-scope="xls">букву столбца</span><span data-kmsupplier-scope="xml">имя тега</span> первым в настройке Порядок использования <span data-kmsupplier-scope="xls">столбцов</span><span data-kmsupplier-scope="xml">тегов</span> с ценами.</b>
+                    </label>
+                </div>
+                <div class="block hint half-padded">
+                    <label>
+                        <input type="hidden" name="supplier[settings][advanced][apply_markup_to_primary_price]" value="0">
+                        <input type="checkbox" name="supplier[settings][advanced][apply_markup_to_primary_price]"
+                               value="1" {if !empty($supplier.settings.advanced.apply_markup_to_primary_price)}checked{/if}
+                        /> Применять наценки для цены продажи вместо цены закупки.
+                    </label>
+                </div>
+                <div class="block hint half-padded">
+                    <label>
+                        <input type="hidden"
+                               name="supplier[settings][advanced][use_price_with_markup_if_bigger_than_prices_price]"
+                               value="0" />
+                        <input type="checkbox"
+                               name="supplier[settings][advanced][use_price_with_markup_if_bigger_than_prices_price]"
+                               value="1"
+                               {if !empty($supplier.settings.advanced.use_price_with_markup_if_bigger_than_prices_price)}checked{/if}
+                        /> Использовать
+                        рассчитанную цену продажи, если она больше чем цена продажи из прайса (пример, "не продавать
+                        дешевле РРЦ, но и не жертововать наценкой").
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                со старой (зачеркнутой) ценой продажи
+            </div>
+            <div class="value">
+                <input type="text" placeholder="H" name="supplier[settings][column_old_price]"
+                       value="{$supplier.settings.column_old_price|default:''|escape}" data-kmtype="letter"/>
+                <br>
+                <label class="hint">Сохраняет цену как "Зачеркнутая цена"</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                Порядок использования
+                <span data-kmsupplier-scope="xls">столбцов</span>
+                <span data-kmsupplier-scope="xml">тегов</span>
+                с ценами
+            </div>
+            <div class="value">
+                <input type="text" placeholder="B,K,H" name="supplier[settings][price_order]"
+                       value="{$supplier.settings.price_order|default:''|escape}" data-kmtype="letter"/>
+                <br>
+                <label class="hint">Опеределяет в каком порядке применять цены.<br>
+                    По-умолчанию берется цена закупки, для нее рассчитывается наценка и выставляется в качестве цены
+                    продажи. Если же указаны другие колонки, например с ценой продажи (РРЦ) и вы хотите отдать им
+                    предпочтение, то стоит в этой настройке указать ее на первом месте.<br>
+                    Можете оставить пустым, если планируете получать цену продажи из закупочной.</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                с описанием
+            </div>
+            <div class="value"><input type="text" placeholder="C,D" name="supplier[settings][column_description]"
+                                      value="{$supplier.settings.column_description|default:''|escape}"
+                                      data-kmtype="letter"/>
+                <p class="hint">Через запятую можно написать несколько <span
+                        data-kmsupplier-scope="xls">букв</span><span data-kmsupplier-scope="xml">тегов</span>. Тогда
+                    описание будет составным.<br>Описание не обновляется при каждой загрузке прайса! Сохраняется один
+                    раз при появление нового артикула.</p></div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                <span data-kmsupplier-scope="xls">Буква столбца </span>
+                <span data-kmsupplier-scope="xml">Тег </span>
+                с количеством
+            </div>
+            <div class="value">
+                <input type="text" placeholder="E" name="supplier[settings][column_count]"
+                       value="{$supplier.settings.column_count|default:''|escape}" data-kmtype="letter"/>
+                <!--<p><label class="hint">Учитывать количество <input type="checkbox" name="supplier[settings][use_count]" {if isset($supplier.settings.use_count)}checked{/if}/></label></p>-->
+                <p class="hint">
+                    Через запятую можно указать несколько, тогда значения будут суммироваться.<br>
+                    Если включена настройка для активных артикулов "Изменять количество на складе" и выбран<span
+                        data-kmsupplier-scope="xls">а буква столбца</span><span data-kmsupplier-scope="xml"> тег</span>
+                    с количеством, то подразумевается, что в соответствующ<span
+                        data-kmsupplier-scope="xls">ей ячейке</span><span data-kmsupplier-scope="xml">ем теге</span>
+                    будет количество или пуста - пуста может быть заменена до этого на количество (если есть
+                    соответствующее правило ":100"), но может и нет - тогда пустота воспринимается как
+                    бесконечность.<br>
+                    Если включена настройка для активных артикулов "Изменять количество на складе" и <b><u>не</u></b>
+                    выбран<span data-kmsupplier-scope="xls">а буква столбца</span><span
+                        data-kmsupplier-scope="xml"> тег</span> с количеством, то будет сохранена бесконечность в
+                    качестве количества.
+                </p>
+                <p class="hint" data-kmsupplier-scope="xml">Если необходимая информация находится в атрибуте тега,
+                    например в атрибуте instock тега outlet - <code>&lt;outlet id="2" instock="50"/&gt;</code>, то это
+                    можно указать, задав значение <b>outlet:id=2:instock</b>.</p>
+            </div>
+        </div>
+    </div>
+</div>

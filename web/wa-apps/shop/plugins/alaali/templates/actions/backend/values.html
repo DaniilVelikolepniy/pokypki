@@ -1,0 +1,66 @@
+{if !empty(alaali_product_page)}
+</form>{*закрывает предыдующую форму product-save*}
+{/if}
+
+{if $alaali_page != 'services'}
+    
+{foreach $feature.values as $key => $value name=foo}
+    <div class="value {if !empty($value.img)}ready{/if}">
+        <form action="?plugin=alaali&action=uploadimg{if !empty($alaali_product_page)}products{/if}" method="post" enctype="multipart/form-data">
+            <div class="value-image" data-imgname='{$feature.id}_{$key}_{$feature.type}'>
+                {if !empty($value.img)}
+                <div class="value-name">{$value.value}</div>                                    
+                <a href="{$value.img}" target="new">
+                    <img src='{$value.img}?atime={$smarty.now}' title="{$value.value}" class="image">
+                </a>
+                {else}
+                <div class="dragupload" data-name="{$feature.id}_{$key}_{$feature.type}">
+                    <div class="value-name">{$value.value}</div>                                    
+                    <div class="hint">Нажмите или перетащите изображение сюда</div>
+                    <input type="file" name="{$feature.id}_{$key}_{$feature.type}">
+                    <input type="submit" value="Загрузить">
+                </div>
+                {/if}
+            </div>
+
+            {if !empty($value.img)}
+                <div class="delete">
+                    <input type='button' class="button red" value='удалить'/>
+                </div>
+            {/if}
+            {$wa->csrf()}
+        </form>
+    </div>
+{/foreach}
+
+{else}
+    
+{foreach $service.variants as $key => $value name=foo}
+    <div class="value {if !empty($value.image)}ready{/if}">
+        <form action="?plugin=alaali&action=uploadimg_service" method="post" enctype="multipart/form-data">
+            <div class="value-image" data-imgname='{$service.id}_{$value.id}'>
+                <div class='value-image'>
+                {if !empty($value.image)}
+                    <div class='value-name'>{if !empty($value.name)}{$value.name}{else}<span class="hint">не заданно</span>{/if}</div>
+                    <a href='{$value.image}' target='new'>
+                        <img src='{$value.image}?atime={$smarty.now}' title='{$value.name}' class="image"/>
+                    </a>
+                {else}
+                    <div class='dragupload' data-name="{$service.id}_{$value.id}">
+                        <div class='value-name'>{if !empty($value.name)}{$value.name}{else}<span class="hint">не заданно</span>{/if}</div>
+                        <div class="hint">Перетащите изображение сюда</div>
+                    </div>
+                {/if}                        
+                </div>
+                {if !empty($value.image)}
+                    <div class="delete">
+                        <input type='button' class="button red" value='удалить'/>
+                    </div>
+                {/if}
+            </div>
+            <input type="hidden" name="service_id" value="{$service.id}" />
+            {$wa->csrf()}
+        </form>
+    </div>
+{/foreach}
+{/if}

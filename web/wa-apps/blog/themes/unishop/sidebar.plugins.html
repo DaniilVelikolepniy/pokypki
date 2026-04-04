@@ -1,0 +1,11 @@
+{strip}
+<!-- PLUGINS -->
+{* @event (frontend_action_default|frontend_action_post|frontend_action_page|frontend_action_error).%plugin_id%.sidebar *}
+{foreach $frontend_action as $plugin => $output}
+    {if !empty($output.sidebar)}
+        <div class="aside-wrap aside-wrap--plugin {$plugin}">
+            {$output.sidebar}
+        </div>
+    {/if}
+{/foreach}
+{/strip}

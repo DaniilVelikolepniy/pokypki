@@ -1,0 +1,33 @@
+<div class="kmhideonnew" style="padding-top: 40px;width: 40%;">
+    <h3>Статистика базы данных:</h3>
+    <table class="zebra">
+        <tr>
+            <td>поставщиков</td>
+            <td>{$stat->supplier}</td>
+        </tr>
+        <tr>
+            <td>артикулов поставщиков</td>
+            <td>{$stat->sku}</td>
+        </tr>
+        <tr>
+            <td>наценок</td>
+            <td>{$stat->markup}</td>
+        </tr>
+        <tr>
+            <td>импортов</td>
+            <td>{$stat->import}</td>
+        </tr>
+        <tr>
+            <td>артикулов магазина в импортах</td>
+            <td>{$stat->import_log}</td>
+        </tr>
+        <tr>
+            <td>артикулов поставщиков в импортах</td>
+            <td>{$stat->import_skus}</td>
+        </tr>
+        <tr>
+            <td>"сырые" данные всех обработанных прайсов</td>
+            <td>{$stat->import_history}</td>
+        </tr>
+    </table>
+</div>

@@ -1,0 +1,97 @@
+<div class="dialog" id="setbc-dlg">
+	<div class="dialog-background"></div>
+	<form method="post" action="#">
+		<div class="dialog-window">
+			<div class="dialog-content">
+				<div class="dialog-content-indent">
+					{if $mode == 'condition'}
+						{$max_height = '440px'}
+						<div class="fieldgroup" style="display: block;max-width: 590px;">
+							<p><em>Объединять выбранные значения с помощью </em></p>
+							<p><input name="join_value" type="radio" value="OR" {if $join=='OR' || !$join}checked="checked"{/if}>&nbsp;&nbsp;<em>логического ИЛИ </em>
+							<br>
+							<input name="join_value" type="radio" value="AND"
+								   {if !$andEnable}disabled{/if}
+                                    {if $join=='AND'}checked="checked"{/if}>&nbsp;&nbsp;<em>логического И </em></p>
+							<hr>
+						</div>
+					{else}
+						{$max_height = '580px'}
+						<input name="join_value" type="hidden" value="">
+					{/if}
+					<input name="type_id" type="hidden" value="{if isset($type_id)}{$type_id|escape}{else}null{/if}">
+					<input name="type_value" type="hidden" value="{$type}">
+					{if $act != 'setBase'}
+						<a id="setbc-dlg-check-all" href="#/setbc/checkall" all_count="{count($values)}" >Выбрать все</a><br>
+					{/if}
+					<br>
+					<div class="fieldgroup" style="height: {$max_height};width: 440px;overflow: auto;position: absolute;">
+						<ul class="menu-v with-icons">
+						{if  $type=="category" || $type=='category_base'}
+							<!-- categories begin -->
+							{if !empty($values)}
+							    {$depth = -1}
+								{foreach $values as $value}
+								    {if $value.depth < $depth}
+        								{section name="end-category" loop = $depth - $value.depth}
+        	        						</li>
+            								</ul>
+	        							{/section}
+    	    							{$depth = $value.depth}
+      								{/if}
+							        {if $value.depth == $depth}
+          								</li>
+          								<li>
+      								{/if}
+									{if $value.depth > $depth}
+          								<ul class="menu-v with-icons">
+              							<li>
+	              						{$depth = $value.depth}
+    	  							{/if}
+							        <label>
+            							<i class="icon16 {$icon_type}"></i><input type="{if $act=='setBase'}radio{else}checkbox{/if}" name="value_ids[]" value="{$value.id}" {if isset($selected[$value.id])}checked="checked"{/if}>
+            							<span class="name{if !$value.status} gray{/if}">{$value.name|escape}</span>
+        							</label>
+	
+								{/foreach}
+								{section name="end-category" loop = $depth + 1}
+          							</li>
+        							</ul>
+    							{/section}
+							{/if}
+							<!-- categories end -->
+						{else}
+							{foreach $values as $value}
+								<li>
+									<i class="icon16 {$icon_type}"></i><input type="{if $mode=='action' && $type=='badge' && $act=='set' && !$badge_type}radio{else}checkbox{/if}" name="value_ids[]" value="{$value.value}" {if isset($selected[$value.value])}checked="checked"{/if}>
+									<span class="name">{$value.title|escape}</span>
+								</li>
+							{/foreach}
+						{/if}
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="dialog-buttons">
+				<div class="dialog-buttons-gradient">
+					<input type="submit" value="Установить" class="button green">
+					<i class="icon16 loading" style="display: none;"></i> или <a
+						class="cancel" href="#">отмена</a>
+				</div>
+			</div>
+			{$wa->csrf()}
+		</div>
+	</form>
+</div>
+<script>
+	$(document).ready(function(){
+	    $("#setbc-dlg").on('click', '#setbc-dlg-check-all', function(){
+		    if($('#setbc-dlg :checked').length >= $(this).attr('all_count')){
+				$('#setbc-dlg input[type=checkbox]').prop('checked', false);
+		    }else{
+				$('#setbc-dlg input[type=checkbox]').prop('checked', true);
+		    }
+		    return false;
+		});
+	});
+</script>

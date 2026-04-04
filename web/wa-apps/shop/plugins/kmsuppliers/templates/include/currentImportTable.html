@@ -1,0 +1,17 @@
+<table class="zebra double-padded small">
+    <thead>
+    <tr class="header">
+        <th>Поставщик</th>
+        <th>Количество артикулов</th>
+    </tr>
+    </thead>
+    <tbody>
+    {foreach $supplier_stats.stats as $stat}
+        <tr>
+            <td>{$supplier_stats.suppliers[$stat.supplier_id]['name']|escape}</td>
+            <td>{$stat.article_count}</td>
+        </tr>
+    {/foreach}
+    </tbody>
+</table>
+<p class="hint">Последнее обновление в {$supplier_stats.last_update|wa_datetime}</p>

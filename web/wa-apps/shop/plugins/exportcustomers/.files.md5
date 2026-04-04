@@ -1,0 +1,8 @@
+455d1b787746ba1617645e869eeb83e8 *img/exportcustomers.png
+a1751e1f10a3b96b05d0401c97e72008 *lib/.htaccess
+5a0e3aac646a7d48cef047b28210b639 *lib/actions/backend/shopExportcustomersPluginBackendDirect.controller.php
+22d26f2acccd12676f638d4c0fe3b2eb *lib/actions/backend/shopExportcustomersPluginBackendExport.controller.php
+34dc3056f083cab5d2416a91c493e18f *lib/actions/backend/shopExportcustomersPluginBackendGet.action.php
+935ae6e63d86d51b1e9d20eb9e75b75a *lib/config/plugin.php
+2343d4c4640f17f7869f783c86edd287 *lib/config/settings.php
+782bca4be56d6d076ab9af6c1a3897d6 *lib/shopExportcustomers.plugin.php

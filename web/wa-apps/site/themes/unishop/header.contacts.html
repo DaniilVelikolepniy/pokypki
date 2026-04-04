@@ -1,0 +1,43 @@
+{strip}
+<div class="header_contacts">
+    {$phone = $theme_settings.phone}
+    {if $phone && $theme_settings.static_var_smarty}{eval var=$phone assign='phone'}{/if}
+    {if $wa->shop && empty($theme_settings.phone)}{$phone = $wa->shop->settings('phone')}{/if}
+    {if $phone}
+        {if $wa->isMobile()}
+            <div class="header_phone bs-color"><a href="tel:{$phone|regex_replace:'/[^0-9\+]+/':''}">{$phone}</a></div>
+        {else}
+            <div class="header_phone bs-color">{$phone}</div>
+        {/if}
+    {/if}
+
+    {$phone_2 = $theme_settings.phone_2}
+    {if $phone_2}
+        {if $theme_settings.static_var_smarty}{eval var=$phone_2 assign='phone_2'}{/if}
+        {if $wa->isMobile()}
+            <div class="header_phone bs-color"><a href="tel:{$phone_2|regex_replace:'/[^0-9\+]+/':''}">{$phone_2}</a></div>
+        {else}
+            <div class="header_phone bs-color">{$phone_2}</div>
+        {/if}
+    {/if}
+
+    {if $wa->shop && $theme_settings.plugin_callback}
+        <div class="header_callback sd-color">
+           <i class="fa fa-phone icon" aria-hidden="true"></i>
+           {if $wa->shop && class_exists('shopSkcallbackHelper')}
+                <span class="js-sk-callback-open contacts-callback-btn link-half">[`Order call`]</span>
+           {elseif $wa->shop && class_exists('shopCallbPlugin')}
+                <span id="call-back-button" class="contacts-callback-btn link-half">[`Order call`]</span>
+           {/if}
+        </div>
+    {/if}
+
+    {$isButtonSeoRegionsPlugin = ($wa->isMobile() && $wa->shop && $theme_settings.use_region_plugin == 'seo_regions' && class_exists('shopRegionsViewHelper'))}
+    {$isButtonCitySelectPlugin = ($wa->isMobile() && $wa->shop && $theme_settings.use_region_plugin == 'cityselect' && class_exists('shopCityselectPlugin'))}
+    {if $isButtonSeoRegionsPlugin}
+        <div class="header-contacts_region">{shopRegionsViewHelper::getWindow()}</div>
+    {else if $isButtonCitySelectPlugin}
+        <div class="header-contacts_region">{shopCityselectPlugin::showCity('0')}</div>
+    {/if}
+</div>
+{/strip}

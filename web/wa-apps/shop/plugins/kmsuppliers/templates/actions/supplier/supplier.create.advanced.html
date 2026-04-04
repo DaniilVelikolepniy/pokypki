@@ -1,0 +1,187 @@
+<div data-kmsupplier-settings-tab="advanced" class="field-group">
+    <div class="block">
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">Используются формулы</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$sactive = !empty($supplier.settings.advanced.formula)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][advanced][formula]"
+                            value="0">
+                        <input
+                            type="checkbox"
+                            name="supplier[settings][advanced][formula]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $sactive}checked{/if}>
+                    </li>
+                    <li>
+                        <span class="status {if $sactive} s-off{/if}">
+                            {if $sactive}
+                            Да
+                            {else}
+                            Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint"> В ячейках используются формулы или форматирование отличное от численного или текстового. От этого зависит какой обработчик файлов может использоваться.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xml">
+            <div class="name">Использовать свой XML namespace</div>
+            <div class="value s-ibutton-checkbox">
+                <ul class="menu-h">
+                    {$sactive = !empty($supplier.settings.advanced.kms_namespace)}
+                    <li>
+                        <input
+                            type="hidden"
+                            name="supplier[settings][advanced][kms_namespace]"
+                            value="0">
+                        <input
+                                type="checkbox"
+                            name="supplier[settings][advanced][kms_namespace]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $sactive}checked{/if}>
+                    </li>
+                    <li>
+                        <span class="status {if $sactive} s-off{/if}">
+                            {if $sactive}
+                            Да
+                            {else}
+                            Нет
+                            {/if}
+                        </span>
+                    </li>
+                </ul>
+                <p class="hint"> Некоторые xml не получается прочитать со стандартными настройками, например xml экспортированный из 1С. Попробуйте включить эту настройку и повторить загрузку.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">
+                Кодировка XLS
+            </div>
+            <div class="value">
+                <select name="supplier[settings][advanced][xls][encoding]">
+                    {foreach $xls_settings.encodings as $xls_encoding}
+                    <option {if !empty($supplier.settings.advanced.xls.encoding) && $xls_encoding == $supplier.settings.advanced.xls.encoding}selected="selected"{/if}>{$xls_encoding}</option>
+                    {/foreach}
+                </select>
+                <p class="hint">Используется только при загрузке XLS файла.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">
+                Кодировка CSV
+            </div>
+            <div class="value">
+                <select name="supplier[settings][advanced][csv][encoding]">
+                    {foreach $csv_settings.encodings as $csv_encoding}
+                    <option {if !empty($supplier.settings.advanced.csv.encoding) && $csv_encoding == $supplier.settings.advanced.csv.encoding}selected="selected"{/if}>{$csv_encoding}</option>
+                    {/foreach}
+                </select>
+                <p class="hint">Используется только при загрузке CSV файла.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">
+                Разделитель данных CSV
+            </div>
+            <div class="value">
+                <select name="supplier[settings][advanced][csv][delimiter]">
+                    {foreach $csv_settings.delimiters as $csv_delimiter_value => $csv_delimiter_name}
+                    <option value="{$csv_delimiter_value}" {if !empty($supplier.settings.advanced.csv.delimiter) && $csv_delimiter_value == $supplier.settings.advanced.csv.delimiter}selected="selected"{/if}>{$csv_delimiter_name}</option>
+                    {/foreach}
+                </select>
+                <p class="hint">Используется только при загрузке CSV файла.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">
+                Разделитель текста CSV
+            </div>
+            <div class="value">
+                <select name="supplier[settings][advanced][csv][enclosure]">
+                    {foreach $csv_settings.enclosures as $csv_enclosure_value => $csv_enclosure_name}
+                    <option value="{$csv_enclosure_value}" {if !empty($supplier.settings.advanced.csv.delimiter) && $csv_enclosure_value == $supplier.settings.advanced.csv.delimiter}selected="selected"{/if}>{$csv_enclosure_name}</option>
+                    {/foreach}
+                </select>
+                <p class="hint">Используется только при загрузке CSV файла.</p>
+            </div>
+        </div>
+
+        <div class="field" data-kmsupplier-scope="xls">
+            <div class="name">Количество строк без артикула</div>
+            <div class="value"><input type="text" placeholder="50" name="supplier[settings][advanced][empty_rows]" value="{$supplier.settings.advanced.empty_rows|default:50|escape}"/><p class="hint">Если не указана строка окончания прайс-листа плагин будет читать его пока не обнаружит подряд именно столько строк с пустым артикулом.</p></div>
+        </div>
+
+        <div class="field">
+            <div class="name">
+                Разделители для
+            </div>
+            <div class="value">
+                составного артикула: <input type="text"
+                                            name="supplier[settings][advanced][article_delimiter]"
+                                            value="{if isset($supplier.settings.advanced.article_delimiter)}{$supplier.settings.advanced.article_delimiter|escape}{else}{shopKmsuppliersPluginSupplierSettings::ARTICLE_DELIMITER|escape}{/if}"
+                                            class="small">
+                <p class="hint">Разделитель составных частей артикула.</p>
+            </div>
+            <div class="value">
+                составного описания: <input type="text"
+                                            name="supplier[settings][advanced][description_delimiter]"
+                                            value="{if isset($supplier.settings.advanced.description_delimiter)}{$supplier.settings.advanced.description_delimiter|escape}{else}{shopKmsuppliersPluginSupplierSettings::DESCRIPTION_DELIMITER|escape}{/if}"
+                                            class="small">
+                <p class="hint">Разделитель составных частей описания.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Лишние слова и символы в колонке с количеством или ценой</div>
+            <div class="value">
+                <textarea placeholder="шт.,единиц" name="supplier[settings][advanced][count_cut_words]">{$supplier.settings.advanced.count_cut_words|default:''|escape}</textarea>
+                <p class="hint">Иногда в прайс-листах в ячейке с количеством артикула стоит единица измерения, например "шт", "ед" и тд. Если в прайс-листе этого поставщика есть лишние слова в ячейках с количеством, перечислите их каждый на новой строке. Все символы учитываются (пробелы, невидмые символы и тд). Тогда плагин сможет получать из прайса количественное значение.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Соответствие слов и количества</div>
+            <div class="value">
+                <textarea name="supplier[settings][advanced][words_as_count]" cols="30" rows="5">{$supplier.settings.advanced.words_as_count|default:''|escape}</textarea>
+                <p class="hint">
+                    Используйте эту настройку, когда в прайс-листе поставщика количество артикулов указано словами. С новой строки указите соответствие слово:количество. Например:<br>
+                    <i>бесконечно:</i><br>
+                    <i>много:100</i><br>
+                    <i>мало:5</i><br>
+                    <i>нет:0</i>
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name">Прайс устревает через</div>
+            <div class="value">
+                <input type="number" name="supplier[settings][advanced][expire_in]" value="{$supplier.settings.advanced.expire_in|default:''|escape}"> дней
+                <p class="hint">После последней загрузки прайса по истечение этого количества дней поставшик будет помечен как "устаревший". Для отключения удалите значение.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="name ">Обработчик файлов</div>
+            <div class="value">
+                <select name="supplier[settings][advanced][excel_class]" id="supplier-settings-price-excel-class">
+                    <option>Загрузка</option>
+                </select>
+                <p class="hint" data-kmsupplier-scope="xls">По-умолчанию используется PHPExcel, как самый универсальный. Однако он также явялется самым ресурсоёмким и долгим. Если у вас установлено более новая версия PHP, или размер файла большой (более 10000 строк), или медленный сервер - попробуйте выбрать другой обработчик. В списке обработчики указаны в порядке убывания предпочтительности.</p>
+            </div>
+        </div>
+
+    </div>
+</div>

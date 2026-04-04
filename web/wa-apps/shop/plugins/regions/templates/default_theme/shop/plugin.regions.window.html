@@ -1,0 +1,168 @@
+{function shop_regions_cities classes='' cities=null columns=null group_by_letter_enable=null search=false}
+    {if $wa->isMobile()}
+        {$columns = 1}
+    {/if}
+
+    <div class="{$classes} shop-regions-cities {if $group_by_letter_enable}shop-regions-cities_letter{/if}">
+        {$cities_by_columns = shopRegionsViewHelper::groupByColumns($cities, $columns)}
+        {if $group_by_letter_enable}
+            {$prev_letter = ''}
+        {/if}
+
+        {foreach $cities_by_columns as $_cities}
+            <div class="shop-regions-cities__column">
+                {foreach $_cities as $city}
+                    <div class="shop-regions-cities__city-row">
+                        {if $group_by_letter_enable}
+                            {$letter = mb_substr($city.name, 0, 1)}
+
+                            {if $prev_letter !== $letter}
+                                <span class="shop-regions-cities__city-letter">
+                                    {$letter}
+                                </span>
+                            {/if}
+
+                            {$prev_letter = $letter}
+                        {/if}
+                        <span
+                                class="shop-regions-cities__city"
+                                data-city-id="{$city.id}"
+                        >
+                            {$city.name}
+                        </span>
+                    </div>
+                {/foreach}
+            </div>
+        {/foreach}
+        <div class="shop-regions-cities__not-found-text">
+            Город не найден
+        </div>
+    </div>
+{/function}
+
+{function shop_regions_all_cities classes=''}
+    {if $settings.window_regions_sidebar_enable}
+        {$countries = shopRegionsViewHelper::groupByCountryAndRegion($cities)}
+
+        <div class="{$classes} shop-regions-countries-block">
+            <div class="shop-regions-countries-block__header">Все города</div>
+            <div class="shop-regions-countries-block__container">
+                <div class="shop-regions-countries-block__sidebar">
+                    {foreach $countries as $country_iso3 => $country_info}
+                        <div class="shop-regions-countries-block__regions">
+                            {if count($countries) > 1}
+                                <div class="shop-regions-countries-block__country">
+                                    {$country_info['data']['name']|default:$country_iso3}
+                                </div>
+                            {/if}
+
+                            {foreach $country_info['regions'] as $region_code => $region_info}
+                                <div
+                                        class="shop-regions-countries-block__region {if $country_info@first && $region_info@first}shop-regions-countries-block__region_active{/if}"
+                                        data-country-iso3="{$country_iso3|escape}"
+                                        data-region-code="{$region_code}"
+                                >
+                                    {if count($country_info['regions']) > 1}
+                                        {$region_info['data']['name']|default:$region_code|default:'Прочие'}
+                                    {else}
+                                        {$region_info['data']['name']|default:$region_code|default:'Все города'}
+                                    {/if}
+                                </div>
+                            {/foreach}
+                        </div>
+                    {/foreach}
+                </div>
+                <div class="shop-regions-countries-block__content">
+                    {foreach $countries as $country_iso3 => $country_info}
+                        {foreach $country_info['regions'] as $region_code => $region_info}
+                            <div
+                                    class="shop-regions-countries-block__cities {if $country_info@first && $region_info@first}shop-regions-countries-block__cities_active{/if}"
+                                    data-country-iso3="{$country_iso3|escape}"
+                                    data-region-code="{$region_code}"
+                            >
+
+                                {call shop_regions_cities
+                                cities=$region_info['cities']
+                                columns=$settings.window_columns
+                                group_by_letter_enable=$settings.window_group_by_letter_enable}
+                            </div>
+                        {/foreach}
+                    {/foreach}
+                </div>
+            </div>
+        </div>
+    {else}
+        <div class="{$classes} shop-regions-cities-block">
+            <div class="shop-regions-cities-block__header">Все города</div>
+            {call shop_regions_cities
+            classes='shop-regions-cities-block__cities'
+            cities=$cities
+            columns=$settings.window_columns
+            group_by_letter_enable=$settings.window_group_by_letter_enable}
+        </div>
+    {/if}
+{/function}
+
+{$settings = shopRegionsViewHelper::getSettings()}
+
+<div class="shop-regions-window-wrapper">
+    <div class="shop-regions-window-wrapper__window-wrapper">
+        <div class="shop-regions-window-wrapper__window shop-regions-window {if $settings.window_popular_enable}shop-regions-window_with-popular{/if}">
+            <div class="shop-regions-window-wrapper__close-btn shop-regions-window__close-btn">✖</div>
+            <div class="shop-regions-window__header">{$settings.window_header}</div>
+            <div class="shop-regions-window__sub-header">{$settings.window_subheader}</div>
+            {if $settings.window_search_enable}
+                <div class="shop-regions-window__search shop-regions-window-search">
+                    <input type="text" class="shop-regions-window-search__input" placeholder="Начните вводить название города.." />
+                    <span class="shop-regions-window-search__clear-btn">✖</span>
+                </div>
+            {/if}
+
+            {$sort_all = $settings.window_sort_all}
+
+            {if $settings.window_group_by_letter_enable}
+                {$sort_all = 'name'}
+            {/if}
+
+            {$cities = shopRegionsViewHelper::getCities($sort_all === 'custom')}
+
+            {if $cities}
+                {if $settings.window_popular_enable}
+                    {if $sort_all !== $settings.window_sort}
+                        {$popular_cities = shopRegionsViewHelper::getCities($settings.window_sort === 'custom')}
+                    {else}
+                        {$popular_cities = $cities}
+                    {/if}
+
+                    {$popular_cities = shopRegionsViewHelper::filterPopular($popular_cities)}
+                {/if}
+
+                {if $settings.window_popular_enable && $popular_cities}
+                    <div class="shop-regions-window__cities shop-regions-popular-cities-block">
+                        <div class="shop-regions-popular-cities-block__popular-cities shop-regions-cities-block">
+                            <div class="shop-regions-cities-block__header">Популярные города</div>
+                            {call shop_regions_cities
+                            classes='shop-regions-cities-block__cities'
+                            cities=$popular_cities
+                            columns=$settings.window_columns}
+                            <div class="shop-regions-cities-block__footer">
+                                <span class="shop-regions-popular-cities-block__show-all-cities-btn shop-regions-action-link">Показать все города ({count($cities)})</span>
+                                <span class="shop-regions-popular-cities-block__hide-all-cities-btn shop-regions-action-link">Скрыть все города</span>
+                            </div>
+                        </div>
+                        <div class="shop-regions-popular-cities-block__all-cities">
+                            {call shop_regions_all_cities}
+                        </div>
+                    </div>
+                {else}
+                    {call shop_regions_all_cities classes='shop-regions-window__cities'}
+                {/if}
+                {call shop_regions_cities
+                classes='shop-regions-window__all-cities'
+                cities=shopRegionsViewHelper::getCities()
+                columns=1
+                search=true}
+            {/if}
+        </div>
+    </div>
+</div>

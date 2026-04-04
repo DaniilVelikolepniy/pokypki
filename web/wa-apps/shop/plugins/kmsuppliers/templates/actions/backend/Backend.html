@@ -1,0 +1,35 @@
+<section id="kmsuppliers">
+    <link href="{$wa_app_static_url}plugins/kmsuppliers/css/kmsuppliers.css" rel="stylesheet" type="text/css"/>
+
+    <div class="sidebar right15px">
+        <div class="block s-nolevel2-sidebar"></div>
+    </div>
+    <div class="sidebar left15px">
+        <div class="block s-nolevel2-sidebar"></div>
+    </div>
+    <div class="content left15px right15px s-nolevel2-box">
+        <a href="#" data-km-action="hide-sidebar"><i class="icon10 larr-tiny"></i></a>
+
+        <div id="kmsuppliers-sidebar" class="sidebar left200px">
+            {$sidebar}
+        </div>
+        <div id="kmsuppliers-content" class="content left200px blank bordered-left">
+            <div class="block double-padded">
+                <h1>Поставщики</h1>
+
+                <p>Плагин предоставляет возможности работать с прайс-листами поставщиков. Импортировать прайс-листы
+                    поставщиков и обновлять наличие в магазине.</p>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <script type="text/javascript" src="{$wa_app_static_url}plugins/kmsuppliers/js/kmsuppliers.js"></script>
+    <script type="text/javascript" src="{$wa_app_static_url}plugins/kmsuppliers/js/kmlongaction.js"></script>
+    <script type="text/javascript">
+        $.wa.shopKmSuppliers.init({
+            wa_url: "{$wa_url}"
+        });
+        $.wa.shopKmSuppliers.suppliersSortable();
+        var wa_url = "{$wa_url}";
+    </script>
+</section>

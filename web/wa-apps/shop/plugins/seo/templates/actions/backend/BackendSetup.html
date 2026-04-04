@@ -1,0 +1,17 @@
+<p>
+	Импорт/экспорт
+</p>
+<div id="seo-import-export-page"></div>
+<div class="clear"></div>
+<script>
+	window.plugin_ui_version = {$ui_version|json_encode};
+	window.seo_importexport = {([
+		'groups_storefronts' => $groups_storefronts,
+		'encoding' => $encoding,
+		'delimiters' => $delimiters
+	])|json_encode};
+</script>
+<style>
+	@import "{$wa_url}wa-apps/shop/plugins/seo/assets/importexport.bundle.css?v={$version}";
+</style>
+<script src="{$wa_url}wa-apps/shop/plugins/seo/assets/importexport.bundle.js?v={$version}"></script>

@@ -1,0 +1,338 @@
+<div class="block double-padded align-left">
+
+{literal}    
+<div class='instructions'>
+    <div class='title'><span>Краткие инструкции по интеграции в шаблоны </span><i class="icon16 darr"></i></div>
+    <div class="hidden-block" style="display: none;">
+        <div class="article">
+            <div class="title"><span>Интеграция в блок "выбираемых характеристик"(карточка товара).</span><i class="icon16 darr"></i></div>
+            <div class="content" style="display: none;">
+                Обычно находится в шаблоне product.cart.html, но в некоторых темах product.cart.html используется только для "быстрого просмотра" из каталога. А карточка товара реализована непосредственно в product.html. В этом случае изменения надо делать в обоих шаблонах.
+                <br>
+                Ищем в шаблоне комментарий
+                <pre>       
+                    &lt;!-- SELECTABLE FEATURES selling mode --&gt;
+                </pre>
+                Под ним ищем код и добавляем выделнное жирным
+                <pre>
+                    <strong>&lt;style&gt;
+                        .alaali-img{
+                            height: 30px;/*высота картинки в px*/
+                            width: auto;/*ширина картинки подбирается автоматически, для сохранения пропорций изображения*/
+                        }
+                    &lt;/style&gt;</strong>
+                    {foreach $features_selectable as $f}
+                        ...
+                        {foreach $f.values as $v_id => $v}
+                            <strong>{$v_img = shopAlaaliHelper::getImgHtml($product.id, $f.id, $v_id, 0, "alaali-img")}</strong>
+                            ...
+                            &lt;a data-value="{$v_id}"...
+                                <strong>{if $v_img}
+                                    {$v_img}
+                                {else}</strong>
+                                    ...
+                                <strong>{/if}</strong>
+                            &lt;/a&gt;
+                </pre>
+                У разных тем дизайна код внутри цикла перебора значений характеристик {foreach $f.values as $v_id => $v}..{foreach} может отличаться, но не принципиально.<br>
+                Например может быть такой:<br>
+                <pre>
+                        {foreach $f.values as $v_id => $v}
+                            <strong>{$v_img = shopAlaaliHelper::getImgHtml($product.id, $f.id, $v_id, 0, "alaali-img")}</strong>
+                            ...
+                            &lt;label class="at-stylize-label">
+                                &lt;input data-feature-id="{$f.id}"...
+                                <strong>{if $v_img}
+                                    {$v_img}
+                                {else}</strong>
+                                    ...
+                                <strong>{/if}</strong>
+                            &lt;label&gt;
+                </pre>
+                Смысл всегда остается в том, чтобы вместо вывода значения характеристики вывести картинку. А если картинки нет, то оставить как и было в теме дизайна изначально.<br>
+                Вывод значений характеристики в этом блоке обычно выглядит вот так, с возможными небольшими вариациями:
+                <pre>
+                    {if $f.type == 'color'}&ampnbsp;&lt;i class="icon16 checkmark color_checkmark"&gt;&lt;/i&gt;{/if}
+                    {if $f.type == 'color'}&ampnbsp;&lt;span class="color_name">{strip_tags($v)}&lt;/span&gt;{else}{$v}{/if}
+                </pre>
+                
+                В некоторых темах дизайна, требуется кастомизация блока значения характеристки(внутри которого выводится картинка), так как стандартный блок абсолютно не сочетается c картинкой. Для кастомизации этому блоку надо назначить свой css-класс.
+                В примере выше, этот блок выгдядит так:<br><br>
+                <pre>
+    &lt;a data-value="{$v_id}" href="#"{if $v_id == ifset($default_sku_features[$f.id])}<br> class="selected"{/if}{if $f.type == 'color'} style="{$v->style}; margin-bottom: 20px;"{/if}&gt;...&lt;/a&gt;
+                </pre>
+                Для назначения класса, нужно вывести атрибут class из-под условия {if $v_id == ifset($default_sku_features[$f.id])}...{/if}, добавить проверку на наличие картинки и потом назначить свой класс. Плюс к этому, добавить условие, чтобы для характеристики цвет этот блок не подкрашивался соответсвующим цветом.<br><br>
+                <pre>
+    &lt;a data-value="{$v_id}" href="#" <strong>class="</strong>{if $v_id == ifset($default_sku_features[$f.id])}selected{/if}<br><strong>{if $v_img} alaali{/if}"</strong> {if $f.type == 'color' <strong>&& !$v_img</strong>} style="{$v->style}; margin-bottom: 20px;"{/if}&gt;...&lt;/a&gt;
+                </pre>
+                В примере выше, назначили этому блоку класс "alaali" и теперь через него можем назначить или переопределить любые атрибуты. Например убрать границы блока
+                <pre>
+    .alaali{ border: none; }
+                </pre>
+            </div>
+        </div>
+        
+        <div class="article">
+            <div class="title"><span>Интеграция в блок характеристик товара(карточка товара).</span><i class="icon16 darr"></i></div>
+            <div class="content" style="display: none;">
+                Обычно находится в шаблоне product.html.
+                Найдите блок кода начинающийся с 
+                <pre>
+                        <!-- product features -->
+                        {if $product.features}
+                            ...
+                </pre>
+                Внутри него найдите код
+                <pre>
+                        {if is_array($f_value)}
+                            {if $features[$f_code].type == 'color'}
+                                {implode('&lt;br /&gt; ', $f_value)}
+                            {else}
+                                {implode(', ', $f_value)}
+                            {/if}
+                        {else}
+                            {$f_value}
+                        {/if}
+                </pre>
+                и замените его на
+                <pre>
+                        {if is_array($f_value)}
+                            {foreach $f_value as $v_id => $value}
+                                {$v_img = shopAlaaliHelper::getImgHtml($product.id, $features[$f_code].id, $v_id, 0, 'alaali-img2')}
+                                {if $v_img}
+                                    {$v_img}
+                                {else}
+                                    {if $features[$f_code].type == 'color'} {$value}{else}{$value}{/if}
+                                {/if}
+                            {/foreach}
+                        {else}
+                            {if is_object($f_value)}
+                                {$v_img = shopAlaaliHelper::getImgHtml($product.id, $features[$f_code].id, $f_value.id, 0, 'alaali-img2')}
+                                {if $v_img}{$v_img}{else}{$f_value}{/if}
+                            {else}
+                                {$v_img = shopAlaaliHelper::getImgHtml($product.id, $features[$f_code].id, $f_value, 1, 'alaali-img2')}
+                                {if $v_img}
+                                    {$v_img}
+                                {else}
+                                    {$f_value}
+                                {/if}
+                            {/if}
+                        {/if}
+                </pre>
+            </div>
+        </div>
+        <div class="article">
+            <div class="title"><span>Интеграция в фильтр товаров(страница категорий).</span><i class="icon16 darr"></i></div>
+            <div class="content" style="display: none;">
+                Обычно находится в шаблоне category.html<br>
+                В самом начале шаблона получаем массив с картинками значений характерстик.<br>
+                <strong>{$feature_images = shopAlaaliHelper::getCommon("alaali-filter", 0, 1)}</strong><br>
+                Ищем код фильтра и добавляем выделенное жирным. В {* ... *} пояснения к коду.
+<pre>
+{foreach $filters as $fid => $filter}
+     ...
+    &lt;label&gt;
+            &lt;input type="checkbox"...
+            {*если в массиве картинок есть такое значение id характеристики и внутри*}
+            {*подмассива характеристики присутствует значение характеристикиid($v_id)*}
+            <strong>{if !empty($feature_images[$fid]) && !empty($feature_images[$fid][$v_id])}
+                    {*то выводим картинку*}     {*и рядом текстовое значение(для цвета вырезаем цветную метку)*}  
+                {$feature_images[$fid][$v_id]} {if $filter.type != 'color'}{$v|@escape}{else}{strip_tags($v)}{/if}
+            {else}</strong>
+                {*если картинки нет, то выводим как и было в теме дизайна изначально*}
+                ...{$v}...{*в разных темах дизайна этот код выглядит по разному*}
+            <strong>{/if}</strong>
+</pre>
+            </div>        
+        </div>
+        
+        <div class="article">
+            <div class="title"><span>Интеграция в стандартный блок характеристик в списках товара(страница категорий, списки).</span><i class="icon16 darr"></i></div>
+            <div class="content" style="display: none;">
+                Обычно находится в шаблоне list-thumbs.html. Найти блок кода начинающийся с {if !empty($p.features)}...<br>
+                Внутри него найдите код
+                <pre>
+                    {if is_array($f_value)}
+                        {if $features[$f_code].type == 'color'}
+                            {implode('&lt;br /&gt; ', $f_value)}
+                        {else}
+                            {implode(', ', $f_value)}
+                        {/if}
+                    {else}
+                        {$f_value}
+                    {/if}
+                </pre>
+                и замените на 
+                <pre>
+                    {if is_array($f_value)}
+                        {foreach $f_value as $v_id => $value}
+                            {$v_img = shopAlaaliHelper::getImgHtml($p.id, $features[$f_code].id, $v_id, 0, 'alaali-img2')}
+                            {if $v_img}
+                                {$v_img}
+                            {else}
+                                {if $features[$f_code].type == 'color'} {$value}{else}{$value}{/if}
+                            {/if}
+                        {/foreach}
+                    {else}
+                        {if is_object($f_value)}
+                            {$v_img = shopAlaaliHelper::getImgHtml($p.id, $features[$f_code].id, $f_value.id, 0, 'alaali-img2')}
+                            {if $v_img}{$v_img}{else}{$f_value}{/if}
+                        {else}
+                            {$v_img = shopAlaaliHelper::getImgHtml($p.id, $features[$f_code].id, $f_value, 1, 'alaali-img2')}
+                            {if $v_img}
+                                {$v_img}
+                            {else}
+                                {$f_value}
+                            {/if}
+                        {/if}
+                    {/if}                    
+                </pre>
+            </div>        
+        </div>
+        <div class="article">
+            <div class="title"><span>Описание используемых хэлперов.</span><i class="icon16 darr"></i></div>
+            <div class="content" style="display: none;">
+                <br>
+                <br>
+                <strong><u>shopAlaaliHelper::getCommon(class, keyiscode, settitle)</u></strong><br>
+                <br>
+                Используется для получаения всех общих картинок характеристик.<br>
+                У товара могут быть свои индивидуальные характеристики, поэтому для товара испольльзуйте другой хэлпер.<br>
+                Возваращет массив вида:
+                <pre>
+                    array(
+                        [feature_id]
+                            [value_id_1] => "&lt;img src=...&gt;"
+                            ...
+                            [value_id_N] => "&lt;img src=...&gt;"
+                    )
+                </pre>
+                Используемые параметры:<br><br>
+                <strong>class</strong> - название css-класса тэга &lt;img&gt;. По умолчанию "alaali". Используется для кастомизации вида картинок через css.<br>
+                <strong>keyiscode</strong> - (true/<strong>false</strong>) В качестве ключей массива используются коды характеристик. По умолчанию используются ID.<br>
+                <strong>settitle</strong> - (true/<strong>false</strong>) Добавить в тэг &lt;img&gt; параметр title с названием характеристики. Если очень много характеристик и их значений, может привести к существенному замеделению работы.<br>
+                Пример вызова:<br>
+                {$feature_images = shopAlaaliHelper::getCommon("alaali-filter")}<br>
+                <br>
+                <br>
+                <br>
+                <strong><u>shopAlaaliHelper::getImgHtml(productID, featureID, valueID, by_value(true/false), class)</u></strong><br>
+                <br>
+                Используется только с товаром - в карточке товара, в списках товаров и т.д.<br>
+                Используемые параметры:<br><br>
+                <strong>productID</strong> - ID товара. В карточке товара обычно $product.id, в категориях и списках $p.id<br>
+                <strong>featureID</strong> - ID характеристики. В зависимости от места вызова, может быть каким угодно. Надо ориентироваться по коду.<br>
+                <strong>valueID</strong> - ID значения характеристики. В зависимости от места вызова, может быть каким угодно. Надо ориентироваться по коду.<br>
+                <strong>by_value</strong> - опциальный параметр(по умолчанию 0). Некоторые характеристики не имеют в шаблоне id, поэтому нужно получать её картинку по значению.<br>
+                <div class="hint">см. "Интеграция в блок характеристик товара(карточка товара)"<br>
+                {$v_img = shopAlaaliHelper::getImgHtml($product.id, $features[$f_code].id, $f_value.id, 0, 'alaali-img2')}<br>
+                и так<br>
+                {$v_img = shopAlaaliHelper::getImgHtml($product.id, $features[$f_code].id, $f_value, 1, 'alaali-img2')}<br>
+                </div>
+                <strong>class</strong> - название css-класса тэга &lt;img&gt;. По умолчанию "alaali-img". Используется для кастомизации вида картинок через css.<br>
+            </div>
+        </div>
+        
+        <div class="hint">
+            Инструкции для различных тем дизайна с использованием старых(но вполне рабочих) хэелперов можно найти здесь -> <a href="http://stek-it.com/help/alaali/" target="_blank">stek-it.com/help/alaali/</a>
+        </div>
+    </div>
+</div>
+{/literal}
+
+<form method="post" action="?module=plugins&id=alaali&action=save" name="alaali-settings">
+    <div class="alaali setting">
+        <div class='title'>Настройки</div>
+        <div class="p-field">
+            <span class="p-name">Включить ajax: </span>
+            <span><input value=1 type="checkbox" name="ajax" {if !empty($ajax)}checked="checked"{/if}></span>
+            <div class="p-descr hint">При большом количестве характеристик и их значений работа с полным списком сильно замедляется. В этом случае рекомендуется включить режим ajax. Характеристики будут подгружаться только при раскрытии блока.</div>
+        </div>
+        <div class="p-field">
+            <span class="p-name">Включить ресайз изображений: </span>
+            <span><input value=1 type="checkbox" name="resize" {if !empty($resize)}checked="checked"{/if}></span>
+            <span class="p-descr hint">Ресайз возможен для jpeg/png/gif. Анимированый gif станет статичной картинкой<div class=""></div></span>
+            <div class="p-sub-field" {if empty($resize)}style="display: none;"{/if}>
+                <span class="p-name">Тип ресайза: </span>
+                <span><input type="text" name="size" value="{if !empty($size)}{$size}{else}100x0{/if}" placeholder="100x0"></span>
+                <div class="p-descr hint">Типы такие же, как и у магазина. Примеры:
+                    <div>Макс. ( Ширина, Высота ), задается как 100</div>
+                    <div>Ширина = 100 px, Высота = авто, задается как 100x0</div>
+                    <div>Ширина = авто, Высота = 100 px, задается как 0x100</div>
+                    <div>Квадратная обрезка: 100x100 px, задается как 100x100</div>
+                    <div>Прямоугольная обрезка: Ширина = 300px, Высота = 100 px, задается как 300x100</div>
+                </div>
+            </div>            
+            <div class="p-sub-field" {if empty($resize)}style="display: none;"{/if}>
+                <span class="p-name">Качество сохраяемого изображения: </span>
+                <span><input type="text" name="quality" value="{if !empty($quality)}{$quality}{else}90{/if}" placeholder="90"></span>
+                <div class="p-descr hint">Если не указано, используется значение 90</div>
+            </div>
+        </div>
+    </div>
+    <input type="submit" value="Сохранить" class="button green">
+    {$wa->csrf()}
+</form>
+</div>
+
+{literal}
+<script>
+    $('form[name=alaali-settings] input').change(function() {
+        $('form[name=alaali-settings] input[type=submit]').removeClass('green').addClass('yellow');
+    });
+    $('form[name=alaali-settings] input[name=resize]').change(function() {
+        if($(this).attr("checked") != 'checked') {
+            $(this).closest('.p-field').find('.p-sub-field input').attr('disabled', 'disabled');
+            $(this).closest('.p-field').find('.p-sub-field').fadeOut();
+        } else {
+            $(this).closest('.p-field').find('.p-sub-field input').removeAttr('disabled');
+            $(this).closest('.p-field').find('.p-sub-field').fadeIn();
+        }
+    });
+    
+    $('.instructions>.title').on('click', function () {
+        var t = $(this).find('span').html();
+        if ($('.instructions .hidden-block').is(":visible")){
+            $('.instructions .hidden-block').fadeOut(200);
+            $(this).html('<span>'+t+'</span>' + '<i class="icon16 darr"></i>');
+        } else {
+            $('.instructions .hidden-block').fadeIn(200);
+            $(this).html('<span>'+t+'</span>' + '<i class="icon16 uarr"></i>');
+        }
+    });
+    $('.article>.title').on('click', function () {
+        var content = $(this).closest('.article').find('.content');
+        var t = $(this).find('span').html();
+        if (content.is(":visible")){
+            content.fadeOut(200);
+            $(this).html('<span>'+t+'</span>' + '<i class="icon16 darr"></i>');
+        } else {
+            content.fadeIn(200);
+            $(this).html('<span>'+t+'</span>' + '<i class="icon16 uarr"></i>');
+        }
+    });
+
+    $("form[name='alaali-settings']").on("submit", function () {
+        var self = $(this);
+        $.post($(this).attr("action"), $(this).serialize(), function () {
+            $("<i class='icon16 yes'></i>").insertAfter(self).fadeOut(function () {$(this).remove()});
+            window.location.reload();
+        });
+        return false;
+    });
+</script>
+
+<style>
+    .alaali.setting{padding-bottom: 30px;margin-bottom: 10px;border-bottom: 2px solid #f0f0f0;}
+    .alaali.setting>.title{font-weight: bold;margin-bottom: 5px;border-bottom: 1px dotted;}
+    .alaali.setting .p-field{margin-bottom: 15px;}
+    .alaali.setting .p-sub-field{margin-left: 15px;}
+    .instructions{margin-bottom: 25px;}
+    .instructions>.title{margin-bottom: 1px;border-bottom: 1px dotted;display: inline-block;cursor: pointer; font-weight: bold;}
+    .instructions>.settings-hidden{padding: 15px;border: 1px solid #ccc;border-top: none;box-shadow: 0px 2px 2px 0px #aaa;background: #eee;}    
+    .article{margin: 15px;padding: 15px;box-shadow: 0 0 2px 2px #aaa;}
+    .article>.title{padding-bottom: 2px;font-style: italic;font-weight: bold;margin-bottom: 10px;}
+    .article>.title>span{border-bottom: 1px solid #aaa;cursor: pointer;}
+    .article>.content{}
+</style>
+{/literal}

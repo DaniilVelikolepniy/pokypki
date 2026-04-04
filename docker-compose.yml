@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.1-apache
+    container_name: shop_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html
+    depends_on:
+      - db
+    command: >
+      bash -c "docker-php-ext-install mysqli pdo pdo_mysql &&
+               a2enmod rewrite &&
+               apache2-foreground"
+
+  db:
+    image: mysql:5.7
+    platform: linux/amd64
+    container_name: shop_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: REDACTED
+      MYSQL_DATABASE: REDACTED
+      MYSQL_USER: REDACTED
+      MYSQL_PASSWORD: REDACTED
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: shop_phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: REDACTED
+      PMA_PASSWORD: REDACTED
+    depends_on:
+      - db

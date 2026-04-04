@@ -1,0 +1,32 @@
+{if $products}
+{foreach $products as $p}
+	<tr class="part_prds a_prd" pid="{$p.id|escape}" style="display:none;cursor: pointer;">
+		<td class="prd-{$p.id|escape}">
+			{if isset($p.image_crop_small)}
+				<img src="{$p.image_crop_small|escape}"></td>
+			{/if}
+		<td class="prd-{$p.id|escape}"> 
+			{$p.name|escape}&nbsp;<span class="gray">{$p.sku|escape}</span><br>
+
+			{if $p.min_price != $p.max_price && $p.sku_count > 1}
+				<span class="gray">{$p.min_price|escape} ... {$p.max_price|escape} {$shop_currency.sign|escape}</span>
+			{else}
+				<span class="gray">{$p.price|escape} {$shop_currency.sign|escape}</span>
+			{/if}
+			{if $p.count === "0"}
+				&nbsp;&nbsp;&nbsp;&nbsp;<span class="small gray">Нет в наличии</span>
+			{elseif $p.count}
+				&nbsp;&nbsp;&nbsp;&nbsp;<span class="small gray">Осталось {$p.count|escape}</span>
+			{/if}
+		</td>
+		<td class="prd-{$p.id|escape}" {if $exclude_set && $exclude_all}style="width:60px"{/if}>
+			{if $exclude_set}
+				<span style="display:inline-block;"><a pid="{$p.id|escape}" class="setbc-exclude-rule-product" title="Исключить для этого правила"><i class="icon16 luggage"></i></a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+			{/if}
+			{if $exclude_all}
+				<span style="display:inline-block;"><a pid="{$p.id|escape}" all-rules="1" class="setbc-exclude-rule-product" title="Исключить для всех правил"><i class="icon16 lock"></i></a></span>
+			{/if}
+		</td>
+	</tr>
+{/foreach}
+{/if}

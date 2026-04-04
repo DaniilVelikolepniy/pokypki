@@ -1,0 +1,15 @@
+{$category = $wa->shop->categories(0, 0)}
+{if $category}
+    <ul class="sub-categories">
+        {foreach $category as $c}
+            {if $c.dirpic}
+                <li>
+                    <img src="{$wa_url}wa-data/public/shop/dirpic/dirpics/{$c.id}/{$c.id}.96x0.jpg">
+                    <a href="{$c.url}">{$c.name|escape}</a>
+                </li>
+            {else}
+                <li><a href="{$sc.url}">{$sc.name|escape}</a></li>
+            {/if}
+        {/foreach}
+    </ul>
+{/if}

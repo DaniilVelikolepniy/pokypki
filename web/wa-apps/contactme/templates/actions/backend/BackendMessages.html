@@ -1,0 +1,67 @@
+<h5 class="custom-pt-4">[`Messages`]</h5>
+
+
+{if (!empty($messages))}
+    <table class="contactme-zebra contactme-messages">
+    <tr>
+        <th>[`ID`]</th>
+        <th>[`Profile`]</th>
+        
+        <th>[`Date`]</th>
+        <th>[`Status`]</th>
+        <th>[`Contact`]</th>
+        <th>[`Referer`]</th>
+        <th>&nbsp;</th>
+    </tr>
+    {foreach $messages as $message}
+        <tr data-id="{$message.id}" class="contactme-message-link {if $message.status == 'new'}new{/if}">
+            <td>{$message.id}</td>
+            <td>{$message.profile_name}</td>
+            
+            <td>{$message.create_datetime|wa_datetime:"humandatetime"}</td>
+            <td>{$message.status}</td>
+            <td>
+                <div class="d-flex align-items-center">
+                {if !empty($message.contact)}
+                    {if !empty($message.contact['photo_url'])}
+                        <div class="profile image24px">
+                            <div class="image">
+                                <img src="{$message.contact['photo_url']}" class="userpic custom-mr-4 contactme-contact-photo"/>
+                            </div>
+                        </div>
+                        
+                    {/if}
+                    {if !empty($message.contact['name'])}
+                        {$message.contact['name']}
+                    {/if}
+                {/if}
+                </div>
+            </td>
+            <td>{if !empty($message['referer_name'])}{if !empty($message['referer_url'])}<a href="{$message['referer_url']}" target="_blank" title="{$message['referer_name']|escape}">{/if}{$message['referer_name']|escape|truncate:50}{if !empty($message['referer_url'])}</a>{/if}{/if}</td>
+            <td><span class=" cursor-pointer contactme-delete-message" title="[`Delete`]" data-id="{$message.id}"><i class="fas fa-trash "></i></span></td>
+        </tr>
+    {/foreach}
+    </table>
+    
+    {if $pages_count > 1}
+        
+        
+        <ul class="paging">
+            
+            {if $page > 1}
+                <li><a href="#/messages/{($page-1)}">←</a></li>
+            {/if}
+            {for $i=1; $i<=$pages_count; $i++}
+                <li class="{if $i == $page}selected{/if}"> <a href="#/messages/{$i}">{$i}</a></li>
+            {/for}
+            
+            {if $page < $pages_count}
+                <li><a href="#/messages/{($page+1)}">→</a></li>
+            {/if}
+        </ul>
+    {/if}
+{else}
+    <div>[`Messages not found`]</div>
+{/if}
+
+

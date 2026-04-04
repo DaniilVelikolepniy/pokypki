@@ -1,0 +1,27 @@
+<script src="{$wa_static_url}wa-apps/shop/plugins/regions/js/regions.js?v={$plugin_version}" defer></script>
+
+{$settings = shopRegionsViewHelper::getSettings()}
+{$dadata_locations = shopRegionsViewHelper::getDadataLocations()}
+
+{if $settings.load_default_css_enable}
+    <link rel="stylesheet" href="{$wa_static_url}wa-apps/shop/plugins/regions/css/default.css?v={$plugin_version}" />
+{/if}
+{if $settings.load_default_js_enable}
+    <script src="{$wa_static_url}wa-apps/shop/plugins/regions/js/default.js?v={$plugin_version}" defer></script>
+{/if}
+
+{if $settings.load_jquery_suggestions_enable}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suggestions-jquery@22.6.0/dist/css/suggestions.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/suggestions-jquery@22.6.0/dist/js/jquery.suggestions.min.js" defer></script>
+{/if}
+
+<script>
+    window.shop_plugins_regions = {[
+        'window_html' => shopRegionsViewHelper::renderWindow(),
+        'settings' => [
+            'dadata_token' => $settings.dadata_api_key,
+            'switch_to_unregistered_city_enabled' => $settings.switch_to_unregistered_city_enabled
+        ],
+        'dadata_locations' => $dadata_locations
+    ]|json_encode};
+</script>

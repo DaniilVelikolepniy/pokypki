@@ -1,0 +1,136 @@
+<div class="block double-padded" data-kmsupplier="skus">
+
+    <div class="block padded">
+        <h1>Необработанные артикулы из прайсов для текущего импорта</h1>
+    </div>
+
+    <div class="block padded">
+        Статистика по загруженным артикулам:
+    </div>
+
+    {include file='../../include/currentImportTable.html' supplier_stats=$supplier_stats inline}
+
+    <div class="block padded">
+        <i class="icon16 search before-input"></i><input data-kmsupplier-action="search" type="search" placeholder="Товар, Артикул, Артикул поставщика" value="{$search|escape}">
+    </div>
+
+    <table class="zebra double-padded skus">
+        <thead>
+        <tr class="header">
+            <th>Поставщик</th>
+            <th>Строка в прайсе</th>
+            <th>Артикул</th>
+            <th>Описание</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Группа</th>
+            <th>Другие данные</th>
+        </tr>
+        </thead>
+        <tbody>
+        {foreach $articles as $art_k => $art}
+        <tr>
+            <td class="hint">{$art.supplier_name|escape}</td>
+            <td>{$art.row}</td>
+            <td>{$art.article|escape}</td>
+            <td class="hint">{$art.description|escape}</td>
+            <td>{$art.price}</td>
+            <td>{$art.count}</td>
+            <td>{$art.group|escape}</td>
+            <td class="hint">
+                {if $art.other_fields}{foreach $art.other_fields|json_decode:1 as $name => $value}
+                    <li>{$name} = {$value}</li>
+                {/foreach}{/if}
+            </td>
+        </tr>
+        {/foreach}
+        </tbody>
+    </table>
+
+    <div class="block paging">
+        <div class="c-page-list">
+            <span style="margin-right:20px;">Всего артикулов: <span id="total-rows">{$total_rows}</span></span>
+            {if count($pagination) > 1}
+            <span>
+                {foreach $pagination as $page => $offset}
+                {if $offset !== false}
+                    <a{if $current_page == $page} class="selected"{/if} href="#/importCurrent/{$offset}/{$records}/{$search_url_append|urlencode}">{$page}</a>
+                {else}
+                    ...
+                {/if}
+                {/foreach}
+                {if $current_page != 1}
+                    <a href="#/importCurrent/{$start-$records}/{$records}/{$search_url_append|urlencode}"
+                       class="prevnext"><i class="icon10 larr"></i> пред</a>
+                {/if}
+                {if $current_page != $page}
+                    <a href="#/importCurrent/{$start+$records}/{$records}/{$search_url_append|urlencode}"
+                       class="prevnext">след <i class="icon10 rarr"></i></a>
+                {/if}
+                </span>
+            {/if}
+        </div>
+        <div class="c-page-num">Показывать
+            {$records_on_page = [10, 30, 50, 100, 200, 500]}
+            <select id="records-per-page">
+                {foreach $records_on_page as $onpage}
+                <option value="{$onpage}" {if $records==$onpage} selected="selected" {/if}>{$onpage}</option>
+                {/foreach}
+            </select> артикулов
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div class="block">
+        <a href="#" class="button" data-kmsupplier-action="clear-current">Очистить</a>
+    </div>
+
+    <div class="clear"></div>
+</div>
+
+<script>
+    'use strict';
+    (function ($) {
+        var $skus_wrapper = $('[data-kmsupplier="skus"]');
+
+        $.wa.shopKmSuppliers.reloadSidebar();
+
+        $('#records-per-page').on('change', function (e) {
+            var records = $(this).val();
+            $.storage.set('shop/suppliers/import_current_skus', records);
+            window.location.hash = '#/importCurrent/{$start}/' + records + '/{$search_url_append|urlencode}';
+        });
+
+        // Search field
+        var submitSearch = function() {
+            var $input = $(this),
+                search_string = $input.val(),
+                new_hash = $.wa.shopKmSuppliers.cleanHash('#/importCurrent/{$start}/{$records}/' + encodeURIComponent(search_string));
+            if ($.wa.shopKmSuppliers.getHash() != new_hash) {
+                $.wa.shopKmSuppliers.showLoading($('#kmsuppliers-content'), true);
+                window.location.hash = new_hash;
+            }
+            return false;
+        };
+
+        $('[data-kmsupplier-action="search"]').keyup(function(e) {
+            if (e.which != 13 && e.which != 10) {
+                return false;
+            }
+            return submitSearch.apply(this);
+        }).bind('search', submitSearch);
+
+        function updateTotalRows(n) {
+            $('#total-rows').text(n);
+        }
+
+        $('[data-kmsupplier-action="clear-current"]').on('click', function (e) {
+            e.preventDefault();
+
+            $.post('?plugin=kmsuppliers&module=import&action=current', function (e) {
+                $.wa.shopKmSuppliers.redispatch();
+            })
+        })
+
+    }(jQuery));
+</script>

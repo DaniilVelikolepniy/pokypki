@@ -1,0 +1,17 @@
+<div class="tab-content wa-dropdown-content">
+	<p>В содержимом, а так же в META-полях SEO-страниц можно использовать Smarty. Ниже перечислены основные переменные для создания уникальных SEO-страниц. Хелперы так же разрешено использовать.</p>
+	<div class="fields">
+		{foreach $vars as $var}
+		<div class="field{if !empty($var.subfield)} subfield{/if}">
+			<div class="name">
+				<a href="#" class="inline-link"><b><i>{literal}{{/literal}{$var.var}{literal}}{/literal}</i></b></a>
+			</div>
+			<div class="value">
+				<span class="hint">
+					{$var.description}
+				</span>
+			</div>
+		</div>
+		{/foreach}
+	</div>
+</div>

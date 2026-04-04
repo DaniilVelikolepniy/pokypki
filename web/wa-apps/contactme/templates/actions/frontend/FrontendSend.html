@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+{if $contactme_result > 0}
+<div class="contactme-result contactme-success">[`Message successfully sent`]<br>[`Thanks!`]</div>
+{else}
+    {if $contactme_result == -2}
+        <div class="contactme-result contactme-error">[`The file could not be uploaded. Check the file size and type.`]<br>[`Max filesize:`] {$max_filesize|escape}<br>[`Documents, archives, and images are accepted.`]<br><span class="contactme-hint">*.jpg, *.jpeg, *.png, *.gif, *.webp, *.mp4, *.txt, *.doc, *.docx, *.pdf, *.xlsx, *.xls, *xml, *csv, *.zip, *.gz, *.rar</span></div>
+    {elseif $contactme_result == -1}
+        <div class="contactme-result contactme-captcha-error">[`Captcha is not valid.`]</div>
+    {else}
+        <div class="contactme-result contactme-error">[`An error occured`]<br>[`Please, try again later.`]</div>
+    {/if}
+{/if}
+</body>
+</html>

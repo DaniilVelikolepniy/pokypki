@@ -1,0 +1,6 @@
+{strip}
+<form method="get" action="{$wa_app_url}" class="blog-search margin-bottom">
+    <input type="search" name="query" {if !empty($blog_query)}value="{$blog_query}"{/if} placeholder="[`Search posts`]">
+    <i class="fa fa-search icon btn-inner-input sd-color js-submit-form" aria-hidden="true"></i>
+</form>
+{/strip}

@@ -1,0 +1,151 @@
+<div id="listpricecategory-dialog" >
+    <div class="block hierarchical collapsible" id="listpricecategory_div">
+        <div class="block fields form">
+            <form id="listpricecategory-form" action="" method="POST">
+               <input type="hidden" name="category_id" value="{$category_id}">
+               
+               <div class="name"><img src="{$wa_url}wa-apps/shop/plugins/listpricecategory/img/listpricecategory.png" style="padding-right: 10px;"> [`Установить зачеркнутую цену всем товарам в категории`] <a href="javascript:void(0)" id="block_change" class="inline-link"> <b><i>[`показать панель управления зачеркнутыми ценами`]</i></b></a></div>
+               <div id="block_list_change">
+                <div class="field-group" style="margin-bottom: 10px;">
+                    <div class="field">
+
+                        <div class="block_change_price">
+                            <div class="no-shift block_value">
+                                <label>
+                                     <input type="radio" name="listprice_mode" value="clear" checked="">
+                                     [`Обнулить все <s>зачеркнутые цены</s>`]
+                                </label>
+                            </div>
+                            <div class=" no-shift block_value">
+                                <label>
+                                    <input type="radio" id="radio_listprice_mode_percent" name="listprice_mode" value="percent">
+                                    [`Установить <s>зачеркнутую цену</s> как если бы была применена скидка`]&nbsp;<input type="number" max="100" class="small short numerical" name="listprice_percent_value" value="0">&nbsp;<span class="small">%</span>
+                                </label>
+                            </div>
+                            <div class="no-shift block_value">
+                                <label>
+                                    <input type="radio" id="radio_listprice_mode_fixed" name="listprice_mode" value="fixed">
+                                    [`Установить фиксированную <s>зачеркнутую цену</s>`]&nbsp;<input type="number" class="small short numerical" name="listprice_fixed_value" value="0">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+               
+                  <div class="field">
+                    <div class="block_change_price">
+                        <div class="no-shift block_value">
+                           <label>
+                               <input type="radio" id="radio_listprice_mode_real_percent" name="listprice_mode" value="real_percent">
+                               [`Установить <span class="danger">текущую цену</span> в <s>зачеркнутую цену</s> , а <span class="danger">текущую</span> уменьшить на`]&nbsp;<input type="number" max="100" class="small short numerical" name="listprice_real_percent_value" value="0">&nbsp;<span class="small">%</span>
+                           </label>
+                        </div>
+                        <div class=" no-shift block_value">
+                          <label>
+                              <input type="radio" id="radio_listprice_mode_real_percent" name="listprice_mode" value="return_price">
+                              [`Установить <s>зачеркнутую цену</s> в <span class="danger">текущую цену</span> , а <s>зачеркнутую</s> обнулить`]&nbsp;
+                          </label>
+                      </div>
+                   </div>
+                 </div>
+                  {if $show_correct_price_menu_item eq 1}
+                  <div class="field">
+                    <div class="block_change_price">
+                        <div class=" no-shift block_value">
+                          <label>
+                              <input type="radio" id="radio_listprice_mode_real_percent" name="listprice_mode" value="correct_price">
+                              <span class="danger">[`Откорректировать цены`]</span>&nbsp;
+                          </label>
+                      </div>
+                   </div>
+                 </div>
+                  {/if}
+
+                </div>
+                   
+                   
+                   
+                <div class="field-group" style="margin-top: 20px;">        
+                    <div class="field">
+                       <div class="block_value ">
+                          <input type="submit" class="button blue" value="[`Установить зачеркнутую цену`]" />
+                       </div>
+                    </div>
+                 </div> 
+               </div> 
+            </form>    
+        </div>
+    </div>
+</div>
+
+<style>
+    #listpricecategory-dialog {
+        font-size: 14px;
+        width: 100%;
+        display: inline-block;
+    }
+    #listpricecategory-dialog *{
+        /*font-size: 14px;*/
+        line-height: 15px;
+    }
+    
+    #listpricecategory-dialog .danger {
+        color: red;
+    }
+    .block_change_price{
+        border: 1px solid #aaa;
+        border-radius: 10px;
+        display: inline-block;
+        font-size: 12px;
+        min-width: 99%;
+    }
+    .block_change_price .block_value{
+        margin: 7px 20px;
+        position: relative;
+    }
+    #block_list_change{
+        display: none;
+    }
+</style>
+
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#listpricecategory-form').submit(function () {
+           $.post('?plugin=listpricecategory&action=setListPrice',$(this).serialize(), 
+            function (response) {
+                self.location.reload();
+            }, "json");
+
+            return false;
+        });
+        
+        $('input[name=listprice_percent_value]').focus(function() {
+            $('#radio_listprice_mode_percent').prop('checked',true);
+            return false;
+        });
+        
+        $('input[name=listprice_real_percent_value]').focus(function() {
+            $('#radio_listprice_mode_real_percent').prop('checked',true);
+            return false;
+        });
+        
+        $('input[name=listprice_fixed_value]').focus(function() {
+            $('#radio_listprice_mode_fixed').prop('checked',true);
+            return false;
+        });
+        
+        $("#block_change").click(function() {
+            if ( $("#block_list_change").css('display') == 'none' ) {
+                $("#block_list_change").show(100);
+                $( "#block_change b i" ).html("[`скрыть панель управления зачеркнутыми ценами`]");
+            } else {
+                $("#block_list_change").hide(100);
+                $( "#block_change b i" ).html("[`показать панель управления зачеркнутыми ценами`]");
+            }
+        });
+    });
+    
+
+
+</script>

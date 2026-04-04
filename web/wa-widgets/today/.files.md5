@@ -1,0 +1,11 @@
+253f58e01e4099cda0df5c3d58842f2f *img/today.png
+a1751e1f10a3b96b05d0401c97e72008 *lib/.htaccess
+f549c2c1bd0b5ef4c2ffb20058ce5383 *lib/config/requirements.php
+0b384cdcc4269e100c2146668965621b *lib/config/widget.php
+6ff8296d8e7cd70af92bb11f5e4b5c7f *lib/today.widget.php
+a1751e1f10a3b96b05d0401c97e72008 *locale/.htaccess
+36569dfd938e81095dac98ec04facea9 *locale/en_US/LC_MESSAGES/widget_today.po
+12ada869c3697f29e62f252bd0168151 *locale/ru_RU/LC_MESSAGES/widget_today.mo
+9788c1d99090af853145cd3ee5d78e74 *locale/ru_RU/LC_MESSAGES/widget_today.po
+a1751e1f10a3b96b05d0401c97e72008 *templates/.htaccess
+cfd151be392b6586b74a705cd05e4c1b *templates/Default.html

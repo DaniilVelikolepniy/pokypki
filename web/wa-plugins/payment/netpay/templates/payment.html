@@ -1,0 +1,11 @@
+<form action="{$netpay_url}" method="POST" target="_blank" id="netpay">                 
+                <input type="hidden" name="data" value="{$data}">
+                <input type="hidden" name="auth" value="{$auth}">
+                <input type="hidden" name="expire" value="{$expire}">
+                <input type="submit" name="Submit" value="Оплатить онлайн"> 
+</form>
+<script type="text/javascript">
+    //setTimeout(function () {
+    //    document.getElementById('netpay').submit();
+    //}, 3000);
+</script>

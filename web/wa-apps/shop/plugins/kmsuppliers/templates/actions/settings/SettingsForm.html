@@ -1,0 +1,108 @@
+{if !$external}
+<form action="?module=plugins&id=kmsuppliers&action=save" method="post" id="plugins-settings-form">
+{/if}
+
+    {$wa->csrf()}
+
+    <ul class="tabs">
+        <li data-kmsupplier-action-show-tab="common"><a href="#">Основные настройки</a></li>
+        <li data-kmsupplier-action-show-tab="markup"><a href="#">Наценки</a></li>
+        <li data-kmsupplier-action-show-tab="active"><a href="#">Активные артикулы</a></li>
+        <li data-kmsupplier-action-show-tab="unactive"><a href="#">Неактивные артикулы</a></li>
+        <li data-kmsupplier-action-show-tab="advanced"><a href="#">Расширенные настройки</a></li>
+    </ul>
+
+    <div class="block fields form padded tab-content">
+        <div data-kmsupplier-settings-tab="common">
+            {include file="./settings.common.html" inline}
+            {include file="./settings.cli.html" inline}
+            {if !$external}
+            {include file="./settings.info.html" inline}
+            {/if}
+        </div>
+        <div data-kmsupplier-settings-tab="markup">
+            {include file="./settings.markup.html" inline}
+        </div>
+        <div data-kmsupplier-settings-tab="active">
+            {include file="./settings.active.html" inline}
+        </div>
+        <div data-kmsupplier-settings-tab="unactive">
+            {include file="./settings.unactive.html" inline}
+        </div>
+        <div data-kmsupplier-settings-tab="advanced">
+            {include file="./settings.advanced.html" inline}
+        </div>
+    </div>
+
+{if !$external}
+    <div class="field kmhideonnew">
+        <div class="value submit">
+            <input type="submit" class="button green" value="Сохранить">
+            <span id="plugins-settings-form-status" style="display:none">
+                <i style="vertical-align:middle" class="icon16 yes"></i> [`Saved`]
+            </span>
+        </div>
+    </div>
+</form>
+{/if}
+
+<script type="text/javascript">
+    $('#kmsuppliers-markup-sort').sortable({
+        opacity: 0.75,
+        items: 'li.sortable',
+        handle: '.sort',
+        cursor: 'move',
+        tolerance: 'pointer'
+    });
+
+    $('#stock-change').on('change', function() {
+        var $this = $(this);
+        if ($this.val() == 0) {
+            $('#stock-usecount, #stock-id').val(0);
+        }
+    });
+
+    // todo: set yes if chosen
+    $('#stock-usecount, #stock-id').on('change', function() {
+        var $this = $(this);
+        if ($this.val() > 0) {
+            $('#stock-change').val(1);
+        }
+    });
+
+    $('.i-button').iButton({
+        labelOn: "",
+        labelOff: "",
+        classContainer: "ibutton-container mini"
+    }).change(function () {
+        var $status = $(this).closest("div.s-ibutton-checkbox").find('span.status'),
+            on = $status.data('on-text') ? $status.data('on-text') : 'Да',
+            off = $status.data('off-text') ? $status.data('off-text') : 'Нет';
+
+        $status.html(this.checked ? on : off).toggleClass('s-off');
+
+        $(this).trigger('ibuttonChange.kmsuppliers', { status: !!this.checked });
+    });
+
+    $('#stock-count-sum').on('ibuttonChange.kmsuppliers', function (e, data) {
+        if (data.status) {
+            $('#stock-count-sum-type').closest('.field').slideDown();
+        } else {
+            $('#stock-count-sum-type').closest('.field').slideUp();
+        }
+    });
+
+    $('[data-kmsupplier-action-show-tab]').on('click', function(e) {
+        e.preventDefault();
+
+        var $li = $(this),
+            tab = $li.data('kmsupplier-action-show-tab');
+
+        $li.addClass('selected').siblings().removeClass('selected');
+
+        $('[data-kmsupplier-settings-tab="'+tab+'"]').show().siblings().hide();
+    });
+
+    $('[data-kmsupplier-action-show-tab]:first').addClass('selected');
+    $('[data-kmsupplier-settings-tab]').hide().filter(':first').show();
+</script>

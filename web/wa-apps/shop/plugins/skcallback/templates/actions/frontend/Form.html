@@ -1,0 +1,138 @@
+{strip}
+<script src="{$shopSkCallbackPathJS}{if $skcallback_settings.minimization}shopSkCallback.min.js?1{else}shopSkCallback.js?1{/if}"></script>
+
+<div class="shop-sk-callback js-sk-callback">
+
+    {if $skcallback_defines.title}
+        <div class="shop-sk-callback__title">{$skcallback_defines.title}</div>
+    {/if}
+
+    {if $skcallback_defines.text}
+        <div class="shop-sk-callback__text">{$skcallback_defines.text}</div>
+    {/if}
+
+    <form class="shop-sk-callback__form js-sk-callback-form">
+
+        {$wa->csrf()}
+
+        {foreach $skcallback_controls as $control}
+            {if $control.type_name == 'phone'}
+                <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_phone" data-id="{$control.id}">
+                    <div class="shop-sk-callback__name">{$control.title}{if $control.require}*{/if}</div>
+                    <div class="shop-sk-callback__control">
+                        <input type="text" name="sk_callback_form[{$control.id}]" class="shop-sk-callback__input{if $control.additional} js-sk-callback-maskedinput{/if}" data-mask="{$control.additional}" value="" />
+                        <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                    </div>
+                </div>
+            {elseif $control.type_name == 'email'}
+                <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_email" data-id="{$control.id}">
+                    <div class="shop-sk-callback__name">{$control.title}{if $control.require}*{/if}</div>
+                    <div class="shop-sk-callback__control">
+                        <input type="text" name="sk_callback_form[{$control.id}]" class="shop-sk-callback__input" value="" />
+                        <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                    </div>
+                </div>
+            {elseif $control.type_name == 'name'}
+            <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_text" data-id="{$control.id}">
+                <div class="shop-sk-callback__name">{$control.title}{if $control.require}*{/if}</div>
+                <div class="shop-sk-callback__control">
+                    <input type="text" name="sk_callback_form[{$control.id}]" class="shop-sk-callback__input" value="" />
+                    <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                </div>
+            </div>
+            {elseif $control.type_name == 'text'}
+                <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_text" data-id="{$control.id}">
+                    <div class="shop-sk-callback__name">{$control.title}{if $control.require}*{/if}</div>
+                    <div class="shop-sk-callback__control">
+                        <input type="text" name="sk_callback_form[{$control.id}]" class="shop-sk-callback__input" value="" />
+                        <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                    </div>
+                </div>
+            {elseif $control.type_name == 'textarea'}
+                <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_textarea" data-id="{$control.id}">
+                    <div class="shop-sk-callback__name">{$control.title}{if $control.require}*{/if}</div>
+                    <div class="shop-sk-callback__control">
+                        <textarea class="shop-sk-callback__textarea" name="sk_callback_form[{$control.id}]"></textarea>
+                        <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                    </div>
+                </div>
+            {elseif $control.type_name == 'checkbox'}
+                <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_checkbox" data-id="{$control.id}">
+                    <div class="shop-sk-callback__control">
+                        <label class="shop-sk-callback__label">
+                            <input type="checkbox" name="sk_callback_form[{$control.id}]" class="shop-sk-callback__checkbox" value="1" />
+                            <span class="shop-sk-callback__label-name">{if $control.additional}{$control.additional}{else}{$control.title}{/if}</span>
+                        </label>
+                    </div>
+                </div>
+            {elseif $control.type_name == 'string' && $control.additional}
+                <div class="shop-sk-callback__pole shop-sk-callback__string">
+                    <div class="shop-sk-callback__control">
+                        {$control.additional}
+                    </div>
+                </div>
+            {elseif $control.type_name == 'slider'}
+                {$min = 9}
+                {$max = 18}
+
+                {if isset($control.additional[0]) && !empty($control.additional[0])}
+                    {$min = $control.additional[0]}
+                {/if}
+
+                {if isset($control.additional[1]) && !empty($control.additional[1])}
+                    {$max = $control.additional[1]}
+                {/if}
+
+                {if $min >= $max}
+                    {$min = 9}
+                    {$max = 18}
+                {/if}
+
+                 <div class="shop-sk-callback__pole js-sk-callback__pole shop-sk-callback__pole_slider js-sk-callback-pole-slider" data-id="{$control.id}">
+                    <div class="shop-sk-callback__name">{$control.title}</div>
+                    <div class="shop-sk-callback__control">
+                        <div class="shop-sk-callback__inputs shop-sk-callback__inputs_slider">
+                            <input type="text" name="sk_callback_form[{$control.id}][min]" class="shop-sk-callback__input shop-sk-callback__input_min js-sk-callback-input-min" value="{$min}" /> :
+                            <input type="text" name="sk_callback_form[{$control.id}][max]" class="shop-sk-callback__input shop-sk-callback__input_max js-sk-callback-input-max" value="{$max}" />
+                        </div>
+                        <div class="shop-sk-callback__values">
+                            с<span class="shop-sk-callback__value shop-sk-callback__value_min js-sk-callback-value-min">{$min}</span>
+                            до<span class="shop-sk-callback__value shop-sk-callback__value_max js-sk-callback-value-max">{$max}</span>
+                        </div>
+                        <div class="shop-sk-callback__slider-block">
+                            <div class="shop-sk-callback__slider js-sk-callback-slider" data-min="{$min}" data-max="{$max}"></div>
+                        </div>
+
+                        <span class="shop-sk-callback__error js-sk-callback-error"></span>
+                    </div>
+                </div>
+            {/if}
+        {/foreach}
+
+        {if !empty($skcallback_defines.captcha)}
+            <div class="shop-sk-callback__pole js-sk-callback__pole" data-id="captcha">
+                {$wa->captcha()}
+                <span class="shop-sk-callback__error js-sk-callback-error"></span>
+            </div>
+        {/if}
+
+        <div class="shop-sk-callback__pole shop-sk-callback__pole_submit">
+            <div class="shop-sk-callback__control">
+                <input type="submit" class="shop-sk-callback__submit js-sk-callback-submit" value="{$skcallback_defines.button}" />
+                &nbsp;&nbsp;
+                <span class="shop-sk-callback__preloader js-sk-callback-preloader" style="display: none;"><i class="fa fa-spinner fa-spin fa-2x fa-fw" style="vertical-align: middle; color: #545252;"></i></span>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+{literal}
+<script>
+    $(function(){
+        var shopSkCallbackInit = new shopSkCallback({/literal}{$skcallback_init|json_encode}{literal});
+    });
+</script>
+{/literal}
+{/strip}

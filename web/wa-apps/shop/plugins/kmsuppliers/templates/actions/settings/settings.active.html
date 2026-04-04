@@ -1,0 +1,314 @@
+<p>Артикулы магазина, которые есть в прайс-листах при импорте.</p>
+<div class="field-group">
+    <div class="field">
+        <div class="name">Изменять закупочную цену на сайте</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->purchase_price_change}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][purchase_price_change]"
+                            value="0">
+                    <input
+                            id="purchase-price-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][purchase_price_change]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Использовать прайс для обновления закупочной цены.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Изменять цену продажи на сайте</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->price_change}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][price_change]"
+                            value="0">
+                    <input
+                            id="price-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][price_change]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Использовать прайс для обновления цены продажи на сайте.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Условие выбора при наличие нескольких поставщиков для одного артикула</div>
+        <div class="value">
+            <select id="supplier_choose" name="shop_kmsuppliers[active][supplier_choose]">
+                <option value="3"
+                        {if $kmsettings->getActiveSkuSettings()->supplier_choose == 3}selected="true"{/if}>минимальная цена продажи
+                </option>
+                <option value="2"
+                        {if $kmsettings->getActiveSkuSettings()->supplier_choose == 2}selected="true"{/if}>максимальная цена продажи
+                </option>
+                <option value="1"
+                        {if $kmsettings->getActiveSkuSettings()->supplier_choose == 1}selected="true"{/if}>минимальная цена закупки
+                </option>
+                <option value="0"
+                        {if !$kmsettings->getActiveSkuSettings()->supplier_choose}selected="true"{/if}>максимальная маржа (цена продажи &mdash; цена закупки)
+                </option>
+            </select>
+        </div>
+        <div class="value">
+            <label class="small"><input type="checkbox"
+                                        name="shop_kmsuppliers[active][supplier_choose_zero_count]" value="1"
+                                        {if $kmsettings->getActiveSkuSettings()->supplier_choose_zero_count}checked{/if}/> Не выбирать поставщика, если в прайс-листе количество = 0</label>
+            <p class="hint">Когда артикул присутствует у двух поставщиков укажите какого поставщика выбирать по умолчанию.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Изменять количество на складе</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->stock_change}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][stock_change]"
+                            value="0">
+                    <input
+                            id="stock-change"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][stock_change]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Использовать прайс для обновления количества артикула на складе.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Использовать количество из прайса</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->stock_usecount}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][stock_usecount]"
+                            value="0">
+                    <input
+                            id="stock-usecount"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][stock_usecount]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">В случае, если товар есть в разных прайсах - количество будет браться из прайса с
+                самой выгодной ценой. Если не отмечать эту опцию, то будет просто отмечаться факт наличия.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Суммировать количество из прайсов</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->stock_count_sum}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][stock_count_sum]"
+                            value="0">
+                    <input
+                            id="stock-count-sum"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][stock_count_sum]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Если включена настройка выше - "Использовать количество из прайса", то при включении
+                этой остатки от разных поставщиков для обновляемого артикула будут суммироваться. Если у какого-то
+                поставщика на складе "бесконечность", то и в "бесконечность" будет у вас. Суммирование для
+                конкретного поставщика можно отключить в его настройках.</p>
+        </div>
+    </div>
+
+    <div class="field" {if !$ssum}style="display: none;"{/if}>
+        <div class="name">Способ суммирования</div>
+        <div class="value">
+            <select id="stock-count-sum-type" name="shop_kmsuppliers[active][stock_count_sum_type]">
+                <option value="{shopKmsuppliersPluginSettingsActive::STOCK_COUNT_SUM_AS_SELECTED_SUPPLIER_TYPE}"
+                        {if !$kmsettings->getActiveSkuSettings()->stock_count_sum_type}selected="true"{/if}>
+                    соответственно настройкам выбранного поставщика
+                </option>
+                <option value="{shopKmsuppliersPluginSettingsActive::STOCK_COUNT_SUM_RESPECT_SUPPLIER_STOCK_TYPE}"
+                        {if $kmsettings->getActiveSkuSettings()->stock_count_sum_type == shopKmsuppliersPluginSettingsActive::STOCK_COUNT_SUM_RESPECT_SUPPLIER_STOCK_TYPE}selected="true"{/if}>
+                    соответственно настройкам каждого поставщика
+                </option>
+            </select>
+            <p class="hint">В соответствии с этой настройкой суммирование будет производиться либо только на складах
+                выбранного поставщика (количество от других поставщиков будет распределяться по скаладам выбранного),
+                либо в соответствии с настройками складов каждого поставщика.
+                <u>Стоит отметить:</u> если выбран вариант
+                "соответственно настройкам каждого поставщика", но у какого-то поставщика в настройках не выбран склад,
+                то суммироваться будет общее количество для всех остальных поставщиков также, так как одновременное обновление
+                и по скадалам, и общего количества не предусмотрено.
+            </p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Прибавлять количество из прайсов</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$saddcount = $kmsettings->getActiveSkuSettings()->stock_add_count}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][stock_add_count]"
+                            value="0">
+                    <input
+                            id="stock-count-sum"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][stock_add_count]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $saddcount}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$saddcount} s-off{/if}">
+                    {if $saddcount}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Если включена настройка выше - "Использовать количество из прайса", то при включении
+                этой остатки от поставщика для обновляемого артикула будут прибавляться в текущему остатку товаров. Прибавление для
+                конкретного поставщика можно отключить в его настройках.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Показывать товар в каталоге</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->show_product}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][show_product]"
+                            value="0">
+                    <input
+                            id="show-product"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][show_product]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Сразу показывать товар в каталоге, если хотя бы один его артикул есть в текущем импорте.</p>
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="name">Делать доступными для заказа</div>
+        <div class="value s-ibutton-checkbox">
+            <ul class="menu-h">
+                {$ssum = $kmsettings->getActiveSkuSettings()->available}
+                <li>
+                    <input
+                            type="hidden"
+                            name="shop_kmsuppliers[active][available]"
+                            value="0">
+                    <input
+                            id="available"
+                            type="checkbox"
+                            name="shop_kmsuppliers[active][available]"
+                            value="1"
+                            class="checkbox i-button"
+                            {if $ssum}checked{/if}>
+                </li>
+                <li>
+                <span class="status {if !$ssum} s-off{/if}">
+                    {if $ssum}
+                        Да
+                    {else}
+                        Нет
+                    {/if}
+                </span>
+                </li>
+            </ul>
+            <p class="hint">Делать доступными для заказа артикулы, которые есть в текущем импорте.</p>
+        </div>
+    </div>
+</div>

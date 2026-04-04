@@ -1,0 +1,26 @@
+{strip}
+{$address = $theme_settings.address}
+{$map = $theme_settings.iframe_link_map}
+<div class="header_address">
+    <div class="header_address-text">
+        {if $address}
+            {if $theme_settings.static_var_smarty}{eval var=$address assign='address'}{/if}
+            <i class="fa fa-map-marker header_address-icon" aria-hidden="true"></i>
+            {if $map}
+                {if $theme_settings.static_var_smarty}{eval var=$map assign='map'}{/if}
+                 <a class="header_address_open-map js-open-map" href="{$map}">{$address}</a>
+            {else}
+                {$address}
+            {/if}
+        {/if}
+    </div>
+    {if $wh = $wa->shop->settings('workhours')}
+        <div class="header_hours">
+            {if isset($wh.days) && count($wh.days) > 1}{$wh.days|@array_shift} - {$wh.days|@end} {/if}
+            {if isset($wh.hours_from) && !empty($wh.hours_from) && isset($wh.hours_to) && !empty($wh.hours_to)}
+                {$wh.hours_from} - {$wh.hours_to}
+            {/if}
+        </div>
+    {/if}
+</div>
+{/strip}

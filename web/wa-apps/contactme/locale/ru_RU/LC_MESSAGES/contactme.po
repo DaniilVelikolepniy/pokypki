@@ -1,0 +1,460 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Contactme 4.0.0\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2025-03-23 19:37+0300\n"
+"Last-Translator: welldi-studio.ru <n.grineva@welldi-studio.ru>\n"
+"Language-Team: welldi-studio <support@welldi-studio.ru>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: ru_RU\n"
+"X-Generator: Poedit 2.3\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+msgid "Feedback"
+msgstr "Обратная связь"
+
+msgid "Contact us"
+msgstr "Связаться с нами"
+
+msgid "Send us a message"
+msgstr "Напишите нам"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Sender"
+msgstr "Отправитель"
+
+msgid "The message will be sent from this e-mail"
+msgstr "С этого адреса будут отправляться сообщения"
+
+msgid "Subject"
+msgstr "Тема"
+
+msgid "User subject"
+msgstr "Запрашивать у пользователя"
+
+msgid "My subject (e.g. 'Message from mysite.com'):"
+msgstr "Моя тема (например, 'Сообщение с сайта mysite.com'):"
+
+msgid "Subject for messages to be send"
+msgstr "Тема для отправляемых писем"
+
+msgid "Recipient of the message"
+msgstr "Получатель сообщения"
+
+msgid "E-mail for receiving messages"
+msgstr "Адрес для получения сообщений"
+
+msgid "Recipient of copy"
+msgstr "Получатель копии"
+
+msgid "E-mail for receiving copies of messages"
+msgstr "Отправлять копию сообщения на этот адрес"
+
+msgid "Header"
+msgstr "Заголовок"
+
+msgid "Header of the popup-window"
+msgstr "Заголовок всплывающего окна"
+
+msgid "Button"
+msgstr "Кнопка"
+
+msgid "Text on the button"
+msgstr "Текст на кнопке вызова"
+
+msgid "Captcha"
+msgstr "Каптча"
+
+msgid "Show captcha"
+msgstr "Показывать каптчу"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Show file loading form"
+msgstr "Разрешить отправку файлов"
+
+msgid "Placing of the button"
+msgstr "Размещение кнопки"
+
+msgid "Top"
+msgstr "Сверху"
+
+msgid "Right"
+msgstr "Справа"
+
+msgid "Bottom"
+msgstr "Внизу"
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "Use hepler:"
+msgstr "По хелперу:"
+
+msgid "Placing of the popup-button"
+msgstr "Размещение кнопки вызова окна"
+
+msgid "Style of the form"
+msgstr "Стили формы"
+
+msgid "You can specify your own CSS here."
+msgstr "Можно указать свои правила CSS."
+
+msgid "Fields"
+msgstr "Поля"
+
+msgid "Fields of the form"
+msgstr "Поля всплывающей формы"
+
+msgid "Change"
+msgstr "Редактировать"
+
+msgid "Show"
+msgstr "Показывать"
+
+msgid "Required"
+msgstr "Обязательное"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Add field"
+msgstr "Добавить поле"
+
+msgid "Saved"
+msgstr "Сохранено"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Message subject"
+msgstr "Тема сообщения"
+
+msgid "Your message"
+msgstr "Ваше сообщение"
+
+msgid "Attach a file"
+msgstr "Вложить файл"
+
+msgid "Refresh CAPTCHA"
+msgstr "Обновить каптчу (CAPTCHA)"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Please fill all required fields."
+msgstr "Пожалуйста, заполните все обязательные поля."
+
+msgid "Message successfully sent"
+msgstr "Сообщение отправлено."
+
+msgid "Thanks!"
+msgstr "Спасибо!"
+
+msgid "Captcha is not valid."
+msgstr "Каптча введена неверно."
+
+msgid "An error occured"
+msgstr "Произошла ошибка."
+
+msgid "Please, try again later."
+msgstr "Повторите попытку попозже."
+
+msgid "General options"
+msgstr "Основные настройки"
+
+msgid "Popup-form options"
+msgstr "Настройки всплывающей формы"
+
+msgid "'Submit' button"
+msgstr "Кнопка 'Отправить'"
+
+msgid "Text on the submit-button"
+msgstr "Текст на кнопке 'Отправить'"
+
+msgid "Placeholder for the textarea"
+msgstr "Подсказка для текстового поля"
+
+msgid "Hint for the textarea (e.g. 'Type your message here.')"
+msgstr "Пояснение для текстового поля (например 'Текст сообщения')"
+
+msgid "Placeholder for the subject field"
+msgstr "Подсказка для поля ввода темы"
+
+msgid "Hint for the subject field (e.g. 'Message subject')"
+msgstr "Пояснение пользователю для ввода темы (например 'Укажите тему сообщения')"
+
+msgid "Button options"
+msgstr "Настройки кнопки вызова"
+
+msgid "To make it work, put (once only) inside the tag"
+msgstr "Чтобы приложение работало, добавьте (только один раз!) внутрь тега"
+
+msgid "Read more..."
+msgstr "Инструкция"
+
+msgid "Show the text area"
+msgstr "Показывать текстовое поле"
+
+msgid "Show the area for text message"
+msgstr "Показывать поле для ввода сообщения пользователем"
+
+msgid "Text is required"
+msgstr "Текст обязателен"
+
+msgid "Text message is required"
+msgstr "Текстовое сообщение обязательно"
+
+msgid "Warning 'Required fields'"
+msgstr "Предупреждение об обязательных полях"
+
+msgid "Warning text when not all required fields filled"
+msgstr "Текст сообщения, когда пользователь не заполнил все обязательные поля"
+
+msgid "I consent to the processing of personal data"
+msgstr "Даю согласие на обработку персональных данных"
+
+msgid "Consent to the processing of personal data"
+msgstr "Согласие на обработку персональных данных"
+
+msgid "Ask for consent to the processing of personal data"
+msgstr "Запрашивать согласие на обработку персональных данных"
+
+msgid "Link to the text of the agreement"
+msgstr "Ссылка на текст соглашения"
+
+msgid "Link to the text of the agreement for the processing of personal data"
+msgstr "Ссылка на текст соглашения об обработке персональных данных"
+
+msgid "Text of the link"
+msgstr "Текст ссылки"
+
+msgid "Text of the link to the agreement for the processing of personal data"
+msgstr "Текст ссылки на соглашение об обработке персональных данных"
+
+msgid "Rounded corners"
+msgstr "Скругленные углы"
+
+msgid "The button has rounded corners (by top/bottom/right/left position)"
+msgstr "Закругленные углы у кнопки (при расположении сверху/снизу/справа/слева)"
+
+msgid "Rotate"
+msgstr "Повернуть"
+
+msgid "Rotate the button (for right or left position only)"
+msgstr "Повернуть кнопку (при расположении справа или слева)"
+
+msgid "Do not correct it unnecessarily! Specify if the application is used in subdomains."
+msgstr "Поле используется в редких случаях, при использовании приложения в поддоменах. Не изменяйте без необходимости."
+
+msgid "URL sending domain"
+msgstr "URL отправки сообщения (если нужен особый)"
+
+msgid "Instructions"
+msgstr "Инструкции"
+
+msgid "Feedback PRO"
+msgstr "Обратная связь PRO"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "Profiles"
+msgstr "Профили"
+
+msgid "Add profile"
+msgstr "Добавить профиль"
+
+msgid "First create a profile"
+msgstr "Сначала создайте профиль"
+
+msgid "Choose the profile"
+msgstr "Выберите профиль"
+
+msgid "Add a profile"
+msgstr "Добавить профиль"
+
+msgid "Name of the profile"
+msgstr "Название профиля"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "or"
+msgstr "или"
+
+msgid "cancel"
+msgstr "отмена"
+
+msgid "Confirm deleting of this profile"
+msgstr "Подтвердите удаление профиля"
+
+msgid "Delete the profile"
+msgstr "Удалить профиль"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Delete message"
+msgstr "Удалить сообщение"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Contact"
+msgstr "Контакт"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Message not found"
+msgstr "Сообщение не найдено"
+
+msgid "Delete profile"
+msgstr "Удалить профиль"
+
+msgid "On"
+msgstr "Вкл"
+
+msgid "Profile enabled"
+msgstr "Профиль включен"
+
+msgid "Profile name"
+msgstr "Название профиля"
+
+msgid "Sending options"
+msgstr "Опции отправки"
+
+msgid "Send email"
+msgstr "Отправлять email"
+
+msgid "Send e-mail message"
+msgstr "Отправлять сообщение менеджеру на email"
+
+msgid "Border color"
+msgstr "Цвет обводки"
+
+msgid "Color of the fields borders"
+msgstr "Цвет обводки полей"
+
+msgid "e.g."
+msgstr "например"
+
+msgid "Border radius"
+msgstr "Радиус обводки"
+
+msgid "Radius of borders"
+msgstr "Радиус обводки полей"
+
+msgid "Rounding"
+msgstr "Закругление"
+
+msgid "The button has rounded corners"
+msgstr "Закругленные края у кнопки"
+
+msgid "Rotate the button (right or left only)"
+msgstr "Повернуть кнопку (вправо или влево)"
+
+msgid "Name of the field"
+msgstr "Название поля"
+
+msgid "Type of the field"
+msgstr "Тип поля"
+
+msgid "Placeholder"
+msgstr "Плейсхолдер"
+
+msgid "Enabled by default"
+msgstr "Включено по&nbsp;умолчанию"
+
+msgid "Profile not found"
+msgstr "Профиль не найден"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Messages not found"
+msgstr "Сообщения не найдены"
+
+msgid "Referer"
+msgstr "С какой страницы"
+
+msgid "Message from your site"
+msgstr "Сообщение с вашего сайта"
+
+msgid "Noname"
+msgstr "Без названия"
+
+msgid "A new message from your site"
+msgstr "Новое сообщение с вашего сайта"
+
+msgid "Single line text field"
+msgstr "Однострочное текстовое поле"
+
+msgid "Email field"
+msgstr "Email"
+
+msgid "Phone field"
+msgstr "Номер телефона"
+
+msgid "Big text field (textarea)"
+msgstr "Многострочное текстовое поле (textarea)"
+
+msgid "Checkbox"
+msgstr "Флажок (checkbox)"
+
+msgid "Helper for placing a form on a page"
+msgstr "Хелпер для размещения формы на странице"
+
+msgid "Helper for placing a popup form button on a page"
+msgstr "Хелпер для размещения кнопки вызова всплывающей формы"
+
+msgid "Report a bug / Suggest an improvement"
+msgstr "Сообщить об ошибке / Предложить улучшение"
+
+msgid "Write a review"
+msgstr "Оставить отзыв"
+
+msgid "The file could not be uploaded. Check the file size."
+msgstr "Файл не может быть сохранен. Проверьте размер файла."
+
+msgid "Max filesize:"
+msgstr "Максимальный размер загружаемых файлов:"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Send a message"
+msgstr "Отправить сообщение"
+
+msgid "The file could not be uploaded. Check the file size and type."
+msgstr "Файл не может быть сохранен. Проверьте размер файла и его тип."
+
+msgid "Documents, archives, and images are accepted."
+msgstr "Принимаются документы, архивы, изображения и видео."
+
+msgid "This is an incorrect value"
+msgstr "Некорректное значение"

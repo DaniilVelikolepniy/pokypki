@@ -1,0 +1,23 @@
+<script type="text/javascript" src="{$plugin_url}js/delskus.js"></script>
+<script type="text/javascript" src="{$plugin_url}js/colResizable-1.5.min.js"></script>
+<link href="{$plugin_url}css/delskus.css" rel="stylesheet" type="text/css" />
+<div class="block align-right delskus">
+    <a href="javascript:void(0)" class="inline-link"><i class="icon16 delete"></i>[`Delete skus`]</a>
+    <div class="delskus overlay-background hidden">
+        <div class="delskus modal-window">
+            <div class="control">
+                <input type="button" class="button green delete" value="Удалить" />
+                <input type="button" class="button yellow cancel" value="Отмена" />
+            </div>
+            <div class="notice"></div>
+            <div class="skus-list">
+            </div>
+            {if $show_bottom_buttons}
+            <div class="control">
+                <input type="button" class="button green delete" value="Удалить" />
+                <input type="button" class="button yellow cancel" value="Отмена" />
+            </div>
+            {/if}
+        </div>
+</div>
+</div>
