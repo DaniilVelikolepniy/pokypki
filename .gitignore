@@ -5,6 +5,7 @@ web/wa-config/auth.php
 web/wa-config/sms.php
 web/wa-config/mail.php
 web/wa-config/SystemConfig.class.php
+web/wa-config/config.php
 
 # System directories
 .DS_Store

@@ -20,11 +20,8 @@ services:
     platform: linux/amd64
     container_name: shop_db
     restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: REDACTED
-      MYSQL_DATABASE: REDACTED
-      MYSQL_USER: REDACTED
-      MYSQL_PASSWORD: REDACTED
+    env_file:
+      - .env.db
     ports:
       - "3306:3306"
     volumes:
@@ -36,9 +33,7 @@ services:
     restart: always
     ports:
       - "8081:80"
-    environment:
-      PMA_HOST: db
-      PMA_USER: REDACTED
-      PMA_PASSWORD: REDACTED
+    env_file:
+      - .env.phpmyadmin
     depends_on:
       - db
