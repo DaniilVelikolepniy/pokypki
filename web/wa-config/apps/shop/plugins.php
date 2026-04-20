@@ -1,5 +1,4 @@
 <?php
-
 return array (
   'migrate' => true,
   'error301' => true,
@@ -36,6 +35,6 @@ return array (
   'zaglushka' => true,
   'articleupdater' => true,
   'contactorderview' => true,
-  'Categorywithsize' => true,
+  'CategorywithsizePluginCategory' => true,
+  'categorywithsize' => true,
 );
-//EOF

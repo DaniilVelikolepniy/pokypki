@@ -1,0 +1,29 @@
+<script>
+(function () {
+    var categoryId = '{$categorywithsize_category_id|escape:'javascript'}';
+
+    if (!categoryId) {
+        return;
+    }
+
+    document.querySelectorAll('a').forEach(function (link) {
+        if (!link.href) {
+            return;
+        }
+
+        try {
+            var url = new URL(link.href, window.location.origin);
+
+            if (
+                url.pathname.indexOf('/product/') === -1 &&
+                !link.closest('.product')
+            ) {
+                return;
+            }
+
+            url.searchParams.set('size_category', categoryId);
+            link.href = url.toString();
+        } catch (e) {}
+    });
+})();
+</script>

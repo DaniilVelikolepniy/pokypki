@@ -1,16 +1,14 @@
 <?php
+
 return array(
-    'name'     => 'Размерные категории',
-    'img'     => 'img/logo.png',
-    'version'  => '1.0',
-    'vendor'   => '', //Идентификатор разработчика - надо будет заполнить
-    'custom_settings' => false,
-    'handlers' =>
-    array(
-        'product_save' => 'hookProductSave',
-        'backend_category_dialog' => 'backendcategorydialog',
-        'frontend_category' => 'frontendcategory',
-        'frontend_Category' => 'frontendCategory',
-        'frontend_nav' => 'frontendnav',
+    'name'        => 'Category With Size',
+    'description' => 'Подмена цены и SKU по размерной категории',
+    'version'     => '1.0.0',
+    'vendor'      => 'demo',
+    'handlers'    => array(
+        'backend_category_dialog'      => 'backendCategoryDialog',
+        'frontend_products_collection' => 'frontendProductsCollection',
+        'frontend_category'            => 'frontendCategory',
+        'frontend_product'             => 'frontendProduct',
     ),
 );

@@ -1,0 +1,33 @@
+<div class="field">
+    <div class="name">Размерная категория</div>
+
+    <div class="value">
+        <label>
+            <input type="checkbox"
+                   name="plugin_categorywithsize[enabled]"
+                   value="1"
+                   {if !empty($settings.is_size_category)}checked="checked"{/if}>
+            Название категории является размером
+        </label>
+
+        <p class="hint">
+            Если галочка установлена, то в этой категории будут использоваться SKU,
+            размер которых совпадает с названием категории.
+        </p>
+
+        <div class="margin-top-8">
+            <select name="plugin_categorywithsize[feature_id]">
+                <option value="">— Выберите характеристику —</option>
+
+                {foreach $features as $feature}
+                    <option value="{$feature.id}"
+                        {if !empty($settings.feature_id) && $settings.feature_id == $feature.id}selected="selected"{/if}>
+                        {$feature.name|escape}
+                    </option>
+                {/foreach}
+            </select>
+        </div>
+
+        <script src="{$wa_app_static_url}plugins/categorywithsize/js/backend-category.js"></script>
+    </div>
+</div>
