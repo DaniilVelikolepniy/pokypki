@@ -1,9 +1,9 @@
 <?php
 return array (
-  'debug' => false,
+  'debug' => true,
   'identity_hash' => '028d8882da874e597b0ece0e00618beb',
   'ui' => '1.3',
   'mod_rewrite' => '1',
-  'image_adapter' => 'Gd',
+  'image_adapter' => '',
   'zone_jail' => 'ru',
 );

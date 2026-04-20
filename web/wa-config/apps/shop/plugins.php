@@ -36,5 +36,6 @@ return array (
   'zaglushka' => true,
   'articleupdater' => true,
   'contactorderview' => true,
+  'Categorywithsize' => true,
 );
 //EOF
