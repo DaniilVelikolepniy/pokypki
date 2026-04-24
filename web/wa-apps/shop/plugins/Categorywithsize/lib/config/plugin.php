@@ -7,6 +7,7 @@ return array(
     'vendor'      => 'demo',
     'handlers'    => array(
         'backend_category_dialog'      => 'backendCategoryDialog',
+        'backend_category_save'        => 'backendCategorySave',
         'frontend_products_collection' => 'frontendProductsCollection',
         'frontend_category'            => 'frontendCategory',
         'frontend_product'             => 'frontendProduct',
